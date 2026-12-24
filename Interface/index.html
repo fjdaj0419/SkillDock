@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'self' 'unsafe-inline'; script-src 'self'">
+<title>SkillDock</title>
+<link rel="stylesheet" href="style.css">
+<script src="art.js" defer></script>
+<script src="icons.js" defer></script>
+<script src="app.js" defer></script>
+<script src="details.js" defer></script>
+</head>
+<body>
+<aside id="side"></aside>
+<main>
+    <header></header>
+    <section id="summary"></section>
+    <section id="toolbar"></section>
+    <section id="panel" tabindex="-1"></section>
+</main>
+<dialog id="dialog"></dialog>
+<div id="toast" role="status"></div>
+<div id="busy" role="status">正在扫描本机目录…</div>
+</body>
+</html>

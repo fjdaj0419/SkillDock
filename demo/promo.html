@@ -1,0 +1,2835 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920,height=1080,initial-scale=1">
+<title>SkillDock · Demo Promo Film</title>
+<style>
+@font-face {
+  font-family: "Geist";
+  src: url("/fonts/Geist-VF.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "GeistMono";
+  src: url("/fonts/GeistMono-VF.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "NotoSC";
+  src: url("/fonts/NotoSansSC-VF.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: block;
+}
+
+:root {
+  --cobalt: #0044FF;
+  --cobalt-bright: #2B6BFF;
+  --cobalt-glow: rgba(0, 68, 255, 0.55);
+  --cyan: #38BDF8;
+  --navy: #0D2052;
+  --obsidian: #040710;
+  --panel-dark: rgba(10, 17, 36, 0.78);
+  --line-dark: rgba(108, 154, 255, 0.22);
+  --line-light: #D2DEF7;
+  --ice: #EBF1FF;
+  --green: #10B981;
+  --amber: #F59E0B;
+  --red: #F43F5E;
+  --purple: #6366F1;
+  --sans: "Geist", "NotoSC", "PingFang SC", -apple-system, sans-serif;
+  --mono: "GeistMono", "SF Mono", Menlo, monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background: var(--obsidian);
+  font-family: var(--sans);
+  color: #F4F7FF;
+  -webkit-font-smoothing: antialiased;
+}
+
+#stage {
+  position: relative;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background: var(--obsidian);
+}
+
+#bg-canvas {
+  position: absolute;
+  inset: 0;
+  width: 1920px;
+  height: 1080px;
+  display: block;
+}
+
+/* Persistent Kimi Swiss Architectural HUD Frame */
+.hud {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+}
+.hud-corner {
+  position: absolute;
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 1.8px;
+  color: rgba(184, 206, 255, 0.62);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-transform: uppercase;
+}
+.hud-tl { top: 34px; left: 48px; }
+.hud-tr { top: 34px; right: 48px; }
+.hud-bl { bottom: 32px; left: 48px; }
+.hud-br { bottom: 32px; right: 48px; }
+.hud-dot {
+  width: 7px;
+  height: 7px;
+  background: var(--cobalt);
+  box-shadow: 0 0 12px var(--cobalt);
+  display: inline-block;
+}
+.hud-progress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--cobalt), #60A5FA);
+  box-shadow: 0 0 14px var(--cobalt);
+  width: 0%;
+}
+.hud-rail {
+  position: absolute;
+  top: 76px;
+  left: 48px;
+  right: 48px;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(0,68,255,0.55), rgba(148,184,255,0.12) 40%, rgba(148,184,255,0.06) 80%, rgba(0,68,255,0.35));
+}
+
+/* Scene Layer Base */
+.scene {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* Common Swiss Editorial Typography */
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--mono);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 2.4px;
+  color: #7FA7FF;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border: 1px solid rgba(59, 130, 246, 0.42);
+  background: rgba(0, 68, 255, 0.12);
+  border-radius: 2px;
+}
+.kicker i {
+  width: 6px;
+  height: 6px;
+  background: var(--cobalt-bright);
+  box-shadow: 0 0 10px var(--cobalt);
+  display: inline-block;
+}
+.hero-title {
+  font-size: 86px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -2.6px;
+  color: #FFFFFF;
+}
+.hero-title .accent {
+  color: #4D82FF;
+  text-shadow: 0 0 42px rgba(0, 68, 255, 0.55);
+}
+.hero-sub {
+  font-size: 26px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: rgba(214, 228, 255, 0.78);
+  letter-spacing: 0.3px;
+}
+
+/* ==================== ACT 1: CHAOS ==================== */
+#s1 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.chaos-field {
+  position: absolute;
+  inset: 0;
+}
+.chaos-chip {
+  position: absolute;
+  font-family: var(--mono);
+  font-size: 15px;
+  padding: 10px 16px;
+  background: rgba(11, 18, 38, 0.86);
+  border: 1px solid rgba(110, 148, 255, 0.28);
+  border-radius: 2px;
+  color: #CFE0FF;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+.chaos-chip.warn {
+  border-color: rgba(245, 158, 11, 0.58);
+  color: #FDE68A;
+}
+.chaos-chip.err {
+  border-color: rgba(244, 63, 94, 0.65);
+  color: #FECDD3;
+  background: rgba(38, 10, 22, 0.85);
+}
+.chip-tag {
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 2px;
+  background: rgba(0, 68, 255, 0.25);
+  color: #93B4FF;
+}
+.chaos-chip.warn .chip-tag { background: rgba(245, 158, 11, 0.22); color: #FCD34D; }
+.chaos-chip.err .chip-tag { background: rgba(244, 63, 94, 0.26); color: #FDA4AF; }
+.s1-center {
+  position: relative;
+  z-index: 4;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: 40px 64px;
+  background: radial-gradient(ellipse at center, rgba(4, 7, 16, 0.92) 30%, rgba(4, 7, 16, 0.0) 80%);
+}
+
+/* ==================== ACT 2: BRAND IGNITION ==================== */
+#s2 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+#voxel-canvas {
+  position: absolute;
+  inset: 0;
+  width: 1920px;
+  height: 1080px;
+}
+.s2-copy {
+  position: relative;
+  z-index: 5;
+  margin-top: 340px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+.brand-lockup {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+}
+.brand-lockup .word-main {
+  font-size: 62px;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  color: #FFFFFF;
+}
+.brand-lockup .word-dock {
+  font-family: var(--mono);
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 8px;
+  color: #6EA0FF;
+  padding: 6px 14px;
+  border: 1px solid rgba(77, 130, 255, 0.5);
+  background: rgba(0, 68, 255, 0.16);
+}
+.s2-pills {
+  display: flex;
+  gap: 14px;
+  margin-top: 6px;
+}
+.meta-pill {
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 1.6px;
+  color: #AFC8FF;
+  padding: 7px 14px;
+  border: 1px solid rgba(148, 184, 255, 0.26);
+  background: rgba(13, 32, 82, 0.45);
+  border-radius: 2px;
+}
+
+/* ==================== ACT 3: AGENT SWARM ==================== */
+#s3 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 108px 72px 64px;
+}
+.scene-head {
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 34px;
+}
+.scene-head h2 {
+  font-size: 52px;
+  font-weight: 800;
+  letter-spacing: -1.6px;
+  color: #FFFFFF;
+  margin-top: 12px;
+}
+.scene-head .sub-stat {
+  font-family: var(--mono);
+  text-align: right;
+  color: #93B4FF;
+  font-size: 15px;
+  line-height: 1.7;
+}
+.scene-head .sub-stat strong {
+  font-size: 38px;
+  color: #FFFFFF;
+  display: block;
+  letter-spacing: -1px;
+}
+.swarm-stage {
+  position: relative;
+  width: 1776px;
+  height: 670px;
+}
+#swarm-lines {
+  position: absolute;
+  inset: 0;
+  width: 1776px;
+  height: 670px;
+}
+.swarm-hub {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 244px;
+  padding: 22px 24px;
+  background: linear-gradient(155deg, #0044FF 0%, #0D2052 100%);
+  border: 1.5px solid #6BA0FF;
+  box-shadow: 0 0 60px rgba(0, 68, 255, 0.6), inset 0 1px 0 rgba(255,255,255,0.35);
+  border-radius: 3px;
+  text-align: center;
+  z-index: 6;
+}
+.swarm-hub .hub-tag {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #B8CEFF;
+  margin-bottom: 6px;
+}
+.swarm-hub .hub-title {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: #FFFFFF;
+}
+.swarm-hub .hub-path {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: #DCE7FF;
+  margin-top: 8px;
+  padding: 4px 8px;
+  background: rgba(4, 7, 16, 0.35);
+  border-radius: 2px;
+}
+.agent-node {
+  position: absolute;
+  width: 226px;
+  padding: 13px 15px;
+  background: rgba(10, 17, 36, 0.88);
+  border: 1px solid rgba(114, 158, 255, 0.28);
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+  z-index: 4;
+}
+.agent-node.lit {
+  border-color: rgba(77, 130, 255, 0.85);
+  background: rgba(13, 28, 66, 0.92);
+  box-shadow: 0 0 28px rgba(0, 68, 255, 0.28), 0 12px 30px rgba(0, 0, 0, 0.45);
+}
+.agent-node .emblem-box {
+  width: 34px;
+  height: 34px;
+  flex: none;
+  background: rgba(0, 68, 255, 0.16);
+  border: 1px solid rgba(96, 165, 250, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 2px;
+  color: #7FA7FF;
+}
+.agent-node.lit .emblem-box {
+  background: #0044FF;
+  border-color: #6BA0FF;
+  color: #FFFFFF;
+}
+.agent-node .a-info { flex: 1; min-width: 0; }
+.agent-node .a-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.agent-node .a-path {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: #8CA6D8;
+  margin-top: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.agent-node .a-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 1px;
+  background: #475569;
+  margin-left: auto;
+}
+.agent-node.lit .a-dot {
+  background: #10B981;
+  box-shadow: 0 0 10px #10B981;
+}
+.swarm-footer {
+  width: 100%;
+  margin-top: 22px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+.bento-stat {
+  padding: 16px 20px;
+  background: rgba(10, 17, 36, 0.78);
+  border: 1px solid rgba(114, 158, 255, 0.24);
+  border-top: 2px solid var(--cobalt);
+  border-radius: 2px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.bento-stat span { font-size: 14px; color: #9BB4E3; font-weight: 500; }
+.bento-stat strong { font-family: var(--mono); font-size: 28px; color: #FFFFFF; font-weight: 700; }
+
+/* ==================== ACT 4: LIVE DESKTOP APP UI ==================== */
+#s4 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 96px 64px 52px;
+}
+.s4-top {
+  width: 1680px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+.s4-top h2 {
+  font-size: 42px;
+  font-weight: 800;
+  letter-spacing: -1.3px;
+  color: #FFFFFF;
+}
+.app-frame-wrap {
+  position: relative;
+  width: 1580px;
+  height: 780px;
+  perspective: 1800px;
+}
+.app-window {
+  width: 100%;
+  height: 100%;
+  background: #FFFFFF;
+  color: #0D2052;
+  border-radius: 10px;
+  border: 1px solid rgba(148, 184, 255, 0.5);
+  box-shadow:
+    0 40px 100px rgba(0, 0, 0, 0.72),
+    0 0 90px rgba(0, 68, 255, 0.28),
+    0 0 0 1px rgba(0, 68, 255, 0.25);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.mac-bar {
+  height: 36px;
+  background: #F4F7FF;
+  border-bottom: 1px solid #D2DEF7;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  gap: 8px;
+  flex: none;
+}
+.mac-dot { width: 11px; height: 11px; border-radius: 50%; }
+.mac-dot.r { background: #FF5F57; }
+.mac-dot.y { background: #FEBC2E; }
+.mac-dot.g { background: #28C840; }
+.mac-title {
+  margin-left: 12px;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: #4E6288;
+  letter-spacing: 0.6px;
+}
+.app-body {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 236px 1fr;
+  min-height: 0;
+}
+/* Faithful SkillDock Sidebar */
+.sd-side {
+  border-right: 1px solid #D2DEF7;
+  background: #F7FAFF;
+  padding: 20px 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.sd-brand {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 0 6px 14px 8px;
+  margin-bottom: 12px;
+  border-bottom: 2px solid #0044FF;
+}
+.sd-brand-sub {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+  color: #0D2052;
+  padding-bottom: 2px;
+}
+.sd-nav {
+  height: 38px;
+  padding: 0 11px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #2C426B;
+  border-radius: 2px;
+}
+.sd-nav.active {
+  background: #0044FF;
+  color: #FFFFFF;
+  font-weight: 600;
+}
+.sd-nav b {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: #5A7099;
+}
+.sd-nav.active b { color: #FFFFFF; }
+.sd-nav .pill-cnt {
+  background: #EBF1FF;
+  color: #0044FF;
+  border: 1px solid #9FB8F5;
+  padding: 1px 6px;
+  border-radius: 2px;
+}
+.sd-line { height: 1px; background: #D2DEF7; margin: 10px 4px 8px; }
+.sd-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #4E6288;
+  letter-spacing: 0.5px;
+  padding: 4px 11px 6px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.sd-label span.add {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: #0044FF;
+  border: 1px solid #9FB8F5;
+  background: #FFFFFF;
+  padding: 2px 6px;
+  border-radius: 2px;
+}
+.sd-foot {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid #D2DEF7;
+}
+.sd-stamp {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 11px 0;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: #5F749B;
+}
+.sd-stamp i { width: 6px; height: 6px; background: #0044FF; display: inline-block; }
+
+/* Faithful SkillDock Main Workspace */
+.sd-main {
+  padding: 22px 32px 20px;
+  display: flex;
+  flex-direction: column;
+  background: #FFFFFF;
+  min-width: 0;
+}
+.sd-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid #D2DEF7;
+}
+.sd-header h1 {
+  font-size: 25px;
+  font-weight: 800;
+  color: #0D2052;
+  letter-spacing: -0.7px;
+}
+.sd-scope {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: #4E6288;
+  padding: 4px 10px;
+  border: 1px solid #D2DEF7;
+  background: #F8FAFF;
+  border-radius: 2px;
+}
+.sd-btn {
+  height: 33px;
+  padding: 0 14px;
+  border-radius: 2px;
+  border: 1px solid #9FB8F5;
+  background: #FFFFFF;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #0D2052;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.sd-btn.blue {
+  background: #0044FF;
+  border-color: #0033CC;
+  color: #FFFFFF;
+}
+.sd-panorama {
+  position: relative;
+  height: 152px;
+  border: 1px solid #D2DEF7;
+  border-radius: 2px;
+  overflow: hidden;
+  background: #FFFFFF;
+  margin-bottom: 16px;
+}
+#app-pano-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.sd-counts {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  width: 60%;
+  padding-left: 8px;
+}
+.sd-stat {
+  flex: 1;
+  padding-left: 18px;
+  border-left: 1px solid #D2DEF7;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.sd-stat:first-child { border-left: none; }
+.sd-stat span { font-size: 12px; font-weight: 600; color: #4E6288; }
+.sd-stat.accent span { color: #0044FF; }
+.sd-stat .px-num {
+  font-family: var(--mono);
+  font-size: 32px;
+  font-weight: 800;
+  color: #0D2052;
+  letter-spacing: -1.5px;
+  line-height: 1;
+}
+.sd-stat.accent .px-num { color: #0044FF; }
+
+.sd-tools {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 12px;
+}
+.sd-tab {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #4E6288;
+  padding: 6px 2px;
+  position: relative;
+}
+.sd-tab.active {
+  color: #0044FF;
+  font-weight: 700;
+}
+.sd-tab.active::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 2px;
+  background: #0044FF;
+}
+.sd-search {
+  margin-left: auto;
+  width: 240px;
+  height: 32px;
+  border: 1px solid #9FB8F5;
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  font-size: 12px;
+  color: #7386A8;
+  justify-content: space-between;
+}
+.sd-search kbd {
+  font-family: var(--mono);
+  font-size: 10px;
+  padding: 1px 4px;
+  border: 1px solid #D2DEF7;
+  color: #4E6288;
+}
+.sd-table {
+  border: 1px solid #D2DEF7;
+  border-radius: 2px;
+  overflow: hidden;
+  flex: 1;
+}
+.sd-row {
+  display: grid;
+  grid-template-columns: 270px 1fr 78px 118px 26px;
+  align-items: center;
+  padding: 0 18px;
+  min-height: 50px;
+  font-size: 13.5px;
+  border-top: 1px solid #E6EDFC;
+  background: #FFFFFF;
+}
+.sd-row.head {
+  border-top: none;
+  min-height: 38px;
+  background: #F3F6FF;
+  border-bottom: 1px solid #D2DEF7;
+  font-size: 12px;
+  font-weight: 700;
+  color: #0D2052;
+}
+.sd-row.hl {
+  background: #EDF3FF;
+  box-shadow: inset 3px 0 0 #0044FF;
+}
+.sd-skill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  color: #0D2052;
+}
+.sd-roots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 12px;
+  color: #3D537A;
+}
+.sd-root-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.sd-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 2px;
+  border: 1px solid #CBD9FF;
+  background: #EDF2FF;
+  color: #0044FF;
+}
+.sd-badge::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  background: currentColor;
+  display: inline-block;
+}
+.sd-badge.green { color: #0A6F56; background: #E7F7F2; border-color: #B4E4D6; }
+.sd-badge.purple { color: #3730A3; background: #EEEEFF; border-color: #C6C3F7; }
+.sd-badge.amber { color: #965304; background: #FFF5E3; border-color: #F0D29C; }
+.sd-badge.red { color: #B01F32; background: #FFEDF0; border-color: #F2B8C0; }
+.sd-badge.muted { color: #5D7094; background: #F2F5FC; border-color: #D8E2F5; }
+
+/* Animated Pointer Cursor */
+.demo-cursor {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  z-index: 30;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.45));
+}
+.click-ring {
+  position: absolute;
+  width: 38px;
+  height: 38px;
+  border: 2px solid #0044FF;
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(0.2);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 29;
+}
+
+/* ==================== ACT 5: SOURCE TOPOLOGY & SKILL.MD DIFF ==================== */
+#s5 {
+  padding: 104px 72px 60px;
+  display: flex;
+  flex-direction: column;
+}
+.split-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 28px;
+  flex: 1;
+  min-height: 0;
+}
+.glass-card {
+  background: rgba(9, 16, 35, 0.86);
+  border: 1px solid rgba(114, 158, 255, 0.28);
+  border-top: 3px solid var(--cobalt);
+  border-radius: 3px;
+  padding: 26px 28px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+}
+.glass-card.light {
+  background: #FFFFFF;
+  color: #0D2052;
+  border-color: #9FB8F5;
+  border-top: 3px solid #0044FF;
+}
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 16px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid rgba(114, 158, 255, 0.22);
+}
+.glass-card.light .card-head { border-bottom-color: #D2DEF7; }
+.card-head h3 { font-size: 20px; font-weight: 800; letter-spacing: -0.4px; }
+.src-box {
+  border: 1px solid #D2DEF7;
+  background: #F8FAFF;
+  border-radius: 2px;
+  padding: 16px 18px;
+  margin-bottom: 14px;
+}
+.src-box .src-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.src-box code {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: #0D2052;
+  background: #EDF2FF;
+  padding: 3px 8px;
+  border-radius: 2px;
+  display: inline-block;
+}
+.src-entry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 12px;
+  margin-top: 8px;
+  background: #FFFFFF;
+  border: 1px solid #DDE7FA;
+  border-radius: 2px;
+  font-size: 13px;
+}
+.src-entry .e-path { font-family: var(--mono); font-size: 12px; color: #3D537A; }
+.callout-note {
+  margin-top: auto;
+  padding: 13px 16px;
+  background: #EDF2FF;
+  border-left: 3px solid #0044FF;
+  color: #0D2052;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.diff-code {
+  font-family: var(--mono);
+  font-size: 14px;
+  line-height: 1.72;
+  background: #060B18;
+  border: 1px solid rgba(114, 158, 255, 0.24);
+  border-radius: 2px;
+  padding: 16px 0;
+  flex: 1;
+  overflow: hidden;
+}
+.diff-line {
+  padding: 2px 20px;
+  white-space: pre;
+  color: #9BB4E3;
+}
+.diff-line.del {
+  background: rgba(244, 63, 94, 0.16);
+  color: #FDA4AF;
+  border-left: 3px solid #F43F5E;
+}
+.diff-line.add {
+  background: rgba(16, 185, 129, 0.16);
+  color: #6EE7B7;
+  border-left: 3px solid #10B981;
+}
+.diff-line.hdr {
+  color: #60A5FA;
+  background: rgba(0, 68, 255, 0.12);
+  font-weight: 600;
+}
+
+/* ==================== ACT 6: COMPATIBILITY MATRIX ==================== */
+#s6 {
+  padding: 104px 72px 60px;
+  display: flex;
+  flex-direction: column;
+}
+.matrix-layout {
+  display: grid;
+  grid-template-columns: 1.55fr 0.72fr;
+  gap: 24px;
+  flex: 1;
+  min-height: 0;
+}
+.matrix-board {
+  position: relative;
+  background: #FFFFFF;
+  color: #0D2052;
+  border-radius: 4px;
+  border: 1px solid #9FB8F5;
+  border-top: 3px solid #0044FF;
+  overflow: hidden;
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.55);
+}
+.m-row {
+  display: grid;
+  grid-template-columns: 230px repeat(5, 1fr);
+  align-items: center;
+  min-height: 82px;
+  padding: 0 22px;
+  border-top: 1px solid #E6EDFC;
+}
+.m-row.head {
+  border-top: none;
+  min-height: 54px;
+  background: #F3F6FF;
+  border-bottom: 1px solid #D2DEF7;
+  font-size: 13px;
+  font-weight: 800;
+  color: #0D2052;
+}
+.m-row.head div {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.m-cell {
+  display: flex;
+  align-items: center;
+}
+.scan-beam {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 110px;
+  background: linear-gradient(90deg, rgba(0,68,255,0), rgba(0,68,255,0.22), rgba(0,68,255,0));
+  border-right: 2px solid #0044FF;
+  pointer-events: none;
+  left: -140px;
+}
+.evidence-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.tier-item {
+  padding: 15px 18px;
+  background: rgba(13, 28, 66, 0.72);
+  border: 1px solid rgba(114, 158, 255, 0.26);
+  border-radius: 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.tier-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 700;
+  font-size: 15px;
+}
+.tier-desc { font-size: 12.5px; color: #9BB4E3; line-height: 1.5; }
+.health-box {
+  margin-top: auto;
+  padding: 16px 18px;
+  background: rgba(244, 63, 94, 0.12);
+  border: 1px solid rgba(244, 63, 94, 0.45);
+  border-left: 3px solid #F43F5E;
+  border-radius: 2px;
+}
+.health-box strong { color: #FDA4AF; font-size: 14px; display: block; margin-bottom: 6px; }
+.health-box p { font-size: 12.5px; color: #FECDD3; line-height: 1.55; }
+
+/* ==================== NEW ACT 7: 14-CATEGORY RULESET & MCP SYNC ==================== */
+#s7-rules {
+  padding: 100px 68px 56px;
+  display: flex;
+  flex-direction: column;
+}
+.rules-layout {
+  display: grid;
+  grid-template-columns: 1.38fr 0.92fr;
+  gap: 24px;
+  flex: 1;
+  min-height: 0;
+}
+.rules-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(7, 1fr);
+  gap: 10px;
+}
+.rule-tile {
+  background: rgba(10, 17, 36, 0.86);
+  border: 1px solid rgba(114, 158, 255, 0.24);
+  border-left: 3px solid rgba(96, 165, 250, 0.55);
+  border-radius: 2px;
+  padding: 11px 15px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.rule-tile.high {
+  border-left-color: #0044FF;
+  background: rgba(12, 24, 54, 0.9);
+}
+.rule-tile.mcp-hl {
+  border: 1px solid #4D82FF;
+  border-left: 3px solid #60A5FA;
+  background: linear-gradient(135deg, rgba(0, 68, 255, 0.26), rgba(13, 32, 82, 0.92));
+  box-shadow: 0 0 26px rgba(0, 68, 255, 0.35);
+}
+.rule-num {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 700;
+  color: #60A5FA;
+  width: 24px;
+  flex: none;
+}
+.rule-body { flex: 1; min-width: 0; }
+.rule-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.rule-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: #FFFFFF;
+  white-space: nowrap;
+}
+.rule-desc {
+  font-size: 12px;
+  color: #9BB4E3;
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.risk-pill {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 2px;
+  flex: none;
+}
+.risk-pill.hi {
+  background: rgba(244, 63, 94, 0.18);
+  border: 1px solid rgba(244, 63, 94, 0.5);
+  color: #FDA4AF;
+}
+.risk-pill.md {
+  background: rgba(245, 158, 11, 0.16);
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  color: #FCD34D;
+}
+.mcp-col {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-height: 0;
+}
+.mcp-card {
+  background: #FFFFFF;
+  color: #0D2052;
+  border: 1px solid #9FB8F5;
+  border-top: 3px solid #0044FF;
+  border-radius: 3px;
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+}
+.mcp-formats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.fmt-box {
+  background: #F4F7FF;
+  border: 1px solid #D2DEF7;
+  border-radius: 2px;
+  padding: 10px 11px;
+}
+.fmt-box strong {
+  display: block;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: #0044FF;
+}
+.fmt-box span {
+  display: block;
+  font-size: 11.5px;
+  color: #4E6288;
+  margin-top: 3px;
+}
+.mcp-guard {
+  padding: 11px 14px;
+  background: #0D2052;
+  color: #DCE7FF;
+  border-left: 3px solid #38BDF8;
+  border-radius: 2px;
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.65;
+}
+.mcp-guard b { color: #34D399; }
+.mcp-guard em { color: #FDA4AF; font-style: normal; text-decoration: line-through; }
+.roadmap-card {
+  flex: 1;
+  background: rgba(9, 16, 35, 0.88);
+  border: 1px solid rgba(114, 158, 255, 0.28);
+  border-top: 3px solid #3B82F6;
+  border-radius: 3px;
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.rm-steps {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 12px;
+}
+.rm-item {
+  padding: 15px 16px;
+  background: rgba(13, 28, 66, 0.65);
+  border: 1px solid rgba(114, 158, 255, 0.22);
+  border-radius: 2px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.rm-item.now {
+  border-color: #3B82F6;
+  background: rgba(0, 68, 255, 0.2);
+}
+.rm-item .rm-v {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: #60A5FA;
+}
+.rm-item .rm-t {
+  font-size: 16px;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin-top: 6px;
+}
+.rm-item .rm-d {
+  font-size: 12.5px;
+  color: #9BB4E3;
+  margin-top: 6px;
+  line-height: 1.55;
+}
+
+/* ==================== ACT 8: PREVIEW / ROLLBACK + CLI ==================== */
+#s7 {
+  padding: 104px 72px 60px;
+  display: flex;
+  flex-direction: column;
+}
+.s7-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  flex: 1;
+}
+.preview-dialog {
+  background: #FFFFFF;
+  color: #0D2052;
+  border: 1px solid #0D2052;
+  border-top: 4px solid #0044FF;
+  border-radius: 3px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 32px 84px rgba(0, 0, 0, 0.6);
+  position: relative;
+  overflow: hidden;
+}
+.dlg-head {
+  padding: 18px 24px;
+  border-bottom: 1px solid #D2DEF7;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.dlg-head h3 { font-size: 20px; font-weight: 800; }
+.dlg-body {
+  padding: 22px 24px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.dlg-kv {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.dlg-kv label { font-size: 11.5px; font-weight: 700; color: #4E6288; letter-spacing: 0.5px; }
+.dlg-kv code {
+  font-family: var(--mono);
+  font-size: 13px;
+  padding: 9px 12px;
+  background: #F4F7FF;
+  border: 1px solid #D2DEF7;
+  border-radius: 2px;
+  color: #0D2052;
+}
+.snap-banner {
+  padding: 12px 14px;
+  background: #EDF2FF;
+  border-left: 3px solid #0044FF;
+  font-size: 13px;
+  color: #0D2052;
+  font-weight: 500;
+}
+.dlg-foot {
+  padding: 16px 24px;
+  border-top: 1px solid #D2DEF7;
+  background: #F7FAFF;
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+.toast-bar {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: 78px;
+  padding: 13px 18px;
+  background: #0D2052;
+  border: 1px solid #0044FF;
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 16px 40px rgba(13, 32, 82, 0.35);
+}
+.terminal-card {
+  background: #050914;
+  border: 1px solid rgba(114, 158, 255, 0.35);
+  border-top: 4px solid #0044FF;
+  border-radius: 3px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 32px 84px rgba(0, 0, 0, 0.65);
+  overflow: hidden;
+}
+.term-head {
+  height: 44px;
+  background: #0B1226;
+  border-bottom: 1px solid rgba(114, 158, 255, 0.2);
+  display: flex;
+  align-items: center;
+  padding: 0 18px;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: #93B4FF;
+}
+.term-body {
+  padding: 24px 26px;
+  font-family: var(--mono);
+  font-size: 15px;
+  line-height: 1.85;
+  color: #DCE7FF;
+  flex: 1;
+}
+.t-prompt { color: #3B82F6; font-weight: 700; }
+.t-cmd { color: #FFFFFF; font-weight: 600; }
+.t-ok { color: #34D399; }
+.t-dim { color: #7C95C4; }
+.t-key { color: #60A5FA; }
+.t-cursor {
+  display: inline-block;
+  width: 9px;
+  height: 18px;
+  background: #0044FF;
+  vertical-align: middle;
+  margin-left: 3px;
+}
+
+/* ==================== ACT 8: FINALE ==================== */
+#s8 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.app-icon-tile {
+  width: 146px;
+  height: 146px;
+  border-radius: 32px;
+  background: #FFFFFF;
+  border: 2px solid #BFD4FF;
+  box-shadow: 0 28px 80px rgba(0, 68, 255, 0.45), 0 0 120px rgba(0, 68, 255, 0.32);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  margin-bottom: 34px;
+}
+.finale-title {
+  font-size: 92px;
+  font-weight: 800;
+  letter-spacing: -3px;
+  color: #FFFFFF;
+  line-height: 1.05;
+}
+.finale-sub {
+  font-size: 32px;
+  font-weight: 500;
+  color: #B8CEFF;
+  margin-top: 20px;
+  letter-spacing: 0.4px;
+}
+.finale-tags {
+  display: flex;
+  gap: 14px;
+  margin-top: 38px;
+}
+
+/* Browser-only playback bar (hidden during headless render) */
+#preview-bar {
+  position: fixed;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 999;
+  background: rgba(8, 13, 28, 0.9);
+  border: 1px solid rgba(96, 165, 250, 0.45);
+  border-radius: 4px;
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: #DCE7FF;
+}
+#preview-bar button {
+  background: #0044FF;
+  color: #fff;
+  border: none;
+  padding: 4px 12px;
+  border-radius: 2px;
+  cursor: pointer;
+  font-family: var(--mono);
+}
+#preview-bar input[type="range"] { width: 320px; accent-color: #0044FF; }
+body.render-mode #preview-bar { display: none !important; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="bg-canvas" width="1920" height="1080"></canvas>
+
+  <!-- Persistent Swiss Architectural HUD -->
+  <div class="hud" id="hud">
+    <div class="hud-corner hud-tl"><span class="hud-dot"></span>SKILLDOCK // 1.1</div>
+    <div class="hud-corner hud-tr" id="hud-act">00 / OVERVIEW</div>
+    <div class="hud-rail"></div>
+    <div class="hud-corner hud-bl">MULTI-AGENT SKILL INFRASTRUCTURE</div>
+    <div class="hud-corner hud-br" id="hud-tc">00:00.00 / 00:52.00</div>
+    <div class="hud-progress" id="hud-bar"></div>
+  </div>
+
+  <!-- ACT 1: THE CHAOS (0.0s - 5.5s) -->
+  <section class="scene" id="s1">
+    <div class="chaos-field" id="chaos-field"></div>
+    <div class="s1-center" id="s1-center">
+      <div class="kicker"><i></i>MULTI-AGENT REALITY</div>
+      <div class="hero-title" id="s1-h1">你的 Agent 越来越多<br><span class="accent">Skill 却散落各处</span></div>
+      <div class="hero-sub" id="s1-sub">软链接、同名异版、断链报错——改一份 Skill，究竟会影响谁？</div>
+    </div>
+  </section>
+
+  <!-- ACT 2: BRAND IGNITION (5.5s - 10.0s) -->
+  <section class="scene" id="s2">
+    <canvas id="voxel-canvas" width="1920" height="1080"></canvas>
+    <div class="s2-copy" id="s2-copy">
+      <div class="brand-lockup">
+        <span class="word-main">SkillDock</span>
+        <span class="word-dock">v1.1</span>
+      </div>
+      <div class="hero-sub" style="font-size:30px;color:#DCE7FF;font-weight:500;">跨 Agent 的 Skill 统一管理与兼容性平台</div>
+      <div class="s2-pills">
+        <span class="meta-pill">LOCAL-FIRST</span>
+        <span class="meta-pill">MACOS DESKTOP + CLI</span>
+        <span class="meta-pill">39+ AGENT PRESETS</span>
+        <span class="meta-pill">SNAPSHOT &amp; ROLLBACK</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACT 3: AGENT SWARM DISCOVERY (10.0s - 16.0s) -->
+  <section class="scene" id="s3">
+    <div class="scene-head">
+      <div>
+        <div class="kicker"><i></i>01 / MULTI-AGENT DISCOVERY</div>
+        <h2>一键自动探测，国内外 Agent 全家桶统一接入</h2>
+      </div>
+      <div class="sub-stat">
+        <strong id="s3-count">00</strong>
+        AGENTS DETECTED &amp; SYNCED
+      </div>
+    </div>
+    <div class="swarm-stage" id="swarm-stage">
+      <svg id="swarm-lines" viewBox="0 0 1776 670"></svg>
+      <div class="swarm-hub" id="swarm-hub">
+        <div class="hub-tag">UNIFIED CORE</div>
+        <div class="hub-title">SkillDock</div>
+        <div class="hub-path">~/.agents/skills/</div>
+      </div>
+      <div id="swarm-nodes"></div>
+    </div>
+    <div class="swarm-footer">
+      <div class="bento-stat"><span>内置国内外预设</span><strong>39+</strong></div>
+      <div class="bento-stat"><span>本机自动识别</span><strong id="s3-stat-a">18</strong></div>
+      <div class="bento-stat"><span>盘点 Skill 资产</span><strong id="s3-stat-s">45</strong></div>
+      <div class="bento-stat"><span>任意自定义目录</span><strong>∞</strong></div>
+    </div>
+  </section>
+
+  <!-- ACT 4: LIVE DESKTOP APP HERO (16.0s - 22.5s) -->
+  <section class="scene" id="s4">
+    <div class="s4-top">
+      <div>
+        <div class="kicker" style="margin-bottom:10px;"><i></i>02 / SWISS EDITORIAL DESKTOP</div>
+        <h2>打开即见全局——同源共享、同名异版一目了然</h2>
+      </div>
+      <div class="meta-pill" style="font-size:14px;color:#FFFFFF;border-color:#4D82FF;">原生 macOS · 本地零上传</div>
+    </div>
+    <div class="app-frame-wrap">
+      <div class="app-window" id="app-window">
+        <div class="mac-bar">
+          <span class="mac-dot r"></span><span class="mac-dot y"></span><span class="mac-dot g"></span>
+          <span class="mac-title">SkillDock — 技能库 · 本机用户目录</span>
+        </div>
+        <div class="app-body">
+          <aside class="sd-side">
+            <div class="sd-brand">
+              <canvas id="side-logo" width="184" height="48" style="width:92px;height:24px;image-rendering:pixelated;"></canvas>
+              <span class="sd-brand-sub">DOCK</span>
+            </div>
+            <div class="sd-nav active" id="nav-lib"><span>技能库</span></div>
+            <div class="sd-nav"><span>兼容矩阵</span></div>
+            <div class="sd-nav"><span>健康检查</span><b class="pill-cnt">23</b></div>
+            <div class="sd-nav"><span>操作记录</span></div>
+            <div class="sd-line"></div>
+            <div class="sd-label"><span>安装目录</span><span class="add">+ 添加</span></div>
+            <div class="sd-nav"><span>共享目录</span><b>46</b></div>
+            <div class="sd-nav"><span>Codex</span><b>12</b></div>
+            <div class="sd-nav"><span>Claude Code</span><b>14</b></div>
+            <div class="sd-nav"><span>Kimi Code</span><b>9</b></div>
+            <div class="sd-nav"><span>Cursor</span><b>11</b></div>
+            <div class="sd-nav"><span>WorkBuddy</span><b>19</b></div>
+            <div class="sd-foot">
+              <div class="sd-nav"><span>Agent 接入</span><b>18</b></div>
+              <div class="sd-stamp"><i></i>19:01:27</div>
+            </div>
+          </aside>
+          <div class="sd-main">
+            <div class="sd-header">
+              <h1>技能库</h1>
+              <span class="sd-scope">本机 ▾</span>
+              <div style="flex:1"></div>
+              <span class="sd-btn">重新扫描</span>
+              <span class="sd-btn blue">+ 导入 Skill</span>
+            </div>
+            <div class="sd-panorama">
+              <canvas id="app-pano-canvas" width="2540" height="304"></canvas>
+              <div class="sd-counts">
+                <div class="sd-stat"><span>技能总数</span><div class="px-num">45</div></div>
+                <div class="sd-stat"><span>安装入口</span><div class="px-num">96</div></div>
+                <div class="sd-stat"><span>同源共享</span><div class="px-num">28</div></div>
+                <div class="sd-stat accent"><span>待检查</span><div class="px-num">23</div></div>
+                <div class="sd-stat accent"><span>已接 Agent</span><div class="px-num">18</div></div>
+              </div>
+            </div>
+            <div class="sd-tools">
+              <div class="sd-tab active" id="tab-all">全部</div>
+              <div class="sd-tab" id="tab-shared">同源共享</div>
+              <div class="sd-tab" id="tab-dup">同名多份</div>
+              <div class="sd-tab">已停用</div>
+              <div class="sd-search"><span>搜索 Skill</span><kbd>⌘ K</kbd></div>
+            </div>
+            <div class="sd-table" id="sd-table-body"></div>
+          </div>
+        </div>
+      </div>
+      <div class="click-ring" id="s4-ring"></div>
+      <svg class="demo-cursor" id="s4-cursor" viewBox="0 0 24 24">
+        <path d="M3 2l7.5 19.5 3.1-7.4 7.4-3.1L3 2z" fill="#0D2052" stroke="#FFFFFF" stroke-width="2"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ACT 5: SOURCE TOPOLOGY & DIFF (22.5s - 28.0s) -->
+  <section class="scene" id="s5">
+    <div class="scene-head">
+      <div>
+        <div class="kicker"><i></i>03 / SOURCE TRUTH &amp; DIFF</div>
+        <h2>同名异版逐行对比，解除链接绝不误删源文件</h2>
+      </div>
+      <div class="sub-stat">
+        <strong>find-skills</strong>
+        3 ENTRIES · 2 DISTINCT SOURCES
+      </div>
+    </div>
+    <div class="split-grid">
+      <div class="glass-card light" id="s5-left">
+        <div class="card-head">
+          <h3>安装来源拓扑 · find-skills</h3>
+          <span class="sd-badge purple">同名异版</span>
+        </div>
+        <div class="src-box" id="s5-src-a">
+          <div class="src-meta">
+            <strong>源文件 A</strong>
+            <span class="sd-badge">v1.4.2</span>
+            <code>sha: 8f3a2c91e0</code>
+          </div>
+          <code>~/.agents/skills/find-skills/SKILL.md</code>
+          <div class="src-entry">
+            <span><strong>共享目录</strong> · 实体文件夹</span>
+            <span class="e-path">~/.agents/skills/find-skills</span>
+          </div>
+          <div class="src-entry">
+            <span><strong>Claude Code</strong> · 软链接 → 源文件 A</span>
+            <span class="sd-badge">解除链接保留源文件</span>
+          </div>
+        </div>
+        <div class="src-box" id="s5-src-b" style="border-color:#C6C3F7;background:#F7F7FF;">
+          <div class="src-meta">
+            <strong>源文件 B</strong>
+            <span class="sd-badge purple">SkillHub 分支</span>
+            <code>sha: 4b9d7e12a4</code>
+          </div>
+          <code>~/.workbuddy/skills/find-skills__skillhub/SKILL.md</code>
+          <div class="src-entry">
+            <span><strong>WorkBuddy</strong> · 独立副本</span>
+            <span class="sd-badge amber">与源文件 A 存在差异</span>
+          </div>
+        </div>
+        <div class="src-box" style="border-color:#CBD9FF;background:#F3F7FF;">
+          <div class="src-meta">
+            <strong>影响范围评估</strong>
+            <span class="sd-badge green">已隔离保护</span>
+          </div>
+          <div style="font-size:13px;color:#2C426B;line-height:1.65;">
+            • 编辑 <strong>源文件 A</strong> → 同步生效于 <strong>共享目录 + Claude Code</strong><br>
+            • 解除 Claude Code 软链接 → <strong>源文件 A 完整保留</strong><br>
+            • WorkBuddy 独立副本互不干扰，可按需一键同步合并
+          </div>
+        </div>
+        <div class="callout-note">
+          清晰区分「解除入口」与「删除源文件」，避免牵一发而动全身。
+        </div>
+      </div>
+
+      <div class="glass-card" id="s5-right">
+        <div class="card-head">
+          <h3>文件对比 · SKILL.md Diff</h3>
+          <span class="meta-pill" style="padding:4px 10px;">源文件 A vs 源文件 B</span>
+        </div>
+        <div class="diff-code" id="diff-lines"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACT 6: COMPATIBILITY MATRIX & HEALTH (28.0s - 33.5s) -->
+  <section class="scene" id="s6">
+    <div class="scene-head">
+      <div>
+        <div class="kicker"><i></i>04 / COMPATIBILITY MATRIX &amp; HEALTH</div>
+        <h2>跨 Agent 兼容性矩阵，每条结论都附带检查证据</h2>
+      </div>
+      <div class="sub-stat">
+        <strong>132 RULES</strong>
+        STATIC · LOAD · EXECUTION TIERS
+      </div>
+    </div>
+    <div class="matrix-layout">
+      <div class="matrix-board" id="matrix-board">
+        <div class="scan-beam" id="matrix-beam"></div>
+        <div class="m-row head">
+          <div>Skill 名称</div>
+          <div>Codex</div>
+          <div>Claude Code</div>
+          <div>Kimi Code</div>
+          <div>Cursor</div>
+          <div>WorkBuddy</div>
+        </div>
+        <div id="matrix-rows"></div>
+      </div>
+      <div class="glass-card evidence-card" id="s6-evidence">
+        <div class="card-head" style="margin-bottom:4px;">
+          <h3>三层验证分级 · archify</h3>
+          <span class="meta-pill" style="padding:3px 9px;color:#34D399;border-color:rgba(16,185,129,0.5);">EVIDENCE</span>
+        </div>
+        <div class="tier-item" id="tier-1">
+          <div class="tier-top"><span>01 · 静态检查</span><span class="sd-badge green">已通过</span></div>
+          <div class="tier-desc">元数据格式、软链接真实指向、本地引用文件与命令依赖均已核验。</div>
+        </div>
+        <div class="tier-item" id="tier-2">
+          <div class="tier-top"><span>02 · 加载验证</span><span class="sd-badge">共享候选</span></div>
+          <div class="tier-desc">位于 ~/.agents/skills，支持 Kimi / Codex / Cursor 共享目录探测。</div>
+        </div>
+        <div class="tier-item" id="tier-3">
+          <div class="tier-top"><span>03 · 执行验证</span><span class="sd-badge muted">待验证</span></div>
+          <div class="tier-desc">缺少实测证据时明确标示「待验证」，绝不虚报可用状态。</div>
+        </div>
+        <div class="health-box" id="s6-health">
+          <strong>健康检查 · 实时捕获风险</strong>
+          <p>自动定位断链软链接、缺失引用路径、YAML 头格式异常与缺失 CLI 命令依赖。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEW ACT 7: 14-CATEGORY RULESET & MCP SYNC + ROADMAP (33.5s - 41.5s) -->
+  <section class="scene" id="s7-rules">
+    <div class="scene-head" style="margin-bottom:24px;">
+      <div>
+        <div class="kicker"><i></i>05 / 14-CATEGORY CHECKLIST &amp; MCP SYNC</div>
+        <h2>14 类 · 132 项跨 Agent 限制清单，覆盖 MCP 脱敏同步</h2>
+      </div>
+      <div class="sub-stat">
+        <strong>14 × 132</strong>
+        FULL LIMITATION RADAR + V1→V4
+      </div>
+    </div>
+    <div class="rules-layout">
+      <div class="rules-grid" id="rules-grid"></div>
+      <div class="mcp-col">
+        <div class="mcp-card" id="mcp-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <strong style="font-size:18px;font-weight:800;letter-spacing:-0.4px;">MCP 配置统一盘点与脱敏同步</strong>
+            <span class="sd-badge">V2 只读 → V3 同步</span>
+          </div>
+          <div class="mcp-formats">
+            <div class="fmt-box"><strong>Claude JSON</strong><span>settings / mcp.json</span></div>
+            <div class="fmt-box"><strong>Codex TOML</strong><span>config.toml 映射</span></div>
+            <div class="fmt-box"><strong>YAML / 通用</strong><span>stdio · SSE · HTTP</span></div>
+          </div>
+          <div class="mcp-guard">
+            <div># 共享配置自动脱敏 · 明文密钥零泄露</div>
+            <div>api_key: <em>"sk-live-9f8a..."</em> → <b>"${OPENAI_API_KEY}"</b></div>
+            <div>✓ 保留各端专属字段与注释 · 同步前备份 · 按 Agent 单独回滚</div>
+          </div>
+        </div>
+        <div class="roadmap-card" id="roadmap-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <strong style="font-size:17px;font-weight:800;color:#FFFFFF;">完整产品演进路线 · 个人 → 作者 → 团队</strong>
+            <span class="meta-pill" style="padding:3px 9px;font-size:11px;">ROADMAP</span>
+          </div>
+          <div class="rm-steps">
+            <div class="rm-item now">
+              <div class="rm-v">V1.0 · 本机管理 (已落地)</div>
+              <div class="rm-t">盘点 · 矩阵 · 预览回滚</div>
+              <div class="rm-d">桌面端 + CLI，先接管已有目录与软链关系</div>
+            </div>
+            <div class="rm-item">
+              <div class="rm-v">V2.0 · 兼容性中心</div>
+              <div class="rm-t">MCP 只读盘点 · 冲突分析</div>
+              <div class="rm-d">依赖解析、能力库、核对 Skill 所需 MCP 就绪度</div>
+            </div>
+            <div class="rm-item">
+              <div class="rm-v">V3.0 · 按需加载与验证</div>
+              <div class="rm-t">MCP 脱敏同步 · 回归测试</div>
+              <div class="rm-d">按项目/任务按需启用控预算，自动触发正反向测试</div>
+            </div>
+            <div class="rm-item">
+              <div class="rm-v">V4.0 · 团队治理与 MCP 服务</div>
+              <div class="rm-t">私有仓库 · 审计 · CI/CD</div>
+              <div class="rm-d">多设备同步、权限策略、对外提供 MCP 诊断能力</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACT 8: PREVIEW / ROLLBACK + CLI (41.5s - 47.0s) -->
+  <section class="scene" id="s7">
+    <div class="scene-head">
+      <div>
+        <div class="kicker"><i></i>06 / SAFE CHANGES &amp; CLI AUTOMATION</div>
+        <h2>先预览影响范围，再执行分发——随时一键回滚</h2>
+      </div>
+      <div class="sub-stat">
+        <strong>ATOMIC TX</strong>
+        DESKTOP GUI + SCRIPT-READY CLI
+      </div>
+    </div>
+    <div class="s7-grid">
+      <div class="preview-dialog" id="s7-dialog">
+        <div class="dlg-head">
+          <h3>变更预览 · 分发共享链接</h3>
+          <span class="sd-badge">共享链接</span>
+        </div>
+        <div class="dlg-body">
+          <div class="dlg-kv">
+            <label>操作来源 (真实源文件)</label>
+            <code>~/.agents/skills/archify/SKILL.md</code>
+          </div>
+          <div class="dlg-kv">
+            <label>目标位置 · Kimi Code</label>
+            <code>~/.kimi/skills/archify → ~/.agents/skills/archify</code>
+          </div>
+          <div class="dlg-kv">
+            <label>自动快照与恢复点</label>
+            <code>~/Library/Application Support/SkillDock/Transactions/tx-20261223-09</code>
+          </div>
+          <div class="snap-banner">
+            应用前自动备份目标状态并建立事务记录；执行后立即复检，出错可一键还原。
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:6px;">
+            <div style="padding:12px 14px;border:1px solid #D2DEF7;background:#F8FAFF;border-radius:2px;">
+              <div style="font-family:var(--mono);font-size:11px;color:#0044FF;font-weight:700;">STEP 01</div>
+              <div style="font-size:13.5px;font-weight:700;color:#0D2052;margin-top:4px;">预览影响范围</div>
+              <div style="font-size:11.5px;color:#4E6288;margin-top:2px;">列出全部受影响入口</div>
+            </div>
+            <div style="padding:12px 14px;border:1px solid #D2DEF7;background:#F8FAFF;border-radius:2px;">
+              <div style="font-family:var(--mono);font-size:11px;color:#0044FF;font-weight:700;">STEP 02</div>
+              <div style="font-size:13.5px;font-weight:700;color:#0D2052;margin-top:4px;">自动本地快照</div>
+              <div style="font-size:11.5px;color:#4E6288;margin-top:2px;">事务目录原子归档</div>
+            </div>
+            <div style="padding:12px 14px;border:1px solid #D2DEF7;background:#F8FAFF;border-radius:2px;">
+              <div style="font-family:var(--mono);font-size:11px;color:#0044FF;font-weight:700;">STEP 03</div>
+              <div style="font-size:13.5px;font-weight:700;color:#0D2052;margin-top:4px;">复检与一键回滚</div>
+              <div style="font-size:11.5px;color:#4E6288;margin-top:2px;">异常秒级无损还原</div>
+            </div>
+          </div>
+        </div>
+        <div class="toast-bar" id="s7-toast" style="opacity:0;transform:translateY(14px);">
+          <span style="width:10px;height:10px;background:#10B981;display:inline-block;"></span>
+          <span>已完成分发并复检通过 · 快照已归档，支持随时一键回滚</span>
+        </div>
+        <div class="dlg-foot">
+          <span class="sd-btn">上一步</span>
+          <span class="sd-btn blue" id="s7-apply-btn">确认共享链接</span>
+        </div>
+        <div class="click-ring" id="s7-ring"></div>
+        <svg class="demo-cursor" id="s7-cursor" viewBox="0 0 24 24">
+          <path d="M3 2l7.5 19.5 3.1-7.4 7.4-3.1L3 2z" fill="#0D2052" stroke="#FFFFFF" stroke-width="2"/>
+        </svg>
+      </div>
+
+      <div class="terminal-card" id="s7-term">
+        <div class="term-head">
+          <span class="mac-dot r"></span><span class="mac-dot y"></span><span class="mac-dot g"></span>
+          <span style="margin-left:10px;">zsh — skilldock CLI (macOS)</span>
+        </div>
+        <div class="term-body" id="term-output"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACT 8: MONUMENTAL FINALE (39.0s - 44.0s) -->
+  <section class="scene" id="s8">
+    <div class="app-icon-tile" id="s8-icon">
+      <canvas id="app-icon-canvas" width="292" height="292" style="width:146px;height:146px;"></canvas>
+    </div>
+    <div class="finale-title" id="s8-title">SkillDock</div>
+    <div class="finale-sub" id="s8-sub">让每一份 Skill，在所有 Agent 上安心运行</div>
+    <div class="finale-tags" id="s8-tags">
+      <span class="meta-pill">MACOS DESKTOP + CLI</span>
+      <span class="meta-pill">39+ AGENTS</span>
+      <span class="meta-pill">14类 · 132项限制规则</span>
+      <span class="meta-pill">MCP 脱敏同步</span>
+      <span class="meta-pill">LOCAL-FIRST</span>
+    </div>
+  </section>
+</div>
+
+<div id="preview-bar">
+  <button id="play-btn">Pause</button>
+  <input id="scrub" type="range" min="0" max="52" step="0.033" value="0">
+  <span id="scrub-lbl">00.00s / 52.00s</span>
+</div>
+
+<script>
+"use strict";
+
+const TOTAL_DUR = 52.0;
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const norm = (t, a, b) => clamp((t - a) / (b - a));
+const easeOut = x => 1 - Math.pow(1 - clamp(x), 3);
+const easeInOut = x => { x = clamp(x); return x < 0.5 ? 4*x*x*x : 1 - Math.pow(-2*x + 2, 3)/2; };
+const easeBack = x => { x = clamp(x); const c1 = 1.45, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const lerp = (a, b, t) => a + (b - a) * t;
+
+// ============================================================
+// REUSE AUTHENTIC SKILLDOCK PIXEL ART & VENDOR EMBLEMS
+// ============================================================
+const heroLetters = {
+  S: ["11111","10000","10000","11111","00001","00001","11111"],
+  K: ["10001","10010","10100","11000","10100","10010","10001"],
+  I: ["111","010","010","010","010","010","111"],
+  L: ["1000","1000","1000","1000","1000","1000","1111"]
+};
+const skillWordmark = [
+  ".B...l......b.............N....",
+  "....B..b.B.............B.......",
+  "..l.........................b..",
+  "BBBB.B..B.BBB.B....B...........",
+  "B....B.B...B..B....B.......l...",
+  "BBBB.BB....B..B....B...........",
+  "...B.B.B...B..B....B...........",
+  "BBBB.B..B.BBB.BBBB.BBBB........"
+];
+const skillPalette = { B:"#0044FF", N:"#0D2052", b:"#336AFF", l:"#B8CEFF", W:"#FFFFFF" };
+
+const pixelIcons = {
+  codex:"..111111../.11....11./11......11/11.11...11/11..11..11/11.11...11/11...11.11/.11....11./..111111../..........",
+  claude:"....11..../.1..11..1./..111111../...1111.../1111111111/...1111.../..111111../.1..11..1./....11..../..........",
+  kimi:"11..111.11/11.111..11/11111...11/1111....11/11111...11/11.111..11/11..111.11/11...11111/11....1111/..........",
+  cursor:"1111111111/111....111/1.11...1.1/1..11..1.1/1...1111.1/1....111.1/1...1111.1/1..11..1.1/1111...111/1111111111",
+  gemini:"....11..../....11..../...1111.../..111111../1111111111/..111111../...1111.../....11..../....11..../..........",
+  opencode:"1111111111/1111111111/11......11/11.1111.11/11.1111.11/11.1111.11/11.1111.11/11......11/1111111111/1111111111",
+  deepseek:"..111111../.11111111./11..11..11/11.1111.11/11..11..11/1111111111/.11111111./..111111../...1111.../..........",
+  workbuddy:"11..11..11/11..11..11/11..11..11/1111111111/.11111111./.11....11./.11.11.11./.11....11./.11111111./..........",
+  trae:"1111111111/1111111111/...1111.../..11..11../..11..11../..11..11../..11..11../..11..11../..11..11../..........",
+  qwen:".1111111../111...111./11.111.11./11.1.1.11./11.111.11./111...111./.11111111./......111./.......11./..........",
+  copilot:"..111111../.11111111./11.1111.11/11..11..11/1111111111/11.1111.11/11.1..1.11/.11111111./..11..11../..........",
+  openclaw:"111....111/1111..1111/11.1..1.11/11..11..11/.11111111./.11.11.11./..111111../...1111.../..11..11../.........."
+};
+
+function makePixelSvg(key, size = 18) {
+  const rows = (pixelIcons[key] || pixelIcons.codex).split("/");
+  let rects = "";
+  rows.forEach((r, y) => {
+    for (let x = 0; x < r.length; x++) {
+      if (r[x] === "1") rects += `<rect x="${x}" y="${y}" width="1" height="1" fill="currentColor"/>`;
+    }
+  });
+  return `<svg width="${size}" height="${size}" viewBox="0 0 10 10" shape-rendering="crispEdges">${rects}</svg>`;
+}
+
+// ============================================================
+// STATIC ASSETS SETUP (Logos, Chaos Chips, Swarm Nodes, Tables)
+// ============================================================
+
+// 1. Sidebar pixel wordmark
+(function drawSideLogo() {
+  const cv = document.getElementById("side-logo");
+  const c = cv.getContext("2d");
+  const px = 6;
+  skillWordmark.forEach((row, j) => [...row].forEach((ch, i) => {
+    if (!skillPalette[ch]) return;
+    c.fillStyle = skillPalette[ch];
+    c.fillRect(i * px, j * px, px, px);
+  }));
+})();
+
+// 2. Official macOS App Icon canvas (from Tools/Icon.swift)
+(function drawAppIcon() {
+  const cv = document.getElementById("app-icon-canvas");
+  const c = cv.getContext("2d");
+  const W = cv.width, H = cv.height;
+  c.fillStyle = "#FFFFFF";
+  c.fillRect(0, 0, W, H);
+  // Fine architectural grid
+  c.fillStyle = "#EBF1FF";
+  for (let p = 24; p < W; p += 24) {
+    c.fillRect(p, 0, 1.5, H);
+    c.fillRect(0, p, W, 1.5);
+  }
+  // Floating detached pixel particles
+  const pts = [
+    [52, 54, 12, "#0044FF", false], [74, 38, 9, "#B8CEFF", false],
+    [94, 62, 8, "#0D2052", false], [118, 32, 10, "#0044FF", false],
+    [144, 52, 9, "#0044FF", true], [176, 40, 11, "#B8CEFF", false],
+    [206, 58, 9, "#0D2052", false], [228, 42, 12, "#0044FF", false]
+  ];
+  for (const [x, y, s, col, hollow] of pts) {
+    if (hollow) { c.strokeStyle = col; c.lineWidth = 2; c.strokeRect(x, y, s, s); }
+    else { c.fillStyle = col; c.fillRect(x, y, s, s); }
+  }
+  // Extruded voxel SKILL
+  const rows = [
+    "BBBB.B..B.BBB.B...B..",
+    "B....B.B...B..B...B..",
+    "BBBB.BB....B..B...B..",
+    "...B.B.B...B..B...B..",
+    "BBBB.B..B.BBB.BBB.BBB"
+  ];
+  const cell = 11.4, depth = 4, sx = 28, sy = 116;
+  rows.forEach((r, ry) => [...r].forEach((ch, rx) => {
+    if (ch !== "B") return;
+    const x = sx + rx * cell, y = sy + ry * cell;
+    c.fillStyle = "#0D2052";
+    c.fillRect(x + depth, y + depth, cell, cell);
+    c.fillStyle = "#0044FF";
+    c.fillRect(x, y, cell - 0.6, cell - 0.6);
+  }));
+  // Subtle baseline mark
+  c.fillStyle = "#0D2052";
+  c.fillRect(28, 212, 10, 10);
+  c.fillRect(44, 212, 34, 4);
+  c.fillRect(44, 219, 18, 3);
+})();
+
+// 3. Chaos floating path chips (Act 1)
+const chaosItems = [
+  { text: "~/.claude/skills/find-skills", tag: "软链接", x: 110, y: 170, z: 1.0, cls: "" },
+  { text: "~/.agents/skills/find-skills__skillhub", tag: "同名异版", x: 1290, y: 160, z: 1.2, cls: "warn" },
+  { text: "~/.codex/skills/trace-code-data", tag: "独立副本", x: 180, y: 810, z: 0.9, cls: "" },
+  { text: "~/.kimi/skills/archify", tag: "未同步", x: 1410, y: 780, z: 1.1, cls: "warn" },
+  { text: "~/.cursor/skills/browser-core", tag: "断链失效", x: 1380, y: 390, z: 0.95, cls: "err" },
+  { text: "~/.workbuddy/skills/smart-charts", tag: "版本漂移", x: 85, y: 520, z: 1.15, cls: "warn" },
+  { text: "~/.gemini/skills/orchestration", tag: "权限冲突", x: 1330, y: 600, z: 0.85, cls: "err" },
+  { text: "~/.dsh/skills/openui", tag: "2 份源文件", x: 240, y: 330, z: 1.05, cls: "warn" },
+  { text: "~/.trae-cn/skills/skill-builder", tag: "未知来源", x: 740, y: 140, z: 0.8, cls: "" },
+  { text: "~/.openclaw/skills/cli-anything", tag: "缺少依赖", x: 820, y: 865, z: 1.0, cls: "err" }
+];
+const chaosField = document.getElementById("chaos-field");
+const chaosEls = chaosItems.map(it => {
+  const el = document.createElement("div");
+  el.className = "chaos-chip " + it.cls;
+  el.innerHTML = `<span class="chip-tag">${it.tag}</span><span>${it.text}</span>`;
+  el.style.left = it.x + "px";
+  el.style.top = it.y + "px";
+  chaosField.appendChild(el);
+  return { el, ...it };
+});
+
+// 4. Swarm Agent Nodes (Act 3) — 12 crisp Bento cards orbiting Unified Core
+const swarmAgents = [
+  { key: "codex",     name: "Codex",           path: "~/.codex/skills",       x: 110,  y: 44,  delay: 0.00 },
+  { key: "claude",    name: "Claude Code",     path: "~/.claude/skills",      x: 420,  y: 22,  delay: 0.14 },
+  { key: "kimi",      name: "Kimi Code",       path: "~/.kimi/skills",        x: 1130, y: 22,  delay: 0.24 },
+  { key: "cursor",    name: "Cursor",          path: "~/.cursor/skills",      x: 1440, y: 44,  delay: 0.36 },
+  { key: "gemini",    name: "Gemini CLI",      path: "~/.gemini/skills",      x: 50,   y: 225, delay: 0.48 },
+  { key: "workbuddy", name: "WorkBuddy",       path: "~/.workbuddy/skills",   x: 340,  y: 245, delay: 0.60 },
+  { key: "deepseek",  name: "DeepSeek",        path: "~/.dsh/skills",         x: 1210, y: 245, delay: 0.72 },
+  { key: "opencode",  name: "OpenCode",        path: "~/.config/opencode",    x: 1500, y: 225, delay: 0.84 },
+  { key: "trae",      name: "Trae CN",         path: "~/.trae-cn/skills",     x: 110,  y: 440, delay: 0.96 },
+  { key: "qwen",      name: "Qwen Code",       path: "~/.qwen/skills",        x: 420,  y: 505, delay: 1.08 },
+  { key: "openclaw",  name: "OpenClaw",        path: "~/.openclaw/skills",    x: 1130, y: 505, delay: 1.20 },
+  { key: "copilot",   name: "GitHub Copilot",  path: "~/.copilot/skills",     x: 1440, y: 440, delay: 1.32 }
+];
+const swarmNodesHost = document.getElementById("swarm-nodes");
+const swarmSvg = document.getElementById("swarm-lines");
+const swarmEls = swarmAgents.map((a, idx) => {
+  const el = document.createElement("div");
+  el.className = "agent-node";
+  el.style.left = a.x + "px";
+  el.style.top = a.y + "px";
+  el.innerHTML = `
+    <div class="emblem-box">${makePixelSvg(a.key, 18)}</div>
+    <div class="a-info">
+      <div class="a-name">${a.name}<span class="a-dot"></span></div>
+      <div class="a-path">${a.path}</div>
+    </div>`;
+  swarmNodesHost.appendChild(el);
+
+  // Connecting path from center (888, 335) to card center
+  const cx = a.x + 113, cy = a.y + 32;
+  const mx = (888 + cx) * 0.5;
+  const svgWire = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  svgWire.setAttribute("d", `M 888 335 C ${mx} 335, ${mx} ${cy}, ${cx} ${cy}`);
+  svgWire.setAttribute("fill", "none");
+  svgWire.setAttribute("stroke", "#3B82F6");
+  svgWire.setAttribute("stroke-width", "1.8");
+  svgWire.setAttribute("stroke-opacity", "0.68");
+  const len = 900;
+  svgWire.setAttribute("stroke-dasharray", `${len}`);
+  svgWire.setAttribute("stroke-dashoffset", `${len}`);
+  swarmSvg.appendChild(svgWire);
+
+  // Data packet dot traveling along wire
+  const dot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+  dot.setAttribute("r", "4.5");
+  dot.setAttribute("fill", "#93C5FD");
+  swarmSvg.appendChild(dot);
+
+  return { ...a, el, svgWire, dot, cx, cy, mx };
+});
+
+// 5. SkillDock App Table Rows (Act 4)
+const appSkillsAll = [
+  { name: "archify",            roots: ["shared","codex","kimi","cursor"], entries: 4, badge: ["正常","green"],      cat: "shared" },
+  { name: "find-skills",        roots: ["shared","claude","workbuddy"],    entries: 3, badge: ["同名异版","purple"], cat: "dup" },
+  { name: "ai-teardown",        roots: ["shared","claude","kimi"],         entries: 3, badge: ["同名异版","purple"], cat: "dup" },
+  { name: "agent-browser-core", roots: ["shared","codex","cursor"],        entries: 3, badge: ["正常","green"],      cat: "shared" },
+  { name: "orchestration",      roots: ["shared","claude","gemini"],       entries: 3, badge: ["正常","green"],      cat: "shared" },
+  { name: "smart-charts",       roots: ["shared","workbuddy","kimi"],      entries: 3, badge: ["需检查","amber"],    cat: "shared" },
+  { name: "skill-builder",      roots: ["shared","workbuddy","codex"],     entries: 3, badge: ["同名异版","purple"], cat: "dup" }
+];
+const rootTitleMap = { shared:"共享目录", codex:"Codex", claude:"Claude", kimi:"Kimi", cursor:"Cursor", workbuddy:"WorkBuddy", gemini:"Gemini" };
+
+function renderAppTable(filterMode, hlIndex = -1) {
+  const host = document.getElementById("sd-table-body");
+  const rows = appSkillsAll.filter(s => filterMode === "all" || s.cat === filterMode);
+  host.innerHTML = `
+    <div class="sd-row head">
+      <div>Skill 名称 <span style="color:#0044FF">↑</span></div>
+      <div>安装位置</div><div>入口数</div><div>检查结果</div><div></div>
+    </div>` + rows.map((s, i) => `
+    <div class="sd-row ${i === hlIndex ? "hl" : ""}">
+      <div class="sd-skill">
+        <span style="width:20px;height:20px;background:#EDF2FF;border:1px solid #B8CEFF;display:inline-flex;align-items:center;justify-content:center;color:#0044FF;">
+          ${makePixelSvg(s.roots[1] || "codex", 12)}
+        </span>
+        ${s.name}
+      </div>
+      <div class="sd-roots">${s.roots.map(r => `<span class="sd-root-chip">${makePixelSvg(r === "shared" ? "opencode" : r, 12)}${rootTitleMap[r]}</span>`).join("")}</div>
+      <div style="font-family:var(--mono);font-weight:700;color:#0D2052;">${s.entries}</div>
+      <div><span class="sd-badge ${s.badge[1]}">${s.badge[0]}</span></div>
+      <div style="color:#8AA1CC;">›</div>
+    </div>`).join("");
+}
+
+// 6. Diff lines (Act 5)
+const diffScript = [
+  { cls: "hdr", text: "@@ find-skills/SKILL.md  源文件 A ↔ 源文件 B (SkillHub) @@" },
+  { cls: "",    text: "  name: find-skills" },
+  { cls: "del", text: "- version: 1.4.2" },
+  { cls: "add", text: "+ version: 1.6.0-skillhub" },
+  { cls: "",    text: "  description: Helps users discover and install agent skills" },
+  { cls: "del", text: "- registry: https://skills.sh/index.json" },
+  { cls: "add", text: "+ registry: https://skillhub.local/mirror/index.json" },
+  { cls: "add", text: "+ fallback_shared_dir: ~/.agents/skills" },
+  { cls: "",    text: "  allowed-tools:" },
+  { cls: "",    text: "    - Read" },
+  { cls: "del", text: "-   - Bash(npx skills:*)" },
+  { cls: "add", text: "+   - Bash(skilldock:*)" },
+  { cls: "add", text: "+   - MCP(skill-registry)" },
+  { cls: "",    text: "  compatibility: macOS · Codex / Claude Code / Kimi Code" }
+];
+const diffHost = document.getElementById("diff-lines");
+diffHost.innerHTML = diffScript.map((d, i) => `<div class="diff-line ${d.cls}" id="dl-${i}">${d.text}</div>`).join("");
+
+// 7. Compatibility Matrix Rows (Act 6)
+const matrixData = [
+  { skill: "archify",            cells: [["静态通过","green"],["静态通过","green"],["共享候选",""],["静态通过","green"],["无入口","muted"]] },
+  { skill: "find-skills",        cells: [["共享候选",""],["静态通过","green"],["共享候选",""],["无入口","muted"],["多份来源","purple"]] },
+  { skill: "agent-browser-core", cells: [["静态通过","green"],["静态通过","green"],["静态通过","green"],["静态通过","green"],["检查异常","red"]] },
+  { skill: "orchestration",      cells: [["共享候选",""],["静态通过","green"],["静态通过","green"],["共享候选",""],["静态通过","green"]] },
+  { skill: "smart-charts",       cells: [["静态通过","green"],["无入口","muted"],["共享候选",""],["无入口","muted"],["静态通过","green"]] },
+  { skill: "cli-anything",       cells: [["静态通过","green"],["静态通过","green"],["静态通过","green"],["共享候选",""],["静态通过","green"]] },
+  { skill: "ppt-master",         cells: [["静态通过","green"],["检查异常","red"],["共享候选",""],["无入口","muted"],["静态通过","green"]] },
+  { skill: "understand",         cells: [["静态通过","green"],["静态通过","green"],["静态通过","green"],["静态通过","green"],["静态通过","green"]] }
+];
+document.getElementById("matrix-rows").innerHTML = matrixData.map((r, ri) => `
+  <div class="m-row" id="mr-${ri}">
+    <div style="font-weight:700;font-size:14.5px;color:#0D2052;">${r.skill}</div>
+    ${r.cells.map((c, ci) => `<div class="m-cell" id="mc-${ri}-${ci}"><span class="sd-badge ${c[1]}">${c[0]}</span></div>`).join("")}
+  </div>`).join("");
+
+// 8. All 14 Limitation Categories from 多个 Agent 共用 Skill 限制清单.md
+const ruleCategories = [
+  { id: "01", name: "格式限制",     risk: "md", desc: "name/YAML 规范 · 500 行与相对引用" },
+  { id: "02", name: "数量限制",     risk: "md", desc: "最大加载上限 · 描述上下文预算截断" },
+  { id: "03", name: "发现与加载",   risk: "hi", desc: "扫描目录优先级 · 软链 · 热更新校验" },
+  { id: "04", name: "自动触发",     risk: "hi", desc: "误触发/漏触发/竞争 · 跨模型回归" },
+  { id: "05", name: "上下文与记忆", risk: "hi", desc: "预算占用 · 压缩留指令 · 子 Agent 继承" },
+  { id: "06", name: "运行环境",     risk: "hi", desc: "OS/架构/解释器版本 · 沙箱与容器" },
+  { id: "07", name: "工具与权限",   risk: "hi", desc: "内置工具 · allowed-tools · 授权范围" },
+  { id: "08", name: "Skill 依赖",   risk: "hi", desc: "前置 Skill · 循环依赖 · 包版本冲突" },
+  { id: "09", name: "指令冲突",     risk: "hi", desc: "系统/全局/项目规则冲突与覆盖机制" },
+  { id: "10", name: "脚本执行",     risk: "md", desc: "非交互终端 · 超时 · 重试副作用回滚" },
+  { id: "11", name: "并发与状态",   risk: "hi", desc: "并发写覆盖 · 缓存污染 · 端口/会话冲突" },
+  { id: "12", name: "安全与隐私",   risk: "hi", desc: "密钥防泄露 · 脚本审查 · 注入与隔离" },
+  { id: "13", name: "版本与维护",   risk: "md", desc: "变更影响面 · 版本锁定 · 快照复检" },
+  { id: "14", name: "MCP 配置同步", risk: "hi", desc: "JSON/TOML/YAML 脱敏同步 · 按端回滚", mcp: true }
+];
+document.getElementById("rules-grid").innerHTML = ruleCategories.map((c, idx) => `
+  <div class="rule-tile ${c.risk === "hi" ? "high" : ""} ${c.mcp ? "mcp-hl" : ""}" id="rt-${idx}">
+    <span class="rule-num">${c.id}</span>
+    <div class="rule-body">
+      <div class="rule-top">
+        <span class="rule-name">${c.name}</span>
+        <span class="risk-pill ${c.risk}">${c.risk === "hi" ? "高风险" : "中风险"}</span>
+      </div>
+      <div class="rule-desc">${c.desc}</div>
+    </div>
+  </div>`).join("");
+
+// ============================================================
+// CANVAS 1: PERSISTENT KIMI DEEP-SPACE ARCHITECTURAL BACKDROP
+// ============================================================
+const bgCv = document.getElementById("bg-canvas");
+const bgCtx = bgCv.getContext("2d");
+
+// Deterministic floating cobalt/ice pixel dust
+const dust = [];
+{
+  let s = 90210;
+  const rnd = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
+  for (let i = 0; i < 95; i++) {
+    dust.push({
+      x: rnd() * 1920,
+      y: rnd() * 1080,
+      size: rnd() > 0.78 ? 6 : (rnd() > 0.4 ? 4 : 2.5),
+      vy: 14 + rnd() * 28,
+      vx: (rnd() - 0.5) * 8,
+      col: rnd() > 0.72 ? "#0044FF" : (rnd() > 0.32 ? "#4D82FF" : "#B8CEFF"),
+      hollow: rnd() < 0.18,
+      alpha: 0.16 + rnd() * 0.45
+    });
+  }
+}
+
+function drawBackdrop(t) {
+  const c = bgCtx;
+  c.fillStyle = "#040710";
+  c.fillRect(0, 0, 1920, 1080);
+
+  // Subtle moving Klein Blue atmospheric glow (Kimi deep-space luminosity)
+  const gx = 960 + Math.sin(t * 0.25) * 260;
+  const gy = 480 + Math.cos(t * 0.2) * 140;
+  const grad = c.createRadialGradient(gx, gy, 40, gx, gy, 920);
+  const pulse = 0.24 + 0.08 * Math.sin(t * Math.PI * 2 * 0.5); // subtle 120BPM breath
+  grad.addColorStop(0, `rgba(0, 68, 255, ${pulse.toFixed(3)})`);
+  grad.addColorStop(0.5, "rgba(13, 32, 82, 0.14)");
+  grad.addColorStop(1, "rgba(4, 7, 16, 0)");
+  c.fillStyle = grad;
+  c.fillRect(0, 0, 1920, 1080);
+
+  // Architectural perspective horizon floor grid
+  const horizon = 710;
+  const vpX = 960 + Math.sin(t * 0.18) * 70;
+  c.save();
+  c.strokeStyle = "rgba(59, 130, 246, 0.13)";
+  c.lineWidth = 1;
+  c.beginPath();
+  for (let i = -18; i <= 18; i++) {
+    c.moveTo(vpX + i * 28, horizon);
+    c.lineTo(vpX + i * 168, 1090);
+  }
+  const scroll = (t * 0.55) % 1;
+  for (let k = 0; k < 10; k++) {
+    const p = (k + scroll) / 10;
+    const y = horizon + Math.pow(p, 2.05) * 380;
+    c.moveTo(0, y);
+    c.lineTo(1920, y);
+  }
+  c.stroke();
+
+  // Faint vertical Swiss grid lines across upper sky
+  c.strokeStyle = "rgba(148, 184, 255, 0.045)";
+  c.beginPath();
+  for (let x = 96; x < 1920; x += 96) {
+    c.moveTo(x, 76);
+    c.lineTo(x, horizon);
+  }
+  c.stroke();
+  c.restore();
+
+  // Rising pixel dust particles
+  for (const p of dust) {
+    const px = ((p.x + p.vx * t) % 1920 + 1920) % 1920;
+    const py = ((p.y - p.vy * t) % 1080 + 1080) % 1080;
+    c.globalAlpha = p.alpha;
+    if (p.hollow) {
+      c.strokeStyle = p.col;
+      c.lineWidth = 1.2;
+      c.strokeRect(px, py, p.size, p.size);
+    } else {
+      c.fillStyle = p.col;
+      c.fillRect(px, py, p.size, p.size);
+    }
+  }
+  c.globalAlpha = 1;
+}
+
+// ============================================================
+// CANVAS 2: ACT 2 HERO 3D EXTRUDED VOXEL "SKILL" ASSEMBLY
+// ============================================================
+const voxCv = document.getElementById("voxel-canvas");
+const voxCtx = voxCv.getContext("2d");
+
+const voxels = [];
+{
+  const word = ["S", "K", "I", "L", "L"];
+  const cell = 34;
+  const totalCols = word.reduce((acc, ch) => acc + heroLetters[ch][0].length, 0) + (word.length - 1) * 1.3;
+  const totalW = totalCols * cell;
+  const ox = Math.round((1920 - totalW) * 0.5);
+  const oy = 250;
+  let cx = ox;
+  let s = 202612;
+  const rnd = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
+  for (const ch of word) {
+    const rows = heroLetters[ch];
+    const cols = rows[0].length;
+    for (let r = 0; r < rows.length; r++) {
+      for (let col = 0; col < cols; col++) {
+        if (rows[r][col] !== "1") continue;
+        const tx = Math.round(cx + col * cell);
+        const ty = Math.round(oy + r * cell);
+        voxels.push({
+          tx, ty, cell,
+          sx: tx + (rnd() - 0.5) * 680,
+          sy: ty - 260 - rnd() * 380,
+          delay: (tx - ox) / totalW * 0.55 + rnd() * 0.22,
+          tone: r === rows.length - 1 && rnd() > 0.65 ? "#1E40AF" : (rnd() > 0.85 ? "#3B82F6" : "#0044FF"),
+          detach: r === 0 && (col === 0 || col === cols - 1) && rnd() < 0.38
+        });
+      }
+    }
+    cx += (cols + 1.3) * cell;
+  }
+}
+
+function drawVoxelSculpture(localT) {
+  const c = voxCtx;
+  c.clearRect(0, 0, 1920, 1080);
+
+  // Electric cobalt horizontal shockwave ring on ignition
+  const ringP = easeOut(norm(localT, 0.0, 1.3));
+  if (ringP > 0 && ringP < 1) {
+    c.save();
+    c.strokeStyle = `rgba(59, 130, 246, ${(1 - ringP) * 0.7})`;
+    c.lineWidth = 3 * (1 - ringP);
+    c.beginPath();
+    c.arc(960, 380, 60 + ringP * 680, 0, Math.PI * 2);
+    c.stroke();
+    c.restore();
+  }
+
+  // Plinth bar beneath sculpture
+  const plinthP = easeOut(norm(localT, 0.4, 1.25));
+  const pw = 1040 * plinthP;
+  c.fillStyle = "#0044FF";
+  c.fillRect(960 - pw / 2, 514, pw, 3);
+  c.fillStyle = "rgba(96, 165, 250, 0.22)";
+  c.fillRect(960 - pw / 2, 518, pw, 10);
+
+  const depth = 13;
+  for (const v of voxels) {
+    const p = easeBack(norm(localT, v.delay, v.delay + 0.72));
+    if (p <= 0.01) continue;
+    let x = lerp(v.sx, v.tx, p);
+    let y = lerp(v.sy, v.ty, p);
+    // Subtle floating detached corner voxels after assembly
+    if (v.detach) {
+      const drift = easeOut(norm(localT, 1.0, 2.2));
+      y -= drift * (34 + Math.sin(localT * 2.4 + v.tx) * 7);
+      x -= drift * 12;
+    }
+    const sz = v.cell * clamp(p * 1.15, 0.2, 1.0);
+    c.globalAlpha = clamp(p * 1.6);
+
+    // Deep navy extruded 3D side/bottom face
+    c.fillStyle = "#0D2052";
+    c.fillRect(x + sz - 0.5, y + depth, depth, sz);
+    c.fillRect(x + depth, y + sz - 0.5, sz, depth);
+
+    // Top ice highlight bevel
+    c.fillStyle = "#B8CEFF";
+    c.beginPath();
+    c.moveTo(x, y);
+    c.lineTo(x + depth, y - 3);
+    c.lineTo(x + sz + depth, y - 3);
+    c.lineTo(x + sz, y);
+    c.closePath();
+    c.fill();
+
+    // Electric cobalt front voxel face
+    c.fillStyle = v.tone;
+    c.fillRect(x, y, sz, sz);
+    c.strokeStyle = "rgba(255,255,255,0.28)";
+    c.lineWidth = 1;
+    c.strokeRect(x + 0.5, y + 0.5, sz - 1, sz - 1);
+  }
+  c.globalAlpha = 1;
+}
+
+// ============================================================
+// CANVAS 3: ACT 4 FAITHFUL SKILLDOCK LIGHT HERO PANORAMA
+// ============================================================
+const appPanoCv = document.getElementById("app-pano-canvas");
+const appPanoCtx = appPanoCv.getContext("2d");
+
+function drawAppPanorama(t) {
+  const c = appPanoCtx;
+  const width = 1270, height = 152;
+  c.save();
+  c.setTransform(2, 0, 0, 2, 0, 0);
+  c.fillStyle = "#FFFFFF";
+  c.fillRect(0, 0, width, height);
+
+  const horizon = 94, vpX = 850;
+  c.fillStyle = "#F4F7FF";
+  c.fillRect(0, horizon, width, height - horizon);
+  c.strokeStyle = "#CADBFF";
+  c.lineWidth = 0.75;
+  c.beginPath();
+  for (let i = -12; i <= 12; i++) {
+    c.moveTo(vpX + i * 18, horizon);
+    c.lineTo(vpX + i * 74, height + 6);
+  }
+  for (const s of [0, 10, 22, 36, 52]) {
+    c.moveTo(0, horizon + s);
+    c.lineTo(width, horizon + s);
+  }
+  c.stroke();
+
+  // Mini 3D extruded voxel SKILL on the right
+  const word = ["S", "K", "I", "L", "L"];
+  const cell = 10, depth = 4;
+  let cx = 918, oy = 42;
+  c.fillStyle = "#0044FF";
+  c.fillRect(cx - 8, oy + 7 * cell + depth + 2, 290, 2);
+  for (const ch of word) {
+    const rows = heroLetters[ch];
+    for (let r = 0; r < rows.length; r++) {
+      for (let col = 0; col < rows[0].length; col++) {
+        if (rows[r][col] !== "1") continue;
+        const x = cx + col * cell, y = oy + r * cell;
+        c.fillStyle = "#0D2052";
+        c.fillRect(x + cell, y + depth, depth, cell);
+        c.fillRect(x + depth, y + cell, cell, depth);
+        c.fillStyle = "#0044FF";
+        c.fillRect(x, y, cell, cell);
+        c.strokeStyle = "rgba(255,255,255,0.28)";
+        c.lineWidth = 0.6;
+        c.strokeRect(x + 0.3, y + 0.3, cell - 0.6, cell - 0.6);
+      }
+    }
+    cx += (rows[0].length + 1.4) * cell;
+  }
+  // Gentle floating pixel particles above banner sculpture
+  for (let i = 0; i < 14; i++) {
+    const px = 870 + ((i * 53) % 340);
+    const py = 12 + ((i * 29 - t * 12) % 36 + 36) % 36;
+    const sz = i % 3 === 0 ? 6 : 4;
+    c.fillStyle = i % 4 === 0 ? "#0D2052" : (i % 2 === 0 ? "#0044FF" : "#A9C4FF");
+    c.fillRect(px, py, sz, sz);
+  }
+  // White fade veil on left for crisp stat numbers
+  const veil = c.createLinearGradient(740, 0, 880, 0);
+  veil.addColorStop(0, "rgba(255,255,255,1)");
+  veil.addColorStop(1, "rgba(255,255,255,0)");
+  c.fillStyle = veil;
+  c.fillRect(0, 0, 880, height);
+  c.fillStyle = "#0044FF";
+  c.fillRect(0, 0, width, 2);
+  c.restore();
+}
+
+// ============================================================
+// MASTER DETERMINISTIC FRAME SEEKER: window.__seek(t)
+// ============================================================
+const sceneEls = [1,2,3,4,5,6,7,8].map(i => document.getElementById("s" + i));
+const rulesSceneEl = document.getElementById("s7-rules");
+const hudAct = document.getElementById("hud-act");
+const hudTc = document.getElementById("hud-tc");
+const hudBar = document.getElementById("hud-bar");
+
+const actRanges = [
+  [0.0,  5.5,  "00 / THE FRAGMENTATION"],
+  [5.5,  10.0, "01 / INTRODUCING SKILLDOCK"],
+  [10.0, 16.0, "02 / 39+ AGENT SWARM"],
+  [16.0, 22.5, "03 / DESKTOP INVENTORY"],
+  [22.5, 28.0, "04 / SOURCE TRUTH & DIFF"],
+  [28.0, 33.5, "05 / COMPATIBILITY MATRIX"],
+  [33.5, 41.5, "06 / 14 RULESETS & MCP SYNC"],
+  [41.5, 47.0, "07 / SNAPSHOT ROLLBACK & CLI"],
+  [47.0, 52.0, "08 / SKILLDOCK"]
+];
+
+function sceneAlpha(t, a, b, fadeIn = 0.42, fadeOut = 0.42) {
+  if (t < a - 0.05 || t > b + 0.05) return 0;
+  const fi = a === 0 ? 1 : easeOut(norm(t, a, a + fadeIn));
+  const fo = b === TOTAL_DUR ? (1 - easeInOut(norm(t, TOTAL_DUR - 1.1, TOTAL_DUR))) : (1 - easeInOut(norm(t, b - fadeOut, b)));
+  return clamp(Math.min(fi, fo));
+}
+
+function fmtTC(sec) {
+  const s = Math.floor(sec);
+  const cs = Math.floor((sec - s) * 100);
+  return `00:${String(s).padStart(2,"0")}.${String(cs).padStart(2,"0")} / 00:52.00`;
+}
+
+let lastFilterMode = "";
+let lastHl = -2;
+
+function renderFrame(t) {
+  t = clamp(t, 0, TOTAL_DUR);
+  drawBackdrop(t);
+
+  // HUD telemetry
+  hudTc.textContent = fmtTC(t);
+  hudBar.style.width = ((t / TOTAL_DUR) * 100).toFixed(3) + "%";
+  const curAct = actRanges.find(([a, b]) => t >= a && t < b) || actRanges[actRanges.length - 1];
+  hudAct.textContent = curAct[2];
+
+  // ACT 1: CHAOS (0.0 - 5.5s)
+  {
+    const el = sceneEls[0];
+    const op = sceneAlpha(t, 0.0, 5.5, 0.3, 0.45);
+    el.style.opacity = op.toFixed(4);
+    if (op > 0) {
+      const collapse = easeInOut(norm(t, 4.4, 5.45));
+      chaosEls.forEach((c, i) => {
+        const appear = easeOut(norm(t, 0.15 + i * 0.12, 0.65 + i * 0.12));
+        const dx = Math.sin(t * 1.1 + i * 1.7) * 18;
+        const dy = Math.cos(t * 0.9 + i * 2.1) * 12;
+        const toCx = (960 - c.x - 140) * collapse;
+        const toCy = (500 - c.y) * collapse;
+        const sc = lerp(0.82, 1.0, appear) * (1 - collapse * 0.65);
+        c.el.style.opacity = (appear * (1 - collapse * 0.85)).toFixed(4);
+        c.el.style.transform = `translate3d(${(dx + toCx).toFixed(1)}px, ${(dy + toCy).toFixed(1)}px, 0) scale(${sc.toFixed(3)})`;
+      });
+      const hIn = easeOut(norm(t, 0.55, 1.35));
+      const subIn = easeOut(norm(t, 1.45, 2.2));
+      const sc1 = 1 + collapse * 0.12;
+      document.getElementById("s1-center").style.transform = `scale(${sc1.toFixed(3)})`;
+      document.getElementById("s1-h1").style.opacity = hIn.toFixed(4);
+      document.getElementById("s1-h1").style.transform = `translateY(${((1 - hIn) * 34).toFixed(1)}px)`;
+      document.getElementById("s1-sub").style.opacity = subIn.toFixed(4);
+      document.getElementById("s1-sub").style.transform = `translateY(${((1 - subIn) * 24).toFixed(1)}px)`;
+    }
+  }
+
+  // ACT 2: BRAND IGNITION (5.5 - 10.0s)
+  {
+    const el = sceneEls[1];
+    const op = sceneAlpha(t, 5.5, 10.0, 0.3, 0.45);
+    el.style.opacity = op.toFixed(4);
+    if (op > 0) {
+      const lt = t - 5.5;
+      drawVoxelSculpture(lt);
+      const copyP = easeOut(norm(lt, 0.9, 1.7));
+      const copyEl = document.getElementById("s2-copy");
+      copyEl.style.opacity = copyP.toFixed(4);
+      copyEl.style.transform = `translateY(${((1 - copyP) * 36).toFixed(1)}px)`;
+    }
+  }
+
+  // ACT 3: AGENT SWARM (10.0 - 16.0s)
+  {
+    const el = sceneEls[2];
+    const op = sceneAlpha(t, 10.0, 16.0, 0.4, 0.45);
+    el.style.opacity = op.toFixed(4);
+    if (op > 0) {
+      const lt = t - 10.0;
+      const hubP = easeBack(norm(lt, 0.0, 0.65));
+      document.getElementById("swarm-hub").style.transform =
+        `translate(-50%, -50%) scale(${hubP.toFixed(3)})`;
+
+      const cnt = Math.round(lerp(0, 18, easeOut(norm(lt, 0.4, 3.2))));
+      document.getElementById("s3-count").textContent = String(cnt).padStart(2, "0");
+      document.getElementById("s3-stat-a").textContent = String(cnt);
+      document.getElementById("s3-stat-s").textContent = String(Math.round(lerp(0, 45, easeOut(norm(lt, 0.6, 3.4)))));
+
+      swarmEls.forEach(node => {
+        const p = easeOut(norm(lt, 0.35 + node.delay, 1.05 + node.delay));
+        const wireP = easeOut(norm(lt, 0.25 + node.delay, 0.95 + node.delay));
+        node.el.style.opacity = p.toFixed(4);
+        node.el.style.transform = `translate3d(0, ${((1 - p) * 26).toFixed(1)}px, 0) scale(${lerp(0.88, 1, p).toFixed(3)})`;
+        node.el.classList.toggle("lit", p > 0.78);
+        node.svgWire.setAttribute("stroke-dashoffset", ((1 - wireP) * 900).toFixed(1));
+
+        // Traveling cobalt data pulse along wire once lit
+        if (wireP > 0.9) {
+          const u = ((lt * 0.85 + node.delay) % 1);
+          const u1 = 1 - u;
+          // Cubic bezier evaluation M(888,335) C(mx,335) (mx,cy) (cx,cy)
+          const px = u1*u1*u1*888 + 3*u1*u1*u*node.mx + 3*u1*u*u*node.mx + u*u*u*node.cx;
+          const py = u1*u1*u1*335 + 3*u1*u1*u*335 + 3*u1*u*u*node.cy + u*u*u*node.cy;
+          node.dot.setAttribute("cx", px.toFixed(1));
+          node.dot.setAttribute("cy", py.toFixed(1));
+          node.dot.setAttribute("opacity", "0.9");
+        } else {
+          node.dot.setAttribute("opacity", "0");
+        }
+      });
+    }
+  }
+
+  // ACT 4: LIVE DESKTOP APP HERO (16.0 - 22.5s)
+  {
+    const el = sceneEls[3];
+    const op = sceneAlpha(t, 16.0, 22.5, 0.45, 0.45);
+    el.style.opacity = op.toFixed(4);
+    if (op > 0) {
+      const lt = t - 16.0;
+      drawAppPanorama(t);
+
+      // Subtle cinematic 3D arrival tilt that settles crisp and flat
+      const enter = easeOut(norm(lt, 0.0, 1.15));
+      const tiltX = lerp(9, 0, enter);
+      const scaleW = lerp(0.92, 1.0, enter) + (lt > 4.6 ? easeInOut(norm(lt, 4.6, 6.2)) * 0.035 : 0);
+      document.getElementById("app-window").style.transform =
+        `rotateX(${tiltX.toFixed(2)}deg) scale(${scaleW.toFixed(4)})`;
+
+      // Interactive filter tabs driven by smooth animated cursor
+      // 0 - 2.6s: "全部", 2.6 - 4.4s: "同源共享", 4.4 - 6.5s: "同名多份" (highlight find-skills)
+      const mode = lt < 2.6 ? "all" : (lt < 4.4 ? "shared" : "dup");
+      const hl = lt >= 4.7 ? 0 : (lt >= 1.3 && lt < 2.6 ? 1 : -1);
+      if (mode !== lastFilterMode || hl !== lastHl) {
+        lastFilterMode = mode;
+        lastHl = hl;
+        renderAppTable(mode, hl);
+        document.getElementById("tab-all").classList.toggle("active", mode === "all");
+        document.getElementById("tab-shared").classList.toggle("active", mode === "shared");
+        document.getElementById("tab-dup").classList.toggle("active", mode === "dup");
+      }
+
+      // Cursor choreography
+      const cur = document.getElementById("s4-cursor");
+      const ring = document.getElementById("s4-ring");
+      let cx = 720, cy = 420;
+      if (lt < 2.6) {
+        const p = easeInOut(norm(lt, 1.5, 2.5));
+        cx = lerp(740, 344, p); cy = lerp(470, 294, p);
+      } else if (lt < 4.4) {
+        const p = easeInOut(norm(lt, 3.3, 4.3));
+        cx = lerp(344, 424, p); cy = lerp(294, 294, p);
+      } else {
+        const p = easeInOut(norm(lt, 4.5, 5.4));
+        cx = lerp(424, 460, p); cy = lerp(294, 408, p);
+      }
+      cur.style.left = cx.toFixed(1) + "px";
+      cur.style.top = cy.toFixed(1) + "px";
+
+      // Click ripple at 2.6s and 4.4s
+      const r1 = norm(lt, 2.58, 3.05);
+      const r2 = norm(lt, 4.38, 4.85);
+      const rp = r1 > 0 && r1 < 1 ? r1 : (r2 > 0 && r2 < 1 ? r2 : 0);
+      ring.style.left = cx.toFixed(1) + "px";
+      ring.style.top = cy.toFixed(1) + "px";
+      ring.style.opacity = rp > 0 ? ((1 - rp) * 0.9).toFixed(3) : "0";
+      ring.style.transform = `translate(-50%, -50%) scale(${(0.3 + rp * 1.4).toFixed(3)})`;
+    }
+  }
+
+  // ACT 5: SOURCE TOPOLOGY & DIFF (22.5 - 28.0s)
+  {
+    const el = sceneEls[4];
+    const op = sceneAlpha(t, 22.5, 28.0, 0.42, 0.45);
+    el.style.opacity = op.toFixed(4);
+    if (op > 0) {
+      const lt = t - 22.5;
+      const lp = easeOut(norm(lt, 0.0, 0.75));
+      const rp = easeOut(norm(lt, 0.18, 0.95));
+      document.getElementById("s5-left").style.transform = `translateX(${((1 - lp) * -44).toFixed(1)}px)`;
+      document.getElementById("s5-right").style.transform = `translateX(${((1 - rp) * 44).toFixed(1)}px)`;
+
+      // Staggered line-by-line Diff reveal
+      diffScript.forEach((_, i) => {
+        const dp = easeOut(norm(lt, 0.45 + i * 0.16, 0.85 + i * 0.16));
+        const dEl = document.getElementById("dl-" + i);
+        dEl.style.opacity = dp.toFixed(4);
+        dEl.style.transform = `translateX(${((1 - dp) * 18).toFixed(1)}px)`;
+      });
+    }
+  }
+
+  // ACT 6: COMPATIBILITY MATRIX & HEALTH (28.0 - 33.5s)
+  {
+    const el = sceneEls[5];
+    const op = sceneAlpha(t, 28.0, 33.5, 0.42, 0.45);
+    el.style.opacity = op.toFixed(4);
+    if (op > 0) {
+      const lt = t - 28.0;
+      const sweep = easeInOut(norm(lt, 0.45, 2.45));
+      const beamX = lerp(-140, 1280, sweep);
+      document.getElementById("matrix-beam").style.left = beamX.toFixed(1) + "px";
+
+      // Cells pop crisp as cobalt scan beam passes over each column
+      for (let r = 0; r < matrixData.length; r++) {
+        for (let c = 0; c < 5; c++) {
+          const trigger = 0.55 + c * 0.30 + r * 0.07;
+          const cp = easeBack(norm(lt, trigger, trigger + 0.38));
+          const cell = document.getElementById(`mc-${r}-${c}`);
+          cell.style.opacity = clamp(cp).toFixed(4);
+          cell.style.transform = `scale(${lerp(0.75, 1.0, clamp(cp)).toFixed(3)})`;
+        }
+      }
+
+      // Evidence tiers stagger in
+      [1, 2, 3].forEach((k, idx) => {
+        const tp = easeOut(norm(lt, 0.9 + idx * 0.38, 1.45 + idx * 0.38));
+        const tEl = document.getElementById("tier-" + k);
+        tEl.style.opacity = tp.toFixed(4);
+        tEl.style.transform = `translateY(${((1 - tp) * 18).toFixed(1)}px)`;
+      });
+      const hp = easeOut(norm(lt, 2.2, 2.8));
+      document.getElementById("s6-health").style.opacity = hp.toFixed(4);
+    }
+  }
+
+  // NEW ACT 7: 14-CATEGORY RULESET & MCP SYNC + ROADMAP (33.5 - 41.5s)
+  {
+    const el = rulesSceneEl;
+    const op = sceneAlpha(t, 33.5, 41.5, 0.42, 0.45);
+    el.style.opacity = op.toFixed(4);
+    if (op > 0) {
+      const lt = t - 33.5;
+      for (let idx = 0; idx < ruleCategories.length; idx++) {
+        const delay = 0.15 + idx * 0.12;
+        const p = easeOut(norm(lt, delay, delay + 0.48));
+        const tile = document.getElementById("rt-" + idx);
+        tile.style.opacity = p.toFixed(4);
+        tile.style.transform = `translateY(${((1 - p) * 18).toFixed(1)}px) scale(${lerp(0.95, 1, p).toFixed(3)})`;
+      }
+      const mcpP = easeOut(norm(lt, 1.0, 1.85));
+      const mcpEl = document.getElementById("mcp-card");
+      mcpEl.style.opacity = mcpP.toFixed(4);
+      mcpEl.style.transform = `translateX(${((1 - mcpP) * 38).toFixed(1)}px)`;
+
+      const rmP = easeOut(norm(lt, 2.0, 2.9));
+      const rmEl = document.getElementById("roadmap-card");
+      rmEl.style.opacity = rmP.toFixed(4);
+      rmEl.style.transform = `translateX(${((1 - rmP) * 38).toFixed(1)}px)`;
+    }
+  }
+
+  // ACT 8: PREVIEW / SNAPSHOT ROLLBACK + CLI (41.5 - 47.0s)
+  {
+    const el = sceneEls[6];
+    const op = sceneAlpha(t, 41.5, 47.0, 0.42, 0.45);
+    el.style.opacity = op.toFixed(4);
+    if (op > 0) {
+      const lt = t - 41.5;
+      const enter = easeOut(norm(lt, 0.0, 0.7));
+      document.getElementById("s7-dialog").style.transform = `translateY(${((1 - enter) * 32).toFixed(1)}px)`;
+      document.getElementById("s7-term").style.transform = `translateY(${((1 - enter) * 42).toFixed(1)}px)`;
+
+      // Cursor moves onto "确认共享链接" button in footer and clicks at lt = 2.1s
+      const curP = easeInOut(norm(lt, 0.7, 2.0));
+      const cx = lerp(420, 745, curP);
+      const cy = lerp(310, 718, curP);
+      const cur = document.getElementById("s7-cursor");
+      cur.style.left = cx.toFixed(1) + "px";
+      cur.style.top = cy.toFixed(1) + "px";
+
+      const ringP = norm(lt, 2.08, 2.65);
+      const ring = document.getElementById("s7-ring");
+      ring.style.left = "745px";
+      ring.style.top = "718px";
+      ring.style.opacity = ringP > 0 && ringP < 1 ? ((1 - ringP) * 0.95).toFixed(3) : "0";
+      ring.style.transform = `translate(-50%, -50%) scale(${(0.3 + ringP * 1.6).toFixed(3)})`;
+
+      const applyBtn = document.getElementById("s7-apply-btn");
+      if (lt < 2.1) {
+        applyBtn.textContent = "确认共享链接";
+        applyBtn.style.background = "#0044FF";
+      } else if (lt < 2.8) {
+        applyBtn.textContent = "正在复检…";
+        applyBtn.style.background = "#0033CC";
+      } else {
+        applyBtn.textContent = "✓ 已完成并归档快照";
+        applyBtn.style.background = "#0A6F56";
+        applyBtn.style.borderColor = "#0A6F56";
+      }
+
+      const toastP = easeOut(norm(lt, 2.8, 3.3));
+      const toast = document.getElementById("s7-toast");
+      toast.style.opacity = toastP.toFixed(4);
+      toast.style.transform = `translateY(${((1 - toastP) * 16).toFixed(1)}px)`;
+
+      // Live CLI typing sequence
+      const cmd1 = "skilldock scan --json | jq '.agents | length'";
+      const cmd2 = "skilldock link archify --to kimi --apply";
+      const cmd3 = "skilldock restore tx-20261223-09 --apply";
+      const c1Len = Math.floor(norm(lt, 0.2, 1.3) * cmd1.length);
+      const c2Len = Math.floor(norm(lt, 1.85, 3.0) * cmd2.length);
+      const c3Len = Math.floor(norm(lt, 3.7, 4.6) * cmd3.length);
+
+      let html = `<div><span class="t-prompt">❯ </span><span class="t-cmd">${cmd1.slice(0, c1Len)}</span>${lt < 1.35 ? '<span class="t-cursor"></span>' : ''}</div>`;
+      if (lt >= 1.35) {
+        html += `<div class="t-ok">18 agents · 45 skills · 28 shared · 0 blocking errors</div><br>`;
+      }
+      if (lt >= 1.8) {
+        html += `<div><span class="t-prompt">❯ </span><span class="t-cmd">${cmd2.slice(0, c2Len)}</span>${lt >= 1.8 && lt < 3.08 ? '<span class="t-cursor"></span>' : ''}</div>`;
+      }
+      if (lt >= 3.08) {
+        html += `<div class="t-dim">  source  ~/.agents/skills/archify</div>`;
+        html += `<div class="t-dim">  target  ~/.kimi/skills/archify (symlink)</div>`;
+        html += `<div class="t-ok">✓ 已应用并复检通过 · 快照编号 <span class="t-key">tx-20261223-09</span></div><br>`;
+      }
+      if (lt >= 3.65) {
+        html += `<div><span class="t-prompt">❯ </span><span class="t-cmd">${cmd3.slice(0, c3Len)}</span><span class="t-cursor"></span></div>`;
+      }
+      if (lt >= 4.7) {
+        html += `<div class="t-ok">↺ 已秒级回滚至变更前状态 · 源文件完整无损</div>`;
+      }
+      document.getElementById("term-output").innerHTML = html;
+    }
+  }
+
+  // ACT 9: FINALE (47.0 - 52.0s)
+  {
+    const el = sceneEls[7];
+    const op = sceneAlpha(t, 47.0, 52.0, 0.55, 0.8);
+    el.style.opacity = op.toFixed(4);
+    if (op > 0) {
+      const lt = t - 47.0;
+      const icP = easeBack(norm(lt, 0.0, 0.85));
+      const tP = easeOut(norm(lt, 0.3, 1.1));
+      const sP = easeOut(norm(lt, 0.65, 1.45));
+      const gP = easeOut(norm(lt, 1.0, 1.8));
+      document.getElementById("s8-icon").style.transform = `scale(${icP.toFixed(3)})`;
+      document.getElementById("s8-title").style.opacity = tP.toFixed(4);
+      document.getElementById("s8-title").style.transform = `translateY(${((1 - tP) * 26).toFixed(1)}px)`;
+      document.getElementById("s8-sub").style.opacity = sP.toFixed(4);
+      document.getElementById("s8-sub").style.transform = `translateY(${((1 - sP) * 20).toFixed(1)}px)`;
+      document.getElementById("s8-tags").style.opacity = gP.toFixed(4);
+      document.getElementById("s8-tags").style.transform = `translateY(${((1 - gP) * 16).toFixed(1)}px)`;
+    }
+  }
+}
+
+window.__seek = renderFrame;
+renderFrame(0);
+
+// Interactive browser preview mode (skipped when renderer injects window.__RENDER_MODE__)
+if (!window.__RENDER_MODE__) {
+  let playing = true, curT = 0, lastNow = performance.now();
+  const scrub = document.getElementById("scrub");
+  const lbl = document.getElementById("scrub-lbl");
+  const btn = document.getElementById("play-btn");
+  btn.onclick = () => { playing = !playing; btn.textContent = playing ? "Pause" : "Play"; lastNow = performance.now(); };
+  scrub.oninput = () => { curT = parseFloat(scrub.value); renderFrame(curT); lbl.textContent = `${curT.toFixed(2)}s / 52.00s`; };
+  function tick(now) {
+    if (window.__RENDER_MODE__) return;
+    const dt = (now - lastNow) / 1000;
+    lastNow = now;
+    if (playing) {
+      curT = (curT + dt) % TOTAL_DUR;
+      renderFrame(curT);
+      scrub.value = curT.toFixed(3);
+      lbl.textContent = `${curT.toFixed(2)}s / 52.00s`;
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>
