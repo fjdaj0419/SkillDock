@@ -1,0 +1,54 @@
+name: 新增 Agent 预设 / New Agent Preset
+description: 申请在 SkillDock 内置清单中支持新的 AI 编程工具或 Agent
+title: "[Agent]: "
+labels: ["agent-preset"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        SkillDock 目前内置 39 款国内外 AI 工具预设。请提供新工具的目录与配置约定，以便快速接入 `Sources/DockCore/Agents.swift`。
+
+  - type: input
+    id: name
+    attributes:
+      label: Agent 名称与官网 / 仓库链接
+      placeholder: "如 Example Agent — https://example.com"
+    validations:
+      required: true
+
+  - type: input
+    id: user_path
+    attributes:
+      label: 用户级 Skill 目录
+      description: 相对用户主目录 `~` 的路径
+      placeholder: "如 ~/.example/skills"
+    validations:
+      required: true
+
+  - type: input
+    id: project_path
+    attributes:
+      label: 项目级 Skill 目录（如有）
+      placeholder: "如 .example/skills"
+
+  - type: input
+    id: mcp_config
+    attributes:
+      label: 配置文件与 MCP 配置路径（如有）
+      placeholder: "如 ~/.example/mcp.json（JSON / TOML / YAML）"
+
+  - type: dropdown
+    id: shared
+    attributes:
+      label: 是否原生支持共享目录 `~/.agents/skills/`
+      options:
+        - 是
+        - 否
+        - 不确定
+    validations:
+      required: true
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: 补充说明（Frontmatter 特殊字段、CLI 可执行文件名、官方文档等）

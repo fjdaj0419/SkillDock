@@ -1,0 +1,600 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600" role="img" aria-label="SkillDock Desktop Interface Preview">
+  <!-- Window frame -->
+  <rect x="0" y="0" width="1200" height="600" fill="#0B1429"/>
+  <rect x="0" y="0" width="1200" height="3" fill="#3B75FF" shape-rendering="crispEdges"/>
+
+  <!-- Sidebar rail -->
+  <rect x="0" y="3" width="220" height="597" fill="#091022"/>
+  <line x1="220" y1="3" x2="220" y2="600" stroke="#1F3057" stroke-width="1"/>
+
+  <!-- Sidebar brand lockup -->
+  <g>
+    <rect x="24" y="28" width="3" height="3" fill="#3B75FF" shape-rendering="crispEdges"/>
+    <rect x="27" y="28" width="3" height="3" fill="#3B75FF" shape-rendering="crispEdges"/>
+    <rect x="30" y="28" width="3" height="3" fill="#3B75FF" shape-rendering="crispEdges"/>
+    <rect x="33" y="28" width="3" height="3" fill="#3B75FF" shape-rendering="crispEdges"/>
+    <rect x="39" y="28" width="3" height="3" fill="#3B75FF" shape-rendering="crispEdges"/>
+    <rect x="48" y="28" width="3" height="3" fill="#3B75FF" shape-rendering="crispEdges"/>
+    <rect x="54" y="28" width="3" height="3" fill="#3B75FF" shape-rendering="crispEdges"/>
+    <rect x="60" y="28" width="3" height="3" fill="#3B75FF" shape-rendering="crispEdges"/>
+    <rect x="72" y="28" width="3" height="3" fill="#3B75FF" shape-rendering="crispEdges"/>
+    <rect x="24" y="31" width="3" height="3" fill="#3B75FF" shape-rendering="crispEdges"/>
+    <rect x="39" y="31" width="3" height="3" fill="#3B75FF" shape-rendering="crispEdges"/>
+    <rect x="45" y="31" width="3" height="3" fill="#3B75FF" shape-rendering="crispEdges"/>
+    <rect x="54" y="31" width="3" height="3" fill="#3B75FF" shape-rendering="crispEdges"/>
+    <rect x="60" y="31" width="3" height="3" fill="#3B75FF" shape-rendering="crispEdges"/>
+    <rect x="72" y="31" width="3" height="3" fill="#3B75FF" shape-rendering="crispEdges"/>
+    <rect x="24" y="34" width="3" height="3" fill="#3B75FF" shape-rendering="crispEdges"/>
+    <rect x="27" y="34" width="3" height="3" fill="#3B75FF" shape-rendering="crispEdges"/>
+    <rect x="30" y="34" width="3" height="3" fill="#3B75FF" shape-rendering="crispEdges"/>
+    <rect x="33" y="34" width="3" height="3" fill="#3B75FF" shape-rendering="crispEdges"/>
+    <rect x="39" y="34" width="3" height="3" fill="#3B75FF" shape-rendering="crispEdges"/>
+    <rect x="42" y="34" width="3" height="3" fill="#3B75FF" shape-rendering="crispEdges"/>
+    <rect x="54" y="34" width="3" height="3" fill="#3B75FF" shape-rendering="crispEdges"/>
+    <rect x="60" y="34" width="3" height="3" fill="#3B75FF" shape-rendering="crispEdges"/>
+    <rect x="72" y="34" width="3" height="3" fill="#3B75FF" shape-rendering="crispEdges"/>
+    <rect x="33" y="37" width="3" height="3" fill="#3B75FF" shape-rendering="crispEdges"/>
+    <rect x="39" y="37" width="3" height="3" fill="#3B75FF" shape-rendering="crispEdges"/>
+    <rect x="45" y="37" width="3" height="3" fill="#3B75FF" shape-rendering="crispEdges"/>
+    <rect x="54" y="37" width="3" height="3" fill="#3B75FF" shape-rendering="crispEdges"/>
+    <rect x="60" y="37" width="3" height="3" fill="#3B75FF" shape-rendering="crispEdges"/>
+    <rect x="72" y="37" width="3" height="3" fill="#3B75FF" shape-rendering="crispEdges"/>
+    <rect x="24" y="40" width="3" height="3" fill="#3B75FF" shape-rendering="crispEdges"/>
+    <rect x="27" y="40" width="3" height="3" fill="#3B75FF" shape-rendering="crispEdges"/>
+    <rect x="30" y="40" width="3" height="3" fill="#3B75FF" shape-rendering="crispEdges"/>
+    <rect x="33" y="40" width="3" height="3" fill="#3B75FF" shape-rendering="crispEdges"/>
+    <rect x="39" y="40" width="3" height="3" fill="#3B75FF" shape-rendering="crispEdges"/>
+    <rect x="48" y="40" width="3" height="3" fill="#3B75FF" shape-rendering="crispEdges"/>
+    <rect x="54" y="40" width="3" height="3" fill="#3B75FF" shape-rendering="crispEdges"/>
+    <rect x="60" y="40" width="3" height="3" fill="#3B75FF" shape-rendering="crispEdges"/>
+    <rect x="63" y="40" width="3" height="3" fill="#3B75FF" shape-rendering="crispEdges"/>
+    <rect x="66" y="40" width="3" height="3" fill="#3B75FF" shape-rendering="crispEdges"/>
+    <rect x="72" y="40" width="3" height="3" fill="#3B75FF" shape-rendering="crispEdges"/>
+    <rect x="75" y="40" width="3" height="3" fill="#3B75FF" shape-rendering="crispEdges"/>
+    <rect x="78" y="40" width="3" height="3" fill="#3B75FF" shape-rendering="crispEdges"/>
+    <text x="90" y="43" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" letter-spacing="1.6" fill="#EAF0FF">DOCK</text>
+    <line x1="18" y1="58" x2="202" y2="58" stroke="#3B75FF" stroke-width="2"/>
+  </g>
+
+  <!-- Sidebar navigation -->
+  <text x="26" y="90" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" letter-spacing="0.8" fill="#7B90BA">INVENTORY</text>
+  <rect x="24" y="116" width="5" height="5" fill="#355089" shape-rendering="crispEdges"/><text x="38" y="123" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="#9CB0D8">Skill 资产库</text><text x="196" y="122.5" text-anchor="end" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="600" fill="#7B90BA">24</text><rect x="14" y="136" width="192" height="30" rx="2" fill="#3B75FF"/><rect x="24" y="148" width="6" height="6" fill="#FFFFFF" shape-rendering="crispEdges"/><text x="38" y="155" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#FFFFFF">兼容性矩阵</text><rect x="176" y="143" width="22" height="16" rx="2" fill="rgba(255,255,255,0.18)"/><text x="187" y="154.5" text-anchor="middle" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="600" fill="#FFFFFF">4</text><rect x="24" y="180" width="5" height="5" fill="#355089" shape-rendering="crispEdges"/><text x="38" y="187" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="#9CB0D8">健康诊断</text><text x="196" y="186.5" text-anchor="end" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="600" fill="#7B90BA">2</text><text x="26" y="212" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" letter-spacing="0.8" fill="#7B90BA">OPTIMIZE &amp; SYNC</text><rect x="24" y="236" width="5" height="5" fill="#355089" shape-rendering="crispEdges"/><text x="38" y="243" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="#9CB0D8">上下文预算</text><text x="196" y="242.5" text-anchor="end" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="600" fill="#7B90BA">OK</text><rect x="24" y="268" width="5" height="5" fill="#355089" shape-rendering="crispEdges"/><text x="38" y="275" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="#9CB0D8">重叠分析</text><text x="196" y="274.5" text-anchor="end" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="600" fill="#7B90BA">1</text><rect x="24" y="300" width="5" height="5" fill="#355089" shape-rendering="crispEdges"/><text x="38" y="307" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="#9CB0D8">任务分组</text><text x="196" y="306.5" text-anchor="end" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="600" fill="#7B90BA">3</text><rect x="24" y="332" width="5" height="5" fill="#355089" shape-rendering="crispEdges"/><text x="38" y="339" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="#9CB0D8">MCP 配置</text><text x="196" y="338.5" text-anchor="end" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="600" fill="#7B90BA">6</text><text x="26" y="364" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" letter-spacing="0.8" fill="#7B90BA">VERIFY &amp; GOVERN</text><rect x="24" y="388" width="5" height="5" fill="#355089" shape-rendering="crispEdges"/><text x="38" y="395" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="#9CB0D8">测试中心</text><text x="196" y="394.5" text-anchor="end" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="600" fill="#7B90BA">12</text><rect x="24" y="420" width="5" height="5" fill="#355089" shape-rendering="crispEdges"/><text x="38" y="427" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="#9CB0D8">团队治理</text><text x="196" y="426.5" text-anchor="end" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="600" fill="#7B90BA">V4</text><rect x="24" y="452" width="5" height="5" fill="#355089" shape-rendering="crispEdges"/><text x="38" y="459" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="#9CB0D8">快照与回滚</text><text x="196" y="458.5" text-anchor="end" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="600" fill="#7B90BA">8</text>
+
+  <!-- Sidebar footer stamp -->
+  <line x1="16" y1="556" x2="204" y2="556" stroke="#1F3057" stroke-width="1"/>
+  <rect x="24" y="572" width="6" height="6" fill="#3B75FF" shape-rendering="crispEdges"/>
+  <text x="38" y="579" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#7B90BA">LOCAL · 4 AGENTS ACTIVE</text>
+
+  <!-- Main Header -->
+  <g transform="translate(252, 24)">
+    <text x="0" y="24" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="800" letter-spacing="-0.6" fill="#EAF0FF">兼容性矩阵</text>
+    <!-- Scope pill -->
+    <rect x="116" y="5" width="136" height="26" rx="2" fill="#0F1B38" stroke="#1F3057" stroke-width="1"/>
+    <text x="128" y="22" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" fill="#9CB0D8">~/workspace/app</text>
+    <!-- Action buttons right -->
+    <rect x="652" y="4" width="66" height="28" rx="2" fill="#0F1B38" stroke="#355089" stroke-width="1"/>
+    <text x="685" y="22" text-anchor="middle" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600" fill="#9CB0D8">中文 | EN</text>
+
+    <rect x="728" y="4" width="84" height="28" rx="2" fill="#0B1429" stroke="#355089" stroke-width="1"/>
+    <text x="770" y="22" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#EAF0FF">重新扫描</text>
+
+    <rect x="822" y="4" width="94" height="28" rx="2" fill="#3B75FF"/>
+    <text x="869" y="22" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#FFFFFF">预览变更</text>
+
+    <line x1="0" y1="46" x2="916" y2="46" stroke="#1F3057" stroke-width="1"/>
+  </g>
+
+  <!-- Embedded Panorama Banner -->
+  <g>
+    <clipPath id="miniHeroClip_dark">
+      <rect x="252" y="92" width="916" height="114" rx="2"/>
+    </clipPath>
+    <g clip-path="url(#miniHeroClip_dark)">
+      <rect x="252" y="92" width="916" height="114" fill="#0B1429"/>
+      <rect x="252" y="166" width="916" height="40" fill="#0F1C3A"/>
+      <line x1="252" y1="166" x2="1168" y2="166" stroke="#20386E" stroke-width="0.8"/>
+      <line x1="252" y1="180" x2="1168" y2="180" stroke="#20386E" stroke-width="0.7"/>
+      <line x1="252" y1="196" x2="1168" y2="196" stroke="#20386E" stroke-width="0.7"/>
+      <rect x="252" y="92" width="916" height="2" fill="#3B75FF"/>
+      <rect x="878" y="185" width="231" height="2.5" fill="#3B75FF" shape-rendering="crispEdges"/>
+  <rect x="880" y="187.5" width="227" height="5" fill="#172B57" shape-rendering="crispEdges"/>
+  <rect x="894" y="127" width="3" height="8" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="889" y="132" width="8" height="3" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="886,124 889,123.4 897,123.4 894,124" fill="#B8CEFF"/>
+  <rect x="886" y="124" width="8" height="8" fill="#1C5BFF" shape-rendering="crispEdges"/>
+  <rect x="886.5" y="124.5" width="7" height="7" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="902" y="127" width="3" height="8" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="897" y="132" width="8" height="3" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="894,124 897,123.4 905,123.4 902,124" fill="#B8CEFF"/>
+  <rect x="894" y="124" width="8" height="8" fill="#1C5BFF" shape-rendering="crispEdges"/>
+  <rect x="894.5" y="124.5" width="7" height="7" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="910" y="127" width="3" height="8" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="905" y="132" width="8" height="3" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="902,124 905,123.4 913,123.4 910,124" fill="#B8CEFF"/>
+  <rect x="902" y="124" width="8" height="8" fill="#1C5BFF" shape-rendering="crispEdges"/>
+  <rect x="902.5" y="124.5" width="7" height="7" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="918" y="127" width="3" height="8" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="913" y="132" width="8" height="3" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="910,124 913,123.4 921,123.4 918,124" fill="#B8CEFF"/>
+  <rect x="910" y="124" width="8" height="8" fill="#1C5BFF" shape-rendering="crispEdges"/>
+  <rect x="910.5" y="124.5" width="7" height="7" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="926" y="127" width="3" height="8" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="921" y="132" width="8" height="3" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="918,124 921,123.4 929,123.4 926,124" fill="#B8CEFF"/>
+  <rect x="918" y="124" width="8" height="8" fill="#1C5BFF" shape-rendering="crispEdges"/>
+  <rect x="918.5" y="124.5" width="7" height="7" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="894" y="135" width="3" height="8" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="889" y="140" width="8" height="3" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="886,132 889,131.4 897,131.4 894,132" fill="#B8CEFF"/>
+  <rect x="886" y="132" width="8" height="8" fill="#1C5BFF" shape-rendering="crispEdges"/>
+  <rect x="886.5" y="132.5" width="7" height="7" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="894" y="143" width="3" height="8" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="889" y="148" width="8" height="3" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="886,140 889,139.4 897,139.4 894,140" fill="#B8CEFF"/>
+  <rect x="886" y="140" width="8" height="8" fill="#1C5BFF" shape-rendering="crispEdges"/>
+  <rect x="886.5" y="140.5" width="7" height="7" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="894" y="151" width="3" height="8" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="889" y="156" width="8" height="3" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="886,148 889,147.4 897,147.4 894,148" fill="#B8CEFF"/>
+  <rect x="886" y="148" width="8" height="8" fill="#5A8EFF" shape-rendering="crispEdges"/>
+  <rect x="886.5" y="148.5" width="7" height="7" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="902" y="151" width="3" height="8" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="897" y="156" width="8" height="3" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="894,148 897,147.4 905,147.4 902,148" fill="#B8CEFF"/>
+  <rect x="894" y="148" width="8" height="8" fill="#1C5BFF" shape-rendering="crispEdges"/>
+  <rect x="894.5" y="148.5" width="7" height="7" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="910" y="151" width="3" height="8" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="905" y="156" width="8" height="3" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="902,148 905,147.4 913,147.4 910,148" fill="#B8CEFF"/>
+  <rect x="902" y="148" width="8" height="8" fill="#5A8EFF" shape-rendering="crispEdges"/>
+  <rect x="902.5" y="148.5" width="7" height="7" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="918" y="151" width="3" height="8" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="913" y="156" width="8" height="3" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="910,148 913,147.4 921,147.4 918,148" fill="#B8CEFF"/>
+  <rect x="910" y="148" width="8" height="8" fill="#1C5BFF" shape-rendering="crispEdges"/>
+  <rect x="910.5" y="148.5" width="7" height="7" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="926" y="151" width="3" height="8" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="921" y="156" width="8" height="3" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="918,148 921,147.4 929,147.4 926,148" fill="#B8CEFF"/>
+  <rect x="918" y="148" width="8" height="8" fill="#1C5BFF" shape-rendering="crispEdges"/>
+  <rect x="918.5" y="148.5" width="7" height="7" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="926" y="159" width="3" height="8" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="921" y="164" width="8" height="3" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="918,156 921,155.4 929,155.4 926,156" fill="#B8CEFF"/>
+  <rect x="918" y="156" width="8" height="8" fill="#5A8EFF" shape-rendering="crispEdges"/>
+  <rect x="918.5" y="156.5" width="7" height="7" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="926" y="167" width="3" height="8" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="921" y="172" width="8" height="3" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="918,164 921,163.4 929,163.4 926,164" fill="#B8CEFF"/>
+  <rect x="918" y="164" width="8" height="8" fill="#1C5BFF" shape-rendering="crispEdges"/>
+  <rect x="918.5" y="164.5" width="7" height="7" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="894" y="175" width="3" height="8" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="889" y="180" width="8" height="3" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="886,172 889,171.4 897,171.4 894,172" fill="#B8CEFF"/>
+  <rect x="886" y="172" width="8" height="8" fill="#15327A" shape-rendering="crispEdges"/>
+  <rect x="886.5" y="172.5" width="7" height="7" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="902" y="175" width="3" height="8" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="897" y="180" width="8" height="3" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="894,172 897,171.4 905,171.4 902,172" fill="#B8CEFF"/>
+  <rect x="894" y="172" width="8" height="8" fill="#15327A" shape-rendering="crispEdges"/>
+  <rect x="894.5" y="172.5" width="7" height="7" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="910" y="175" width="3" height="8" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="905" y="180" width="8" height="3" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="902,172 905,171.4 913,171.4 910,172" fill="#B8CEFF"/>
+  <rect x="902" y="172" width="8" height="8" fill="#1C5BFF" shape-rendering="crispEdges"/>
+  <rect x="902.5" y="172.5" width="7" height="7" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="918" y="175" width="3" height="8" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="913" y="180" width="8" height="3" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="910,172 913,171.4 921,171.4 918,172" fill="#B8CEFF"/>
+  <rect x="910" y="172" width="8" height="8" fill="#1C5BFF" shape-rendering="crispEdges"/>
+  <rect x="910.5" y="172.5" width="7" height="7" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="926" y="175" width="3" height="8" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="921" y="180" width="8" height="3" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="918,172 921,171.4 929,171.4 926,172" fill="#B8CEFF"/>
+  <rect x="918" y="172" width="8" height="8" fill="#1C5BFF" shape-rendering="crispEdges"/>
+  <rect x="918.5" y="172.5" width="7" height="7" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="945" y="127" width="3" height="8" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="940" y="132" width="8" height="3" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="937,124 940,123.4 948,123.4 945,124" fill="#B8CEFF"/>
+  <rect x="937" y="124" width="8" height="8" fill="#1C5BFF" shape-rendering="crispEdges"/>
+  <rect x="937.5" y="124.5" width="7" height="7" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="977" y="127" width="3" height="8" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="972" y="132" width="8" height="3" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="969,124 972,123.4 980,123.4 977,124" fill="#B8CEFF"/>
+  <rect x="969" y="124" width="8" height="8" fill="#1C5BFF" shape-rendering="crispEdges"/>
+  <rect x="969.5" y="124.5" width="7" height="7" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="945" y="135" width="3" height="8" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="940" y="140" width="8" height="3" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="937,132 940,131.4 948,131.4 945,132" fill="#B8CEFF"/>
+  <rect x="937" y="132" width="8" height="8" fill="#1C5BFF" shape-rendering="crispEdges"/>
+  <rect x="937.5" y="132.5" width="7" height="7" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="969" y="135" width="3" height="8" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="964" y="140" width="8" height="3" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="961,132 964,131.4 972,131.4 969,132" fill="#B8CEFF"/>
+  <rect x="961" y="132" width="8" height="8" fill="#1C5BFF" shape-rendering="crispEdges"/>
+  <rect x="961.5" y="132.5" width="7" height="7" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="945" y="143" width="3" height="8" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="940" y="148" width="8" height="3" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="937,140 940,139.4 948,139.4 945,140" fill="#B8CEFF"/>
+  <rect x="937" y="140" width="8" height="8" fill="#1C5BFF" shape-rendering="crispEdges"/>
+  <rect x="937.5" y="140.5" width="7" height="7" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="961" y="143" width="3" height="8" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="956" y="148" width="8" height="3" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="953,140 956,139.4 964,139.4 961,140" fill="#B8CEFF"/>
+  <rect x="953" y="140" width="8" height="8" fill="#1C5BFF" shape-rendering="crispEdges"/>
+  <rect x="953.5" y="140.5" width="7" height="7" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="945" y="151" width="3" height="8" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="940" y="156" width="8" height="3" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="937,148 940,147.4 948,147.4 945,148" fill="#B8CEFF"/>
+  <rect x="937" y="148" width="8" height="8" fill="#1C5BFF" shape-rendering="crispEdges"/>
+  <rect x="937.5" y="148.5" width="7" height="7" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="953" y="151" width="3" height="8" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="948" y="156" width="8" height="3" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="945,148 948,147.4 956,147.4 953,148" fill="#B8CEFF"/>
+  <rect x="945" y="148" width="8" height="8" fill="#5A8EFF" shape-rendering="crispEdges"/>
+  <rect x="945.5" y="148.5" width="7" height="7" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="945" y="159" width="3" height="8" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="940" y="164" width="8" height="3" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="937,156 940,155.4 948,155.4 945,156" fill="#B8CEFF"/>
+  <rect x="937" y="156" width="8" height="8" fill="#1C5BFF" shape-rendering="crispEdges"/>
+  <rect x="937.5" y="156.5" width="7" height="7" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="961" y="159" width="3" height="8" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="956" y="164" width="8" height="3" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="953,156 956,155.4 964,155.4 961,156" fill="#B8CEFF"/>
+  <rect x="953" y="156" width="8" height="8" fill="#1C5BFF" shape-rendering="crispEdges"/>
+  <rect x="953.5" y="156.5" width="7" height="7" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="945" y="167" width="3" height="8" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="940" y="172" width="8" height="3" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="937,164 940,163.4 948,163.4 945,164" fill="#B8CEFF"/>
+  <rect x="937" y="164" width="8" height="8" fill="#1C5BFF" shape-rendering="crispEdges"/>
+  <rect x="937.5" y="164.5" width="7" height="7" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="969" y="167" width="3" height="8" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="964" y="172" width="8" height="3" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="961,164 964,163.4 972,163.4 969,164" fill="#B8CEFF"/>
+  <rect x="961" y="164" width="8" height="8" fill="#1C5BFF" shape-rendering="crispEdges"/>
+  <rect x="961.5" y="164.5" width="7" height="7" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="945" y="175" width="3" height="8" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="940" y="180" width="8" height="3" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="937,172 940,171.4 948,171.4 945,172" fill="#B8CEFF"/>
+  <rect x="937" y="172" width="8" height="8" fill="#1C5BFF" shape-rendering="crispEdges"/>
+  <rect x="937.5" y="172.5" width="7" height="7" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="977" y="175" width="3" height="8" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="972" y="180" width="8" height="3" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="969,172 972,171.4 980,171.4 977,172" fill="#B8CEFF"/>
+  <rect x="969" y="172" width="8" height="8" fill="#1C5BFF" shape-rendering="crispEdges"/>
+  <rect x="969.5" y="172.5" width="7" height="7" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="996" y="127" width="3" height="8" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="991" y="132" width="8" height="3" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="988,124 991,123.4 999,123.4 996,124" fill="#B8CEFF"/>
+  <rect x="988" y="124" width="8" height="8" fill="#1C5BFF" shape-rendering="crispEdges"/>
+  <rect x="988.5" y="124.5" width="7" height="7" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="1004" y="127" width="3" height="8" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="999" y="132" width="8" height="3" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="996,124 999,123.4 1007,123.4 1004,124" fill="#B8CEFF"/>
+  <rect x="996" y="124" width="8" height="8" fill="#5A8EFF" shape-rendering="crispEdges"/>
+  <rect x="996.5" y="124.5" width="7" height="7" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="1004.5" y="124.5" width="7" height="7" fill="none" stroke="#3C66C4" stroke-width="1.1" shape-rendering="crispEdges"/>
+  <rect x="1004" y="135" width="3" height="8" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="999" y="140" width="8" height="3" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="996,132 999,131.4 1007,131.4 1004,132" fill="#B8CEFF"/>
+  <rect x="996" y="132" width="8" height="8" fill="#1C5BFF" shape-rendering="crispEdges"/>
+  <rect x="996.5" y="132.5" width="7" height="7" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="1004" y="143" width="3" height="8" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="999" y="148" width="8" height="3" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="996,140 999,139.4 1007,139.4 1004,140" fill="#B8CEFF"/>
+  <rect x="996" y="140" width="8" height="8" fill="#1C5BFF" shape-rendering="crispEdges"/>
+  <rect x="996.5" y="140.5" width="7" height="7" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="1004" y="151" width="3" height="8" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="999" y="156" width="8" height="3" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="996,148 999,147.4 1007,147.4 1004,148" fill="#B8CEFF"/>
+  <rect x="996" y="148" width="8" height="8" fill="#5A8EFF" shape-rendering="crispEdges"/>
+  <rect x="996.5" y="148.5" width="7" height="7" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="1004" y="159" width="3" height="8" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="999" y="164" width="8" height="3" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="996,156 999,155.4 1007,155.4 1004,156" fill="#B8CEFF"/>
+  <rect x="996" y="156" width="8" height="8" fill="#1C5BFF" shape-rendering="crispEdges"/>
+  <rect x="996.5" y="156.5" width="7" height="7" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="1004" y="167" width="3" height="8" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="999" y="172" width="8" height="3" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="996,164 999,163.4 1007,163.4 1004,164" fill="#B8CEFF"/>
+  <rect x="996" y="164" width="8" height="8" fill="#1C5BFF" shape-rendering="crispEdges"/>
+  <rect x="996.5" y="164.5" width="7" height="7" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="996" y="175" width="3" height="8" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="991" y="180" width="8" height="3" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="988,172 991,171.4 999,171.4 996,172" fill="#B8CEFF"/>
+  <rect x="988" y="172" width="8" height="8" fill="#15327A" shape-rendering="crispEdges"/>
+  <rect x="988.5" y="172.5" width="7" height="7" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="1004" y="175" width="3" height="8" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="999" y="180" width="8" height="3" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="996,172 999,171.4 1007,171.4 1004,172" fill="#B8CEFF"/>
+  <rect x="996" y="172" width="8" height="8" fill="#1C5BFF" shape-rendering="crispEdges"/>
+  <rect x="996.5" y="172.5" width="7" height="7" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="1012" y="175" width="3" height="8" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="1007" y="180" width="8" height="3" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="1004,172 1007,171.4 1015,171.4 1012,172" fill="#B8CEFF"/>
+  <rect x="1004" y="172" width="8" height="8" fill="#1C5BFF" shape-rendering="crispEdges"/>
+  <rect x="1004.5" y="172.5" width="7" height="7" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="1024.5" y="124.5" width="7" height="7" fill="none" stroke="#3C66C4" stroke-width="1.1" shape-rendering="crispEdges"/>
+  <rect x="1032" y="135" width="3" height="8" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="1027" y="140" width="8" height="3" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="1024,132 1027,131.4 1035,131.4 1032,132" fill="#B8CEFF"/>
+  <rect x="1024" y="132" width="8" height="8" fill="#1C5BFF" shape-rendering="crispEdges"/>
+  <rect x="1024.5" y="132.5" width="7" height="7" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="1032" y="143" width="3" height="8" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="1027" y="148" width="8" height="3" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="1024,140 1027,139.4 1035,139.4 1032,140" fill="#B8CEFF"/>
+  <rect x="1024" y="140" width="8" height="8" fill="#1C5BFF" shape-rendering="crispEdges"/>
+  <rect x="1024.5" y="140.5" width="7" height="7" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="1032" y="151" width="3" height="8" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="1027" y="156" width="8" height="3" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="1024,148 1027,147.4 1035,147.4 1032,148" fill="#B8CEFF"/>
+  <rect x="1024" y="148" width="8" height="8" fill="#5A8EFF" shape-rendering="crispEdges"/>
+  <rect x="1024.5" y="148.5" width="7" height="7" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="1032" y="159" width="3" height="8" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="1027" y="164" width="8" height="3" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="1024,156 1027,155.4 1035,155.4 1032,156" fill="#B8CEFF"/>
+  <rect x="1024" y="156" width="8" height="8" fill="#1C5BFF" shape-rendering="crispEdges"/>
+  <rect x="1024.5" y="156.5" width="7" height="7" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="1032" y="167" width="3" height="8" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="1027" y="172" width="8" height="3" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="1024,164 1027,163.4 1035,163.4 1032,164" fill="#B8CEFF"/>
+  <rect x="1024" y="164" width="8" height="8" fill="#1C5BFF" shape-rendering="crispEdges"/>
+  <rect x="1024.5" y="164.5" width="7" height="7" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="1032" y="175" width="3" height="8" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="1027" y="180" width="8" height="3" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="1024,172 1027,171.4 1035,171.4 1032,172" fill="#B8CEFF"/>
+  <rect x="1024" y="172" width="8" height="8" fill="#1C5BFF" shape-rendering="crispEdges"/>
+  <rect x="1024.5" y="172.5" width="7" height="7" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="1040" y="175" width="3" height="8" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="1035" y="180" width="8" height="3" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="1032,172 1035,171.4 1043,171.4 1040,172" fill="#B8CEFF"/>
+  <rect x="1032" y="172" width="8" height="8" fill="#1C5BFF" shape-rendering="crispEdges"/>
+  <rect x="1032.5" y="172.5" width="7" height="7" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="1048" y="175" width="3" height="8" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="1043" y="180" width="8" height="3" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="1040,172 1043,171.4 1051,171.4 1048,172" fill="#B8CEFF"/>
+  <rect x="1040" y="172" width="8" height="8" fill="#15327A" shape-rendering="crispEdges"/>
+  <rect x="1040.5" y="172.5" width="7" height="7" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="1056" y="175" width="3" height="8" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="1051" y="180" width="8" height="3" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="1048,172 1051,171.4 1059,171.4 1056,172" fill="#B8CEFF"/>
+  <rect x="1048" y="172" width="8" height="8" fill="#1C5BFF" shape-rendering="crispEdges"/>
+  <rect x="1048.5" y="172.5" width="7" height="7" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="1067.5" y="124.5" width="7" height="7" fill="none" stroke="#3C66C4" stroke-width="1.1" shape-rendering="crispEdges"/>
+  <rect x="1075" y="135" width="3" height="8" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="1070" y="140" width="8" height="3" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="1067,132 1070,131.4 1078,131.4 1075,132" fill="#B8CEFF"/>
+  <rect x="1067" y="132" width="8" height="8" fill="#1C5BFF" shape-rendering="crispEdges"/>
+  <rect x="1067.5" y="132.5" width="7" height="7" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="1075" y="143" width="3" height="8" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="1070" y="148" width="8" height="3" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="1067,140 1070,139.4 1078,139.4 1075,140" fill="#B8CEFF"/>
+  <rect x="1067" y="140" width="8" height="8" fill="#1C5BFF" shape-rendering="crispEdges"/>
+  <rect x="1067.5" y="140.5" width="7" height="7" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="1075" y="151" width="3" height="8" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="1070" y="156" width="8" height="3" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="1067,148 1070,147.4 1078,147.4 1075,148" fill="#B8CEFF"/>
+  <rect x="1067" y="148" width="8" height="8" fill="#5A8EFF" shape-rendering="crispEdges"/>
+  <rect x="1067.5" y="148.5" width="7" height="7" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="1075" y="159" width="3" height="8" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="1070" y="164" width="8" height="3" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="1067,156 1070,155.4 1078,155.4 1075,156" fill="#B8CEFF"/>
+  <rect x="1067" y="156" width="8" height="8" fill="#5A8EFF" shape-rendering="crispEdges"/>
+  <rect x="1067.5" y="156.5" width="7" height="7" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="1075" y="167" width="3" height="8" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="1070" y="172" width="8" height="3" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="1067,164 1070,163.4 1078,163.4 1075,164" fill="#B8CEFF"/>
+  <rect x="1067" y="164" width="8" height="8" fill="#1C5BFF" shape-rendering="crispEdges"/>
+  <rect x="1067.5" y="164.5" width="7" height="7" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="1075" y="175" width="3" height="8" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="1070" y="180" width="8" height="3" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="1067,172 1070,171.4 1078,171.4 1075,172" fill="#B8CEFF"/>
+  <rect x="1067" y="172" width="8" height="8" fill="#1C5BFF" shape-rendering="crispEdges"/>
+  <rect x="1067.5" y="172.5" width="7" height="7" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="1083" y="175" width="3" height="8" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="1078" y="180" width="8" height="3" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="1075,172 1078,171.4 1086,171.4 1083,172" fill="#B8CEFF"/>
+  <rect x="1075" y="172" width="8" height="8" fill="#1C5BFF" shape-rendering="crispEdges"/>
+  <rect x="1075.5" y="172.5" width="7" height="7" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="1091" y="175" width="3" height="8" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="1086" y="180" width="8" height="3" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="1083,172 1086,171.4 1094,171.4 1091,172" fill="#B8CEFF"/>
+  <rect x="1083" y="172" width="8" height="8" fill="#1C5BFF" shape-rendering="crispEdges"/>
+  <rect x="1083.5" y="172.5" width="7" height="7" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="1099" y="175" width="3" height="8" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="1094" y="180" width="8" height="3" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="1091,172 1094,171.4 1102,171.4 1099,172" fill="#B8CEFF"/>
+  <rect x="1091" y="172" width="8" height="8" fill="#1C5BFF" shape-rendering="crispEdges"/>
+  <rect x="1091.5" y="172.5" width="7" height="7" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="955.8" y="87.5" width="6" height="6" fill="none" stroke="#3B75FF" stroke-width="1" shape-rendering="crispEdges"/>
+  <rect x="936.7" y="81.8" width="4" height="4" fill="#3B75FF" shape-rendering="crispEdges"/>
+  <rect x="1090.7" y="102.8" width="4" height="4" fill="#5A8EFF" shape-rendering="crispEdges"/>
+  <rect x="915.8" y="89.0" width="4" height="4" fill="#3C66C4" shape-rendering="crispEdges"/>
+  <rect x="874.9" y="96.0" width="4" height="4" fill="#5A8EFF" shape-rendering="crispEdges"/>
+  <rect x="945.6" y="116.5" width="4" height="4" fill="none" stroke="#3B75FF" stroke-width="1" shape-rendering="crispEdges"/>
+  <rect x="1086.0" y="114.8" width="4" height="4" fill="#3B75FF" shape-rendering="crispEdges"/>
+  <rect x="923.5" y="103.8" width="3" height="3" fill="none" stroke="#3B75FF" stroke-width="1" shape-rendering="crispEdges"/>
+  <rect x="1097.3" y="72.6" width="3" height="3" fill="#3B75FF" shape-rendering="crispEdges"/>
+  <rect x="858.8" y="133.7" width="4" height="4" fill="none" stroke="#3B75FF" stroke-width="1" shape-rendering="crispEdges"/>
+  <rect x="1059.3" y="76.2" width="4" height="4" fill="#3B75FF" shape-rendering="crispEdges"/>
+  <rect x="1051.1" y="92.0" width="6" height="6" fill="#3C66C4" shape-rendering="crispEdges"/>
+  <rect x="1057.0" y="102.7" width="4" height="4" fill="#5A8EFF" shape-rendering="crispEdges"/>
+  <rect x="1023.1" y="114.1" width="4" height="4" fill="#3B75FF" shape-rendering="crispEdges"/>
+  <rect x="1098.9" y="72.7" width="6" height="6" fill="none" stroke="#3B75FF" stroke-width="1" shape-rendering="crispEdges"/>
+  <rect x="912.4" y="128.2" width="4" height="4" fill="none" stroke="#3B75FF" stroke-width="1" shape-rendering="crispEdges"/>
+  <rect x="938.9" y="86.6" width="6" height="6" fill="#5A8EFF" shape-rendering="crispEdges"/>
+  <rect x="873.1" y="97.0" width="3" height="3" fill="#5A8EFF" shape-rendering="crispEdges"/>
+  <rect x="965.5" y="96.7" width="6" height="6" fill="#3B75FF" shape-rendering="crispEdges"/>
+  <rect x="893.5" y="117.1" width="6" height="6" fill="#3B75FF" shape-rendering="crispEdges"/>
+  <rect x="1098.9" y="77.3" width="6" height="6" fill="#3B75FF" shape-rendering="crispEdges"/>
+  <rect x="876.5" y="82.6" width="3" height="3" fill="#5A8EFF" shape-rendering="crispEdges"/>
+  <rect x="965.9" y="94.6" width="3" height="3" fill="#3B75FF" shape-rendering="crispEdges"/>
+  <rect x="1049.0" y="81.0" width="4" height="4" fill="#3B75FF" shape-rendering="crispEdges"/>
+  <rect x="1077.5" y="89.9" width="4" height="4" fill="#3B75FF" shape-rendering="crispEdges"/>
+  <rect x="965.2" y="99.5" width="4" height="4" fill="#3B75FF" shape-rendering="crispEdges"/>
+  <rect x="1104.3" y="106.8" width="6" height="6" fill="#3B75FF" shape-rendering="crispEdges"/>
+  <rect x="959.8" y="99.9" width="4" height="4" fill="#5A8EFF" shape-rendering="crispEdges"/>
+  <rect x="838" y="108" width="5.5" height="5.5" fill="#3B75FF" shape-rendering="crispEdges"/>
+  <rect x="845" y="108" width="5.5" height="5.5" fill="#3B75FF" shape-rendering="crispEdges"/>
+  <rect x="838" y="115" width="5.5" height="5.5" fill="#3B75FF" shape-rendering="crispEdges"/>
+  <rect x="852" y="115" width="5.5" height="5.5" fill="#3B75FF" shape-rendering="crispEdges"/>
+  <rect x="852" y="122" width="5.5" height="5.5" fill="#3B75FF" shape-rendering="crispEdges"/>
+      <!-- Left fade on mini hero -->
+      <defs>
+        <linearGradient id="miniVeil_dark" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="rgb(11,20,41)" stop-opacity="1"/>
+          <stop offset="78%" stop-color="rgb(11,20,41)" stop-opacity="1"/>
+          <stop offset="100%" stop-color="rgb(11,20,41)" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <rect x="252" y="94" width="610" height="112" fill="url(#miniVeil_dark)"/>
+    </g>
+    <rect x="252" y="92" width="916" height="114" rx="2" fill="none" stroke="#1F3057" stroke-width="1"/>
+
+    <!-- KPI numbers inside panorama -->
+    <g transform="translate(274, 142)">
+      <text x="0" y="0" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="28" font-weight="700" fill="#EAF0FF">24</text>
+      <text x="0" y="22" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#9CB0D8">受管 Skill</text>
+
+      <line x1="116" y1="-26" x2="116" y2="28" stroke="#1F3057" stroke-width="1"/>
+      <text x="136" y="0" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="28" font-weight="700" fill="#3B75FF">4</text>
+      <text x="136" y="22" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#3B75FF">活跃 Agent</text>
+
+      <line x1="252" y1="-26" x2="252" y2="28" stroke="#1F3057" stroke-width="1"/>
+      <text x="272" y="0" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="28" font-weight="700" fill="#7CE2C1">96%</text>
+      <text x="272" y="22" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#9CB0D8">健康通过率</text>
+
+      <line x1="392" y1="-26" x2="392" y2="28" stroke="#1F3057" stroke-width="1"/>
+      <text x="412" y="0" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="28" font-weight="700" fill="#EAF0FF">6</text>
+      <text x="412" y="22" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#9CB0D8">MCP 服务</text>
+    </g>
+  </g>
+
+  <!-- Toolbar tabs -->
+  <g transform="translate(252, 224)">
+    <text x="0" y="14" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#3B75FF">全部 Skill</text>
+    <rect x="0" y="21" width="58" height="2" fill="#3B75FF"/>
+    <text x="80" y="14" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#9CB0D8">待核对 (1)</text>
+    <text x="164" y="14" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#9CB0D8">共享源</text>
+    <!-- Search box -->
+    <rect x="696" y="-4" width="220" height="26" rx="2" fill="#0B1429" stroke="#355089" stroke-width="1"/>
+    <text x="708" y="13" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#7B90BA">搜索 Skill / 路径…</text>
+    <rect x="884" y="1" width="24" height="16" rx="2" fill="#0F1B38" stroke="#1F3057" stroke-width="1"/>
+    <text x="896" y="12.5" text-anchor="middle" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#9CB0D8">⌘K</text>
+  </g>
+
+  <!-- Compatibility Matrix Table -->
+  <rect x="252" y="254" width="916" height="266" rx="2" fill="#0B1429" stroke="#1F3057" stroke-width="1"/>
+  <rect x="253" y="255" width="914" height="31" fill="#122040"/>
+  <line x1="252" y1="286" x2="1168" y2="286" stroke="#1F3057" stroke-width="1"/>
+
+  <text x="270" y="274" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#EAF0FF">SKILL</text>
+  <text x="496" y="274" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#EAF0FF">CODEX</text>
+  <text x="632" y="274" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#EAF0FF">CLAUDE CODE</text>
+  <text x="768" y="274" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#EAF0FF">CURSOR</text>
+  <text x="904" y="274" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#EAF0FF">GEMINI CLI</text>
+  <text x="1148" y="274" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#EAF0FF">锁 / 状态</text>
+
+  <rect x="270" y="303" width="7" height="7" fill="#3B75FF" shape-rendering="crispEdges"/><text x="286" y="307" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#EAF0FF">code-review</text><text x="286" y="322" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" fill="#7B90BA">~/.agents/skills</text><g transform="translate(496, 298)">
+      <rect x="0" y="0" width="76" height="22" rx="2" fill="#0D2E26" stroke="#1E6250" stroke-width="1"/>
+      <rect x="7" y="8.5" width="5" height="5" fill="#7CE2C1" shape-rendering="crispEdges"/>
+      <text x="17" y="14.5" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#7CE2C1">用例通过</text>
+    </g><g transform="translate(632, 298)">
+      <rect x="0" y="0" width="76" height="22" rx="2" fill="#0D2E26" stroke="#1E6250" stroke-width="1"/>
+      <rect x="7" y="8.5" width="5" height="5" fill="#7CE2C1" shape-rendering="crispEdges"/>
+      <text x="17" y="14.5" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#7CE2C1">用例通过</text>
+    </g><g transform="translate(768, 298)">
+      <rect x="0" y="0" width="66" height="22" rx="2" fill="#172B57" stroke="#355089" stroke-width="1"/>
+      <rect x="7" y="8.5" width="5" height="5" fill="#85ADFF" shape-rendering="crispEdges"/>
+      <text x="17" y="14.5" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#85ADFF">已加载</text>
+    </g><g transform="translate(904, 298)">
+      <rect x="0" y="0" width="76" height="22" rx="2" fill="#0D2E26" stroke="#1E6250" stroke-width="1"/>
+      <rect x="7" y="8.5" width="5" height="5" fill="#7CE2C1" shape-rendering="crispEdges"/>
+      <text x="17" y="14.5" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#7CE2C1">静态通过</text>
+    </g><text x="1148" y="313" text-anchor="end" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" fill="#9CB0D8">已锁定</text><line x1="252" y1="332" x2="1168" y2="332" stroke="#1A2B50" stroke-width="1"/><rect x="270" y="349" width="7" height="7" fill="#FFD18A" shape-rendering="crispEdges"/><text x="286" y="353" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#EAF0FF">find-skills</text><text x="286" y="368" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" fill="#7B90BA">2 份异版 · 3 入口</text><g transform="translate(496, 344)">
+      <rect x="0" y="0" width="66" height="22" rx="2" fill="#3A2809" stroke="#7D5410" stroke-width="1"/>
+      <rect x="7" y="8.5" width="5" height="5" fill="#FFD18A" shape-rendering="crispEdges"/>
+      <text x="17" y="14.5" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#FFD18A">需核对</text>
+    </g><g transform="translate(632, 344)">
+      <rect x="0" y="0" width="66" height="22" rx="2" fill="#172B57" stroke="#355089" stroke-width="1"/>
+      <rect x="7" y="8.5" width="5" height="5" fill="#85ADFF" shape-rendering="crispEdges"/>
+      <text x="17" y="14.5" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#85ADFF">已加载</text>
+    </g><g transform="translate(768, 344)">
+      <rect x="0" y="0" width="66" height="22" rx="2" fill="#172B57" stroke="#355089" stroke-width="1"/>
+      <rect x="7" y="8.5" width="5" height="5" fill="#85ADFF" shape-rendering="crispEdges"/>
+      <text x="17" y="14.5" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#85ADFF">已加载</text>
+    </g><g transform="translate(904, 344)">
+      <rect x="0" y="0" width="66" height="22" rx="2" fill="#0F1B38" stroke="#1F3057" stroke-width="1"/>
+      <rect x="7" y="8.5" width="5" height="5" fill="#9CB0D8" shape-rendering="crispEdges"/>
+      <text x="17" y="14.5" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#9CB0D8">未接入</text>
+    </g><text x="1148" y="359" text-anchor="end" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" fill="#3B75FF">差异对比</text><line x1="252" y1="378" x2="1168" y2="378" stroke="#1A2B50" stroke-width="1"/><rect x="270" y="395" width="7" height="7" fill="#3B75FF" shape-rendering="crispEdges"/><text x="286" y="399" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#EAF0FF">api-docs</text><text x="286" y="414" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" fill="#7B90BA">~/.agents/skills</text><g transform="translate(496, 390)">
+      <rect x="0" y="0" width="76" height="22" rx="2" fill="#0D2E26" stroke="#1E6250" stroke-width="1"/>
+      <rect x="7" y="8.5" width="5" height="5" fill="#7CE2C1" shape-rendering="crispEdges"/>
+      <text x="17" y="14.5" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#7CE2C1">用例通过</text>
+    </g><g transform="translate(632, 390)">
+      <rect x="0" y="0" width="66" height="22" rx="2" fill="#172B57" stroke="#355089" stroke-width="1"/>
+      <rect x="7" y="8.5" width="5" height="5" fill="#85ADFF" shape-rendering="crispEdges"/>
+      <text x="17" y="14.5" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#85ADFF">已加载</text>
+    </g><g transform="translate(768, 390)">
+      <rect x="0" y="0" width="66" height="22" rx="2" fill="#0F1B38" stroke="#1F3057" stroke-width="1"/>
+      <rect x="7" y="8.5" width="5" height="5" fill="#9CB0D8" shape-rendering="crispEdges"/>
+      <text x="17" y="14.5" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#9CB0D8">待验证</text>
+    </g><g transform="translate(904, 390)">
+      <rect x="0" y="0" width="66" height="22" rx="2" fill="#172B57" stroke="#355089" stroke-width="1"/>
+      <rect x="7" y="8.5" width="5" height="5" fill="#85ADFF" shape-rendering="crispEdges"/>
+      <text x="17" y="14.5" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#85ADFF">已加载</text>
+    </g><text x="1148" y="405" text-anchor="end" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" fill="#9CB0D8">已锁定</text><line x1="252" y1="424" x2="1168" y2="424" stroke="#1A2B50" stroke-width="1"/><rect x="270" y="441" width="7" height="7" fill="#3B75FF" shape-rendering="crispEdges"/><text x="286" y="445" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#EAF0FF">sql-audit</text><text x="286" y="460" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" fill="#7B90BA">已适配副本</text><g transform="translate(496, 436)">
+      <rect x="0" y="0" width="66" height="22" rx="2" fill="#172B57" stroke="#355089" stroke-width="1"/>
+      <rect x="7" y="8.5" width="5" height="5" fill="#85ADFF" shape-rendering="crispEdges"/>
+      <text x="17" y="14.5" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#85ADFF">已加载</text>
+    </g><g transform="translate(632, 436)">
+      <rect x="0" y="0" width="66" height="22" rx="2" fill="#0D2E26" stroke="#1E6250" stroke-width="1"/>
+      <rect x="7" y="8.5" width="5" height="5" fill="#7CE2C1" shape-rendering="crispEdges"/>
+      <text x="17" y="14.5" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#7CE2C1">已适配</text>
+    </g><g transform="translate(768, 436)">
+      <rect x="0" y="0" width="66" height="22" rx="2" fill="#172B57" stroke="#355089" stroke-width="1"/>
+      <rect x="7" y="8.5" width="5" height="5" fill="#85ADFF" shape-rendering="crispEdges"/>
+      <text x="17" y="14.5" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#85ADFF">已加载</text>
+    </g><g transform="translate(904, 436)">
+      <rect x="0" y="0" width="66" height="22" rx="2" fill="#0F1B38" stroke="#1F3057" stroke-width="1"/>
+      <rect x="7" y="8.5" width="5" height="5" fill="#9CB0D8" shape-rendering="crispEdges"/>
+      <text x="17" y="14.5" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#9CB0D8">待验证</text>
+    </g><text x="1148" y="451" text-anchor="end" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" fill="#9CB0D8">已锁定</text><line x1="252" y1="470" x2="1168" y2="470" stroke="#1A2B50" stroke-width="1"/><rect x="270" y="487" width="7" height="7" fill="#3B75FF" shape-rendering="crispEdges"/><text x="286" y="491" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#EAF0FF">release-check</text><text x="286" y="506" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" fill="#7B90BA">团队源 · v1.4</text><g transform="translate(496, 482)">
+      <rect x="0" y="0" width="76" height="22" rx="2" fill="#0D2E26" stroke="#1E6250" stroke-width="1"/>
+      <rect x="7" y="8.5" width="5" height="5" fill="#7CE2C1" shape-rendering="crispEdges"/>
+      <text x="17" y="14.5" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#7CE2C1">用例通过</text>
+    </g><g transform="translate(632, 482)">
+      <rect x="0" y="0" width="76" height="22" rx="2" fill="#0D2E26" stroke="#1E6250" stroke-width="1"/>
+      <rect x="7" y="8.5" width="5" height="5" fill="#7CE2C1" shape-rendering="crispEdges"/>
+      <text x="17" y="14.5" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#7CE2C1">用例通过</text>
+    </g><g transform="translate(768, 482)">
+      <rect x="0" y="0" width="76" height="22" rx="2" fill="#0D2E26" stroke="#1E6250" stroke-width="1"/>
+      <rect x="7" y="8.5" width="5" height="5" fill="#7CE2C1" shape-rendering="crispEdges"/>
+      <text x="17" y="14.5" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#7CE2C1">用例通过</text>
+    </g><g transform="translate(904, 482)">
+      <rect x="0" y="0" width="66" height="22" rx="2" fill="#172B57" stroke="#355089" stroke-width="1"/>
+      <rect x="7" y="8.5" width="5" height="5" fill="#85ADFF" shape-rendering="crispEdges"/>
+      <text x="17" y="14.5" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#85ADFF">已加载</text>
+    </g><text x="1148" y="497" text-anchor="end" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" fill="#9CB0D8">CI 通过</text>
+
+  <!-- Dot-Matrix Pixel Pet -->
+  <g transform="translate(1104, 534)">
+    <!-- Status bubble -->
+    <rect x="-156" y="13" width="146" height="26" rx="13" fill="#0B1429" stroke="#355089" stroke-width="1"/>
+    <rect x="-144" y="23" width="6" height="6" fill="#3B75FF" shape-rendering="crispEdges"/>
+    <text x="-132" y="30" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#EAF0FF">24 Skills · 全部就绪</text>
+    <!-- Dot-matrix pixel companion -->
+    <rect x="6" y="9" width="42" height="34" fill="#0B1429" stroke="#3B75FF" stroke-width="2" shape-rendering="crispEdges"/>
+    <rect x="12" y="15" width="30" height="22" fill="#172B57" shape-rendering="crispEdges"/>
+    <!-- Eyes -->
+    <rect x="18" y="21" width="4.5" height="5.5" fill="#EAF0FF" shape-rendering="crispEdges"/>
+    <rect x="31.5" y="21" width="4.5" height="5.5" fill="#EAF0FF" shape-rendering="crispEdges"/>
+    <!-- Tiny antenna & sparks -->
+    <rect x="25" y="3" width="4" height="6" fill="#3B75FF" shape-rendering="crispEdges"/>
+    <rect x="50" y="2" width="4.5" height="4.5" fill="#3B75FF" shape-rendering="crispEdges"/>
+    <rect x="56" y="10" width="3.5" height="3.5" fill="#3C66C4" shape-rendering="crispEdges"/>
+  </g>
+
+  <!-- Outer hairline border -->
+  <rect x="0.5" y="0.5" width="1199" height="599" fill="none" stroke="#1F3057" stroke-width="1"/>
+</svg>

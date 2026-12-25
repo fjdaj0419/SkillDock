@@ -1,0 +1,31 @@
+name: 功能建议 / Feature Request
+description: 提出新能力、检测规则、体验改进或治理场景需求
+title: "[Feat]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 想解决什么问题
+      description: 简述你在多 Agent 使用 Skill / MCP 时的真实场景与痛点
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 期望方案
+      description: 描述你希望在桌面端或 CLI 中如何交互或输出
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: 影响范围（可多选）
+      options:
+        - label: DockCore 核心引擎
+        - label: macOS 桌面界面
+        - label: CLI 命令行
+        - label: MCP 同步 / 服务
+        - label: 团队治理 / CI 门禁

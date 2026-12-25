@@ -1,0 +1,61 @@
+name: 问题反馈 / Bug Report
+description: 反馈桌面端、CLI、扫描解析、MCP 同步或 CI 门禁中的异常
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈问题。请尽量提供最小复现信息，**提交前请脱敏日志中的 API Key、Token 与私有路径**。
+
+  - type: dropdown
+    id: surface
+    attributes:
+      label: 涉及模块
+      options:
+        - 桌面 App（macOS）
+        - 命令行 CLI（skilldock）
+        - MCP 诊断服务（mcp-serve）
+        - CI 门禁（ci-gate）
+        - 打包 / 编译 / CI
+    validations:
+      required: true
+
+  - type: input
+    id: env
+    attributes:
+      label: 运行环境
+      description: 操作系统版本、Swift 版本、SkillDock 版本（可运行 `skilldock --version`）
+      placeholder: "macOS 14.6 / Swift 5.10 / SkillDock 4.0.0"
+    validations:
+      required: true
+
+  - type: input
+    id: agents
+    attributes:
+      label: 涉及的 AI Agent（可选）
+      placeholder: "如 Codex, Claude Code, Cursor, Trae"
+
+  - type: textarea
+    id: description
+    attributes:
+      label: 问题描述
+      description: 清晰说明实际现象与预期行为
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: 复现步骤
+      placeholder: |
+        1. 执行 `skilldock ...` 或在桌面端点击 ...
+        2. 观察到 ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: 相关日志 / JSON 输出（可选，请先脱敏）
+      render: shell

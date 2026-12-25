@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 项目定位与架构文档
+    url: https://github.com/fjdaj0419/SkillDock/blob/main/docs/SkillDock%20%E9%A1%B9%E7%9B%AE%E5%AE%9A%E4%BD%8D.md
+    about: 查看 SkillDock 的产品定位、验收标准与版本演进
+  - name: 开发约定与跨平台规范
+    url: https://github.com/fjdaj0419/SkillDock/blob/main/CODEBUDDY.md
+    about: 提交 PR 前请先阅读 DockCore 跨平台边界与测试要求

@@ -1,0 +1,396 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-label="SkillDock — Cross-Agent Skill Management &amp; Compatibility Platform">
+  <rect width="1200" height="320" fill="#0B1429"/>
+  <rect x="0" y="211" width="1200" height="109" fill="#0F1C3A"/>
+  <path d="M596,211 L-328,328 M616,211 L-242,328 M636,211 L-156,328 M656,211 L-70,328 M676,211 L16,328 M696,211 L102,328 M716,211 L188,328 M736,211 L274,328 M756,211 L360,328 M776,211 L446,328 M796,211 L532,328 M816,211 L618,328 M836,211 L704,328 M856,211 L790,328 M876,211 L876,328 M896,211 L962,328 M916,211 L1048,328 M936,211 L1134,328 M956,211 L1220,328 M976,211 L1306,328 M996,211 L1392,328 M1016,211 L1478,328 M1036,211 L1564,328 M1056,211 L1650,328 M1076,211 L1736,328 M1096,211 L1822,328 M1116,211 L1908,328 M1136,211 L1994,328 M1156,211 L2080,328 M0,211 L1200,211 M0,223 L1200,223 M0,239 L1200,239 M0,259 L1200,259 M0,283 L1200,283 M0,311 L1200,311" stroke="#20386E" stroke-width="0.8" fill="none"/>
+  <path d="M528,0 L528,211 M552,0 L552,211 M576,0 L576,211 M600,0 L600,211 M624,0 L624,211 M648,0 L648,211 M672,0 L672,211 M696,0 L696,211 M720,0 L720,211 M744,0 L744,211 M768,0 L768,211 M792,0 L792,211 M816,0 L816,211 M840,0 L840,211 M864,0 L864,211 M888,0 L888,211 M912,0 L912,211 M936,0 L936,211 M960,0 L960,211 M984,0 L984,211 M1008,0 L1008,211 M1032,0 L1032,211 M1056,0 L1056,211 M1080,0 L1080,211 M1104,0 L1104,211 M1128,0 L1128,211 M1152,0 L1152,211 M1176,0 L1176,211 M540,24 L1200,24 M540,48 L1200,48 M540,72 L1200,72 M540,96 L1200,96 M540,120 L1200,120 M540,144 L1200,144 M540,168 L1200,168 M540,192 L1200,192" stroke="#15264C" stroke-width="0.7" fill="none"/>
+  <defs>
+    <linearGradient id="heroVeil_dark_en" x1="42%" y1="0%" x2="62%" y2="0%">
+      <stop offset="0%" stop-color="rgb(11,20,41)" stop-opacity="1"/>
+      <stop offset="100%" stop-color="rgb(11,20,41)" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="746" height="320" fill="url(#heroVeil_dark_en)"/>
+
+  <!-- Signature 2px cobalt top bar & 1px outer frame -->
+  <rect x="0" y="0" width="1200" height="3" fill="#3B75FF" shape-rendering="crispEdges"/>
+  <rect x="0.5" y="0.5" width="1199" height="319" fill="none" stroke="#1F3057" stroke-width="1"/>
+
+  <!-- Left editorial block -->
+  <g transform="translate(56, 52)">
+    <!-- Eyebrow pill -->
+    <rect x="0" y="0" width="6" height="6" fill="#3B75FF" shape-rendering="crispEdges"/>
+    <text x="15" y="6.5" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" letter-spacing="1.6" fill="#3B75FF">SKILLDOCK · V4.0</text>
+
+    <!-- Main title -->
+    <text x="0" y="62" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="44" font-weight="800" letter-spacing="-1.4" fill="#EAF0FF">SkillDock</text>
+
+    <!-- Positioning subtitle -->
+    <text x="0" y="96" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="500" fill="#9CB0D8">Cross-Agent Skill Management &amp; Compatibility Platform</text>
+    <text x="0" y="120" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="500" letter-spacing="0.4" fill="#7B90BA">Inventory  ·  Diagnose  ·  Adapt  ·  Sync  ·  Verify  ·  Govern</text>
+
+    <!-- Hairline rule -->
+    <line x1="0" y1="146" x2="508" y2="146" stroke="#1F3057" stroke-width="1"/>
+
+    <!-- Swiss minimalist metric rail -->
+    <g transform="translate(0, 174)">
+      <text x="0" y="0" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="22" font-weight="700" fill="#EAF0FF">39</text>
+      <text x="0" y="18" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#9CB0D8">Built-in Agent Presets</text>
+
+      <line x1="138" y1="-20" x2="138" y2="22" stroke="#1F3057" stroke-width="1"/>
+      <text x="156" y="0" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="22" font-weight="700" fill="#3B75FF">0</text>
+      <text x="156" y="18" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#9CB0D8">Blind Writes · Preview &amp; Rollback</text>
+
+      <line x1="346" y1="-20" x2="346" y2="22" stroke="#1F3057" stroke-width="1"/>
+      <text x="364" y="0" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="22" font-weight="700" fill="#EAF0FF">App + CLI</text>
+      <text x="364" y="18" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#9CB0D8">macOS Desktop · Portable Core</text>
+    </g>
+  </g>
+
+  <!-- Right 3D Voxel SKILL sculpture -->
+  <rect x="720" y="220" width="390" height="2.5" fill="#3B75FF" shape-rendering="crispEdges"/>
+  <rect x="722" y="222.5" width="386" height="5" fill="#172B57" shape-rendering="crispEdges"/>
+  <rect x="742" y="120" width="6" height="14" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="734" y="128" width="14" height="6" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="728,114 734,112.8 748,112.8 742,114" fill="#B8CEFF"/>
+  <rect x="728" y="114" width="14" height="14" fill="#1C5BFF" shape-rendering="crispEdges"/>
+  <rect x="728.5" y="114.5" width="13" height="13" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="756" y="120" width="6" height="14" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="748" y="128" width="14" height="6" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="742,114 748,112.8 762,112.8 756,114" fill="#B8CEFF"/>
+  <rect x="742" y="114" width="14" height="14" fill="#1C5BFF" shape-rendering="crispEdges"/>
+  <rect x="742.5" y="114.5" width="13" height="13" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="770" y="120" width="6" height="14" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="762" y="128" width="14" height="6" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="756,114 762,112.8 776,112.8 770,114" fill="#B8CEFF"/>
+  <rect x="756" y="114" width="14" height="14" fill="#1C5BFF" shape-rendering="crispEdges"/>
+  <rect x="756.5" y="114.5" width="13" height="13" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="784" y="120" width="6" height="14" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="776" y="128" width="14" height="6" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="770,114 776,112.8 790,112.8 784,114" fill="#B8CEFF"/>
+  <rect x="770" y="114" width="14" height="14" fill="#1C5BFF" shape-rendering="crispEdges"/>
+  <rect x="770.5" y="114.5" width="13" height="13" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="798" y="120" width="6" height="14" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="790" y="128" width="14" height="6" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="784,114 790,112.8 804,112.8 798,114" fill="#B8CEFF"/>
+  <rect x="784" y="114" width="14" height="14" fill="#1C5BFF" shape-rendering="crispEdges"/>
+  <rect x="784.5" y="114.5" width="13" height="13" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="742" y="134" width="6" height="14" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="734" y="142" width="14" height="6" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="728,128 734,126.8 748,126.8 742,128" fill="#B8CEFF"/>
+  <rect x="728" y="128" width="14" height="14" fill="#1C5BFF" shape-rendering="crispEdges"/>
+  <rect x="728.5" y="128.5" width="13" height="13" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="742" y="148" width="6" height="14" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="734" y="156" width="14" height="6" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="728,142 734,140.8 748,140.8 742,142" fill="#B8CEFF"/>
+  <rect x="728" y="142" width="14" height="14" fill="#1C5BFF" shape-rendering="crispEdges"/>
+  <rect x="728.5" y="142.5" width="13" height="13" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="742" y="162" width="6" height="14" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="734" y="170" width="14" height="6" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="728,156 734,154.8 748,154.8 742,156" fill="#B8CEFF"/>
+  <rect x="728" y="156" width="14" height="14" fill="#5A8EFF" shape-rendering="crispEdges"/>
+  <rect x="728.5" y="156.5" width="13" height="13" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="756" y="162" width="6" height="14" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="748" y="170" width="14" height="6" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="742,156 748,154.8 762,154.8 756,156" fill="#B8CEFF"/>
+  <rect x="742" y="156" width="14" height="14" fill="#1C5BFF" shape-rendering="crispEdges"/>
+  <rect x="742.5" y="156.5" width="13" height="13" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="770" y="162" width="6" height="14" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="762" y="170" width="14" height="6" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="756,156 762,154.8 776,154.8 770,156" fill="#B8CEFF"/>
+  <rect x="756" y="156" width="14" height="14" fill="#5A8EFF" shape-rendering="crispEdges"/>
+  <rect x="756.5" y="156.5" width="13" height="13" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="784" y="162" width="6" height="14" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="776" y="170" width="14" height="6" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="770,156 776,154.8 790,154.8 784,156" fill="#B8CEFF"/>
+  <rect x="770" y="156" width="14" height="14" fill="#1C5BFF" shape-rendering="crispEdges"/>
+  <rect x="770.5" y="156.5" width="13" height="13" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="798" y="162" width="6" height="14" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="790" y="170" width="14" height="6" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="784,156 790,154.8 804,154.8 798,156" fill="#B8CEFF"/>
+  <rect x="784" y="156" width="14" height="14" fill="#1C5BFF" shape-rendering="crispEdges"/>
+  <rect x="784.5" y="156.5" width="13" height="13" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="798" y="176" width="6" height="14" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="790" y="184" width="14" height="6" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="784,170 790,168.8 804,168.8 798,170" fill="#B8CEFF"/>
+  <rect x="784" y="170" width="14" height="14" fill="#5A8EFF" shape-rendering="crispEdges"/>
+  <rect x="784.5" y="170.5" width="13" height="13" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="798" y="190" width="6" height="14" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="790" y="198" width="14" height="6" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="784,184 790,182.8 804,182.8 798,184" fill="#B8CEFF"/>
+  <rect x="784" y="184" width="14" height="14" fill="#1C5BFF" shape-rendering="crispEdges"/>
+  <rect x="784.5" y="184.5" width="13" height="13" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="742" y="204" width="6" height="14" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="734" y="212" width="14" height="6" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="728,198 734,196.8 748,196.8 742,198" fill="#B8CEFF"/>
+  <rect x="728" y="198" width="14" height="14" fill="#15327A" shape-rendering="crispEdges"/>
+  <rect x="728.5" y="198.5" width="13" height="13" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="756" y="204" width="6" height="14" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="748" y="212" width="14" height="6" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="742,198 748,196.8 762,196.8 756,198" fill="#B8CEFF"/>
+  <rect x="742" y="198" width="14" height="14" fill="#15327A" shape-rendering="crispEdges"/>
+  <rect x="742.5" y="198.5" width="13" height="13" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="770" y="204" width="6" height="14" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="762" y="212" width="14" height="6" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="756,198 762,196.8 776,196.8 770,198" fill="#B8CEFF"/>
+  <rect x="756" y="198" width="14" height="14" fill="#1C5BFF" shape-rendering="crispEdges"/>
+  <rect x="756.5" y="198.5" width="13" height="13" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="784" y="204" width="6" height="14" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="776" y="212" width="14" height="6" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="770,198 776,196.8 790,196.8 784,198" fill="#B8CEFF"/>
+  <rect x="770" y="198" width="14" height="14" fill="#1C5BFF" shape-rendering="crispEdges"/>
+  <rect x="770.5" y="198.5" width="13" height="13" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="798" y="204" width="6" height="14" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="790" y="212" width="14" height="6" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="784,198 790,196.8 804,196.8 798,198" fill="#B8CEFF"/>
+  <rect x="784" y="198" width="14" height="14" fill="#1C5BFF" shape-rendering="crispEdges"/>
+  <rect x="784.5" y="198.5" width="13" height="13" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="832" y="120" width="6" height="14" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="824" y="128" width="14" height="6" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="818,114 824,112.8 838,112.8 832,114" fill="#B8CEFF"/>
+  <rect x="818" y="114" width="14" height="14" fill="#1C5BFF" shape-rendering="crispEdges"/>
+  <rect x="818.5" y="114.5" width="13" height="13" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="888" y="120" width="6" height="14" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="880" y="128" width="14" height="6" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="874,114 880,112.8 894,112.8 888,114" fill="#B8CEFF"/>
+  <rect x="874" y="114" width="14" height="14" fill="#1C5BFF" shape-rendering="crispEdges"/>
+  <rect x="874.5" y="114.5" width="13" height="13" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="832" y="134" width="6" height="14" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="824" y="142" width="14" height="6" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="818,128 824,126.8 838,126.8 832,128" fill="#B8CEFF"/>
+  <rect x="818" y="128" width="14" height="14" fill="#1C5BFF" shape-rendering="crispEdges"/>
+  <rect x="818.5" y="128.5" width="13" height="13" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="874" y="134" width="6" height="14" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="866" y="142" width="14" height="6" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="860,128 866,126.8 880,126.8 874,128" fill="#B8CEFF"/>
+  <rect x="860" y="128" width="14" height="14" fill="#1C5BFF" shape-rendering="crispEdges"/>
+  <rect x="860.5" y="128.5" width="13" height="13" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="832" y="148" width="6" height="14" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="824" y="156" width="14" height="6" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="818,142 824,140.8 838,140.8 832,142" fill="#B8CEFF"/>
+  <rect x="818" y="142" width="14" height="14" fill="#1C5BFF" shape-rendering="crispEdges"/>
+  <rect x="818.5" y="142.5" width="13" height="13" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="860" y="148" width="6" height="14" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="852" y="156" width="14" height="6" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="846,142 852,140.8 866,140.8 860,142" fill="#B8CEFF"/>
+  <rect x="846" y="142" width="14" height="14" fill="#1C5BFF" shape-rendering="crispEdges"/>
+  <rect x="846.5" y="142.5" width="13" height="13" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="832" y="162" width="6" height="14" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="824" y="170" width="14" height="6" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="818,156 824,154.8 838,154.8 832,156" fill="#B8CEFF"/>
+  <rect x="818" y="156" width="14" height="14" fill="#1C5BFF" shape-rendering="crispEdges"/>
+  <rect x="818.5" y="156.5" width="13" height="13" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="846" y="162" width="6" height="14" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="838" y="170" width="14" height="6" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="832,156 838,154.8 852,154.8 846,156" fill="#B8CEFF"/>
+  <rect x="832" y="156" width="14" height="14" fill="#5A8EFF" shape-rendering="crispEdges"/>
+  <rect x="832.5" y="156.5" width="13" height="13" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="832" y="176" width="6" height="14" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="824" y="184" width="14" height="6" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="818,170 824,168.8 838,168.8 832,170" fill="#B8CEFF"/>
+  <rect x="818" y="170" width="14" height="14" fill="#1C5BFF" shape-rendering="crispEdges"/>
+  <rect x="818.5" y="170.5" width="13" height="13" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="860" y="176" width="6" height="14" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="852" y="184" width="14" height="6" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="846,170 852,168.8 866,168.8 860,170" fill="#B8CEFF"/>
+  <rect x="846" y="170" width="14" height="14" fill="#1C5BFF" shape-rendering="crispEdges"/>
+  <rect x="846.5" y="170.5" width="13" height="13" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="832" y="190" width="6" height="14" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="824" y="198" width="14" height="6" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="818,184 824,182.8 838,182.8 832,184" fill="#B8CEFF"/>
+  <rect x="818" y="184" width="14" height="14" fill="#1C5BFF" shape-rendering="crispEdges"/>
+  <rect x="818.5" y="184.5" width="13" height="13" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="874" y="190" width="6" height="14" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="866" y="198" width="14" height="6" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="860,184 866,182.8 880,182.8 874,184" fill="#B8CEFF"/>
+  <rect x="860" y="184" width="14" height="14" fill="#1C5BFF" shape-rendering="crispEdges"/>
+  <rect x="860.5" y="184.5" width="13" height="13" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="832" y="204" width="6" height="14" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="824" y="212" width="14" height="6" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="818,198 824,196.8 838,196.8 832,198" fill="#B8CEFF"/>
+  <rect x="818" y="198" width="14" height="14" fill="#1C5BFF" shape-rendering="crispEdges"/>
+  <rect x="818.5" y="198.5" width="13" height="13" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="888" y="204" width="6" height="14" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="880" y="212" width="14" height="6" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="874,198 880,196.8 894,196.8 888,198" fill="#B8CEFF"/>
+  <rect x="874" y="198" width="14" height="14" fill="#1C5BFF" shape-rendering="crispEdges"/>
+  <rect x="874.5" y="198.5" width="13" height="13" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="921" y="120" width="6" height="14" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="913" y="128" width="14" height="6" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="907,114 913,112.8 927,112.8 921,114" fill="#B8CEFF"/>
+  <rect x="907" y="114" width="14" height="14" fill="#1C5BFF" shape-rendering="crispEdges"/>
+  <rect x="907.5" y="114.5" width="13" height="13" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="935" y="120" width="6" height="14" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="927" y="128" width="14" height="6" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="921,114 927,112.8 941,112.8 935,114" fill="#B8CEFF"/>
+  <rect x="921" y="114" width="14" height="14" fill="#5A8EFF" shape-rendering="crispEdges"/>
+  <rect x="921.5" y="114.5" width="13" height="13" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="935.5" y="114.5" width="13" height="13" fill="none" stroke="#3C66C4" stroke-width="1.1" shape-rendering="crispEdges"/>
+  <rect x="935" y="134" width="6" height="14" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="927" y="142" width="14" height="6" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="921,128 927,126.8 941,126.8 935,128" fill="#B8CEFF"/>
+  <rect x="921" y="128" width="14" height="14" fill="#1C5BFF" shape-rendering="crispEdges"/>
+  <rect x="921.5" y="128.5" width="13" height="13" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="935" y="148" width="6" height="14" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="927" y="156" width="14" height="6" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="921,142 927,140.8 941,140.8 935,142" fill="#B8CEFF"/>
+  <rect x="921" y="142" width="14" height="14" fill="#1C5BFF" shape-rendering="crispEdges"/>
+  <rect x="921.5" y="142.5" width="13" height="13" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="935" y="162" width="6" height="14" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="927" y="170" width="14" height="6" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="921,156 927,154.8 941,154.8 935,156" fill="#B8CEFF"/>
+  <rect x="921" y="156" width="14" height="14" fill="#5A8EFF" shape-rendering="crispEdges"/>
+  <rect x="921.5" y="156.5" width="13" height="13" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="935" y="176" width="6" height="14" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="927" y="184" width="14" height="6" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="921,170 927,168.8 941,168.8 935,170" fill="#B8CEFF"/>
+  <rect x="921" y="170" width="14" height="14" fill="#1C5BFF" shape-rendering="crispEdges"/>
+  <rect x="921.5" y="170.5" width="13" height="13" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="935" y="190" width="6" height="14" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="927" y="198" width="14" height="6" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="921,184 927,182.8 941,182.8 935,184" fill="#B8CEFF"/>
+  <rect x="921" y="184" width="14" height="14" fill="#1C5BFF" shape-rendering="crispEdges"/>
+  <rect x="921.5" y="184.5" width="13" height="13" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="921" y="204" width="6" height="14" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="913" y="212" width="14" height="6" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="907,198 913,196.8 927,196.8 921,198" fill="#B8CEFF"/>
+  <rect x="907" y="198" width="14" height="14" fill="#15327A" shape-rendering="crispEdges"/>
+  <rect x="907.5" y="198.5" width="13" height="13" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="935" y="204" width="6" height="14" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="927" y="212" width="14" height="6" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="921,198 927,196.8 941,196.8 935,198" fill="#B8CEFF"/>
+  <rect x="921" y="198" width="14" height="14" fill="#1C5BFF" shape-rendering="crispEdges"/>
+  <rect x="921.5" y="198.5" width="13" height="13" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="949" y="204" width="6" height="14" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="941" y="212" width="14" height="6" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="935,198 941,196.8 955,196.8 949,198" fill="#B8CEFF"/>
+  <rect x="935" y="198" width="14" height="14" fill="#1C5BFF" shape-rendering="crispEdges"/>
+  <rect x="935.5" y="198.5" width="13" height="13" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="969.5" y="114.5" width="13" height="13" fill="none" stroke="#3C66C4" stroke-width="1.1" shape-rendering="crispEdges"/>
+  <rect x="983" y="134" width="6" height="14" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="975" y="142" width="14" height="6" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="969,128 975,126.8 989,126.8 983,128" fill="#B8CEFF"/>
+  <rect x="969" y="128" width="14" height="14" fill="#1C5BFF" shape-rendering="crispEdges"/>
+  <rect x="969.5" y="128.5" width="13" height="13" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="983" y="148" width="6" height="14" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="975" y="156" width="14" height="6" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="969,142 975,140.8 989,140.8 983,142" fill="#B8CEFF"/>
+  <rect x="969" y="142" width="14" height="14" fill="#1C5BFF" shape-rendering="crispEdges"/>
+  <rect x="969.5" y="142.5" width="13" height="13" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="983" y="162" width="6" height="14" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="975" y="170" width="14" height="6" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="969,156 975,154.8 989,154.8 983,156" fill="#B8CEFF"/>
+  <rect x="969" y="156" width="14" height="14" fill="#5A8EFF" shape-rendering="crispEdges"/>
+  <rect x="969.5" y="156.5" width="13" height="13" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="983" y="176" width="6" height="14" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="975" y="184" width="14" height="6" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="969,170 975,168.8 989,168.8 983,170" fill="#B8CEFF"/>
+  <rect x="969" y="170" width="14" height="14" fill="#1C5BFF" shape-rendering="crispEdges"/>
+  <rect x="969.5" y="170.5" width="13" height="13" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="983" y="190" width="6" height="14" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="975" y="198" width="14" height="6" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="969,184 975,182.8 989,182.8 983,184" fill="#B8CEFF"/>
+  <rect x="969" y="184" width="14" height="14" fill="#1C5BFF" shape-rendering="crispEdges"/>
+  <rect x="969.5" y="184.5" width="13" height="13" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="983" y="204" width="6" height="14" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="975" y="212" width="14" height="6" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="969,198 975,196.8 989,196.8 983,198" fill="#B8CEFF"/>
+  <rect x="969" y="198" width="14" height="14" fill="#1C5BFF" shape-rendering="crispEdges"/>
+  <rect x="969.5" y="198.5" width="13" height="13" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="997" y="204" width="6" height="14" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="989" y="212" width="14" height="6" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="983,198 989,196.8 1003,196.8 997,198" fill="#B8CEFF"/>
+  <rect x="983" y="198" width="14" height="14" fill="#1C5BFF" shape-rendering="crispEdges"/>
+  <rect x="983.5" y="198.5" width="13" height="13" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="1011" y="204" width="6" height="14" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="1003" y="212" width="14" height="6" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="997,198 1003,196.8 1017,196.8 1011,198" fill="#B8CEFF"/>
+  <rect x="997" y="198" width="14" height="14" fill="#15327A" shape-rendering="crispEdges"/>
+  <rect x="997.5" y="198.5" width="13" height="13" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="1025" y="204" width="6" height="14" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="1017" y="212" width="14" height="6" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="1011,198 1017,196.8 1031,196.8 1025,198" fill="#B8CEFF"/>
+  <rect x="1011" y="198" width="14" height="14" fill="#1C5BFF" shape-rendering="crispEdges"/>
+  <rect x="1011.5" y="198.5" width="13" height="13" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="1044.5" y="114.5" width="13" height="13" fill="none" stroke="#3C66C4" stroke-width="1.1" shape-rendering="crispEdges"/>
+  <rect x="1058" y="134" width="6" height="14" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="1050" y="142" width="14" height="6" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="1044,128 1050,126.8 1064,126.8 1058,128" fill="#B8CEFF"/>
+  <rect x="1044" y="128" width="14" height="14" fill="#1C5BFF" shape-rendering="crispEdges"/>
+  <rect x="1044.5" y="128.5" width="13" height="13" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="1058" y="148" width="6" height="14" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="1050" y="156" width="14" height="6" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="1044,142 1050,140.8 1064,140.8 1058,142" fill="#B8CEFF"/>
+  <rect x="1044" y="142" width="14" height="14" fill="#1C5BFF" shape-rendering="crispEdges"/>
+  <rect x="1044.5" y="142.5" width="13" height="13" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="1058" y="162" width="6" height="14" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="1050" y="170" width="14" height="6" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="1044,156 1050,154.8 1064,154.8 1058,156" fill="#B8CEFF"/>
+  <rect x="1044" y="156" width="14" height="14" fill="#5A8EFF" shape-rendering="crispEdges"/>
+  <rect x="1044.5" y="156.5" width="13" height="13" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="1058" y="176" width="6" height="14" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="1050" y="184" width="14" height="6" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="1044,170 1050,168.8 1064,168.8 1058,170" fill="#B8CEFF"/>
+  <rect x="1044" y="170" width="14" height="14" fill="#5A8EFF" shape-rendering="crispEdges"/>
+  <rect x="1044.5" y="170.5" width="13" height="13" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="1058" y="190" width="6" height="14" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="1050" y="198" width="14" height="6" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="1044,184 1050,182.8 1064,182.8 1058,184" fill="#B8CEFF"/>
+  <rect x="1044" y="184" width="14" height="14" fill="#1C5BFF" shape-rendering="crispEdges"/>
+  <rect x="1044.5" y="184.5" width="13" height="13" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="1058" y="204" width="6" height="14" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="1050" y="212" width="14" height="6" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="1044,198 1050,196.8 1064,196.8 1058,198" fill="#B8CEFF"/>
+  <rect x="1044" y="198" width="14" height="14" fill="#1C5BFF" shape-rendering="crispEdges"/>
+  <rect x="1044.5" y="198.5" width="13" height="13" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="1072" y="204" width="6" height="14" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="1064" y="212" width="14" height="6" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="1058,198 1064,196.8 1078,196.8 1072,198" fill="#B8CEFF"/>
+  <rect x="1058" y="198" width="14" height="14" fill="#1C5BFF" shape-rendering="crispEdges"/>
+  <rect x="1058.5" y="198.5" width="13" height="13" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="1086" y="204" width="6" height="14" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="1078" y="212" width="14" height="6" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="1072,198 1078,196.8 1092,196.8 1086,198" fill="#B8CEFF"/>
+  <rect x="1072" y="198" width="14" height="14" fill="#1C5BFF" shape-rendering="crispEdges"/>
+  <rect x="1072.5" y="198.5" width="13" height="13" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="1100" y="204" width="6" height="14" fill="#050B1C" shape-rendering="crispEdges"/>
+  <rect x="1092" y="212" width="14" height="6" fill="#050B1C" shape-rendering="crispEdges"/>
+  <polygon points="1086,198 1092,196.8 1106,196.8 1100,198" fill="#B8CEFF"/>
+  <rect x="1086" y="198" width="14" height="14" fill="#1C5BFF" shape-rendering="crispEdges"/>
+  <rect x="1086.5" y="198.5" width="13" height="13" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.7" shape-rendering="crispEdges"/>
+  <rect x="869.0" y="77.5" width="9" height="9" fill="none" stroke="#3B75FF" stroke-width="1" shape-rendering="crispEdges"/>
+  <rect x="839.0" y="71.8" width="6" height="6" fill="#3B75FF" shape-rendering="crispEdges"/>
+  <rect x="1080.2" y="92.8" width="6" height="6" fill="#5A8EFF" shape-rendering="crispEdges"/>
+  <rect x="806.4" y="79.0" width="6" height="6" fill="#3C66C4" shape-rendering="crispEdges"/>
+  <rect x="742.3" y="86.0" width="6" height="6" fill="#5A8EFF" shape-rendering="crispEdges"/>
+  <rect x="853.0" y="106.5" width="6" height="6" fill="none" stroke="#3B75FF" stroke-width="1" shape-rendering="crispEdges"/>
+  <rect x="1072.9" y="104.8" width="6" height="6" fill="#3B75FF" shape-rendering="crispEdges"/>
+  <rect x="818.4" y="93.8" width="3" height="3" fill="none" stroke="#3B75FF" stroke-width="1" shape-rendering="crispEdges"/>
+  <rect x="1090.5" y="62.6" width="3" height="3" fill="#3B75FF" shape-rendering="crispEdges"/>
+  <rect x="717.1" y="123.7" width="6" height="6" fill="none" stroke="#3B75FF" stroke-width="1" shape-rendering="crispEdges"/>
+  <rect x="1031.0" y="66.2" width="6" height="6" fill="#3B75FF" shape-rendering="crispEdges"/>
+  <rect x="1018.1" y="82.0" width="9" height="9" fill="#3C66C4" shape-rendering="crispEdges"/>
+  <rect x="1027.5" y="92.7" width="6" height="6" fill="#5A8EFF" shape-rendering="crispEdges"/>
+  <rect x="974.3" y="104.1" width="6" height="6" fill="#3B75FF" shape-rendering="crispEdges"/>
+  <rect x="1093.0" y="62.7" width="9" height="9" fill="none" stroke="#3B75FF" stroke-width="1" shape-rendering="crispEdges"/>
+  <rect x="801.0" y="118.2" width="6" height="6" fill="none" stroke="#3B75FF" stroke-width="1" shape-rendering="crispEdges"/>
+  <rect x="842.5" y="76.6" width="9" height="9" fill="#5A8EFF" shape-rendering="crispEdges"/>
+  <rect x="739.5" y="87.0" width="3" height="3" fill="#5A8EFF" shape-rendering="crispEdges"/>
+  <rect x="884.2" y="86.7" width="9" height="9" fill="#3B75FF" shape-rendering="crispEdges"/>
+  <rect x="771.4" y="107.1" width="9" height="9" fill="#3B75FF" shape-rendering="crispEdges"/>
+  <rect x="1093.0" y="67.3" width="9" height="9" fill="#3B75FF" shape-rendering="crispEdges"/>
+  <rect x="744.8" y="72.6" width="3" height="3" fill="#5A8EFF" shape-rendering="crispEdges"/>
+  <rect x="884.7" y="77.9" width="3" height="3" fill="#3B75FF" shape-rendering="crispEdges"/>
+  <rect x="1014.9" y="71.0" width="6" height="6" fill="#3B75FF" shape-rendering="crispEdges"/>
+  <rect x="1059.5" y="79.9" width="6" height="6" fill="#3B75FF" shape-rendering="crispEdges"/>
+  <rect x="883.6" y="89.5" width="6" height="6" fill="#3B75FF" shape-rendering="crispEdges"/>
+  <rect x="1101.5" y="96.8" width="9" height="9" fill="#3B75FF" shape-rendering="crispEdges"/>
+  <rect x="875.2" y="89.9" width="6" height="6" fill="#5A8EFF" shape-rendering="crispEdges"/>
+  <rect x="680" y="98" width="5.5" height="5.5" fill="#3B75FF" shape-rendering="crispEdges"/>
+  <rect x="687" y="98" width="5.5" height="5.5" fill="#3B75FF" shape-rendering="crispEdges"/>
+  <rect x="680" y="105" width="5.5" height="5.5" fill="#3B75FF" shape-rendering="crispEdges"/>
+  <rect x="694" y="105" width="5.5" height="5.5" fill="#3B75FF" shape-rendering="crispEdges"/>
+  <rect x="694" y="112" width="5.5" height="5.5" fill="#3B75FF" shape-rendering="crispEdges"/>
+
+  <!-- Coordinate tick -->
+  <text x="1176" y="306" text-anchor="end" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="600" letter-spacing="1.2" fill="#7B90BA">SKILL / MULTI-AGENT</text>
+</svg>
