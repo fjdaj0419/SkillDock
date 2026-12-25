@@ -5,22 +5,44 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'self' 'unsafe-inline'; script-src 'self'">
 <title>SkillDock</title>
+<script src="boot.js"></script>
 <link rel="stylesheet" href="style.css">
 <script src="art.js" defer></script>
 <script src="icons.js" defer></script>
 <script src="app.js" defer></script>
 <script src="details.js" defer></script>
+<script src="pet.js" defer></script>
+<script src="team.js" defer></script>
 </head>
 <body>
 <aside id="side"></aside>
 <main>
     <header></header>
+    <div id="updateBanner" class="update-banner" hidden></div>
     <section id="summary"></section>
     <section id="toolbar"></section>
     <section id="panel" tabindex="-1"></section>
+    <div id="batchBar" class="batch-bar" hidden></div>
 </main>
+<div id="scopeMenu" class="scope-menu" hidden></div>
+<div id="dropOverlay" class="drop-overlay" hidden>
+    <div class="drop-card">
+        <strong>松开以导入 Skill</strong>
+        <span>支持 Skill 文件夹或 SKILL.md，导入前会先展示影响预览</span>
+    </div>
+</div>
+<dialog id="cmdPalette" class="cmd-palette"></dialog>
 <dialog id="dialog"></dialog>
 <div id="toast" role="status"></div>
-<div id="busy" role="status">正在扫描本机目录…</div>
+<dialog id="busy" class="scan-overlay" role="status" aria-live="polite" open>
+    <div class="scan-box">
+        <div class="pixel-matrix" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i>
+            <i></i><i></i><i></i><i></i><i></i>
+            <i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <span id="busyText" class="scan-label">正在扫描本机目录…</span>
+    </div>
+</dialog>
 </body>
 </html>

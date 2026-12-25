@@ -2,10 +2,12 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 bash Tools/prepare.sh
+mkdir -p dist
 mode="${1:-release}"
 swift build -c "$mode"
 bin="$(swift build -c "$mode" --show-bin-path)"
-app="dist/SkillDock.app"
+app="/Applications/SkillDock.app"
+rm -rf dist/SkillDock.app "$app"
 mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources/Interface" .build/App.iconset
 swift Tools/Icon.swift
 iconutil -c icns .build/App.iconset -o "$app/Contents/Resources/App.icns"

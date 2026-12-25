@@ -374,7 +374,8 @@ public extension Dock {
                 reservedFolders: preset.reservedFolders,
                 ignoreEntries: preset.ignoreEntries,
                 color: preset.color,
-                region: preset.region
+                region: preset.region,
+                capabilities: defaultCapabilities(for: preset)
             ))
         }
 
@@ -384,6 +385,21 @@ public extension Dock {
             let config = custom.configPath.flatMap { resolveConfig([$0]) }
             let detected = skillsURL.exists || binary != nil || config != nil
             let shortTitle = custom.title.count > 12 ? String(custom.title.prefix(12)) : custom.title
+            let customMcpPaths = custom.configPath.flatMap { $0.trimmingCharacters(in: .whitespacesAndNewlines).nilIfEmpty }.map { [$0] } ?? []
+            let customFormat: String = customMcpPaths.contains(where: { $0.hasSuffix(".toml") }) ? "toml" :
+                (customMcpPaths.contains(where: { $0.hasSuffix(".yaml") || $0.hasSuffix(".yml") }) ? "yaml" : "json")
+            let customCaps = AgentCapabilities(
+                supportedFrontmatter: standardFrontmatterFields + ["requires", "dependencies"],
+                mcpConfigPaths: customMcpPaths,
+                projectMCPPaths: [],
+                mcpFormat: customFormat,
+                mcpTransports: ["stdio", "sse", "streamable-http"],
+                supportsSymlinks: true,
+                hotReload: "视平台而定",
+                scopePriority: custom.supportsShared ? "项目级 > ~/.agents/skills > 用户级" : "项目级 > 用户级",
+                maxSkillHint: "自定义 Agent 目录",
+                notes: "用户自定义接入的 Agent。"
+            )
             result.append(Agent(
                 key: custom.key,
                 title: custom.title,
@@ -398,7 +414,8 @@ public extension Dock {
                 supportsShared: custom.supportsShared,
                 reservedFolders: [],
                 ignoreEntries: [],
-                color: "#0044FF"
+                color: "#0044FF",
+                capabilities: customCaps
             ))
         }
         return result

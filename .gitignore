@@ -3,5 +3,3 @@
 dist/
 .DS_Store
 .swiftpm/
-demo/*.mp4
-demo/*.wav

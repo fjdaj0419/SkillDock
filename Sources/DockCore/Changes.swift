@@ -1,6 +1,9 @@
 import Foundation
-import CryptoKit
+#if canImport(Darwin)
 import Darwin
+#elseif canImport(Glibc)
+import Glibc
+#endif
 
 public struct Request: Codable, Equatable {
     public var action: String
@@ -39,14 +42,14 @@ public struct Record: Codable {
 
 private let absent = "absent"
 
-private func revision(of item: URL) throws -> String {
+func revision(of item: URL, overrideSkillMD: Data? = nil, overrideFiles: [String: Data] = [:], chmodRelativePaths: Set<String> = []) throws -> String {
     if let link = item.symlink { return "link:" + link }
     guard item.exists else { return absent }
-    var digest = SHA256()
+    var digest = SHA256Hasher()
     func put(_ value: String) {
         digest.update(data: Data((value + "\u{0}").utf8))
     }
-    func record(_ url: URL) throws {
+    func record(_ url: URL, relPath: String) throws {
         put(url.lastPathComponent)
         if let link = url.symlink {
             put("pointer")
@@ -54,19 +57,37 @@ private func revision(of item: URL) throws -> String {
             return
         }
         let attrs = try fm.attributesOfItem(atPath: url.path)
-        put(String(describing: attrs[.posixPermissions] ?? 0))
+        let perm: Any
+        if chmodRelativePaths.contains(relPath) {
+            let currentMode = (attrs[.posixPermissions] as? NSNumber)?.intValue ?? 0o644
+            perm = NSNumber(value: currentMode | 0o111)
+        } else {
+            perm = attrs[.posixPermissions] ?? 0
+        }
+        put(String(describing: perm))
         switch attrs[.type] as? FileAttributeType {
         case .typeDirectory:
             put("directory")
             let children = try fm.contentsOfDirectory(at: url, includingPropertiesForKeys: nil)
-            for child in children.sorted(by: { $0.path < $1.path }) { try record(child) }
+            for child in children.sorted(by: { $0.path < $1.path }) {
+                let childRel = relPath.isEmpty ? child.lastPathComponent : "\(relPath)/\(child.lastPathComponent)"
+                try record(child, relPath: childRel)
+            }
             put("end")
         case .typeRegular:
             put("file")
-            put(String(describing: attrs[.size] ?? 0))
-            let file = try FileHandle(forReadingFrom: url)
-            defer { try? file.close() }
-            while let data = try file.read(upToCount: 128 * 1024), !data.isEmpty { digest.update(data: data) }
+            if relPath == "SKILL.md", let overrideData = overrideSkillMD {
+                put(String(overrideData.count))
+                digest.update(data: overrideData)
+            } else if let overrideData = overrideFiles[relPath] {
+                put(String(overrideData.count))
+                digest.update(data: overrideData)
+            } else {
+                put(String(describing: attrs[.size] ?? 0))
+                let file = try FileHandle(forReadingFrom: url)
+                defer { try? file.close() }
+                while let data = try file.read(upToCount: 128 * 1024), !data.isEmpty { digest.update(data: data) }
+            }
         default:
             throw DockError("无法为特殊文件创建快照，\(url.path)")
         }
@@ -76,11 +97,13 @@ private func revision(of item: URL) throws -> String {
         let attrs = try fm.attributesOfItem(atPath: item.path)
         put(String(describing: attrs[.posixPermissions] ?? 0))
         let children = try fm.contentsOfDirectory(at: item, includingPropertiesForKeys: nil)
-        for child in children.sorted(by: { $0.path < $1.path }) { try record(child) }
+        for child in children.sorted(by: { $0.path < $1.path }) {
+            try record(child, relPath: child.lastPathComponent)
+        }
     } else {
-        try record(item)
+        try record(item, relPath: item.lastPathComponent)
     }
-    return "tree:" + digest.finalize().map { String(format: "%02x", $0) }.joined()
+    return "tree:" + hex(digest.finalize())
 }
 
 private func isInside(_ path: String, _ parent: String) -> Bool {
@@ -130,7 +153,7 @@ extension Dock {
         let snapshot = scan()
         let source = URL(fileURLWithPath: request.source).entryURL
         let installed = snapshot.entries.first { $0.path == source.path }
-        let selected = installed ?? inspect(source, root: "import")
+        let selected = installed ?? inspect(source, root: "import", runtimes: snapshot.environment)
         let related = snapshot.entries.filter { $0.real == selected.real }.map(\.path).sorted()
         let issues = selected.issues.map(\.detail)
         let removal = ["disable", "unlink"].contains(request.action)
@@ -152,8 +175,55 @@ extension Dock {
             origin = try revision(of: source)
             details = source.symlink == nil ? "备份整个目录并移出扫描范围。可从已停用列表恢复。" :
                 "仅移除这个软链接。源文件与其他独立入口会保留。"
+        } else if ["fix", "fix-license", "fix-tmp", "fix-port", "update-desc"].contains(request.action) {
+            guard let installed, let root = locations.first(where: { $0.key == installed.root }) else {
+                throw DockError("请指定已扫描到的实体 Skill 目录执行修复。")
+            }
+            guard source.symlink == nil, source.directory else {
+                throw DockError("该入口为软链接，请对真实源文件所在目录执行修复。")
+            }
+            let transform: SkillTransform
+            switch request.action {
+            case "fix-license":
+                transform = try computeLicenseFixTransform(for: source, license: request.target)
+            case "fix-tmp":
+                transform = try computeConcurrencyTmpFixTransform(for: source, sharedTmpPath: request.target)
+            case "fix-port":
+                transform = try computeConcurrencyPortFixTransform(for: source, portSpec: request.target)
+            case "update-desc":
+                transform = try computeDescriptionUpdateTransform(for: source, newDescription: request.target)
+            default:
+                transform = try computeFixTransform(for: source, folder: selected.folder)
+            }
+            location = root
+            target = source
+            origin = try revision(of: source)
+            next = try revision(of: source, overrideSkillMD: transform.skillMarkdownData,
+                                overrideFiles: transform.fileOverrides,
+                                chmodRelativePaths: transform.chmodRelativePaths)
+            details = transform.summary
+        } else if request.action == "relink" {
+            guard let installed, let root = locations.first(where: { $0.key == installed.root }) else {
+                throw DockError("请指定已扫描到的软链接入口。")
+            }
+            guard source.symlink != nil else {
+                throw DockError("所选入口不是软链接，无法执行重连。")
+            }
+            let newTarget = URL(fileURLWithPath: request.target).entryURL
+            guard newTarget.directory, newTarget.skillFile.exists else {
+                throw DockError("请选择包含 SKILL.md 的有效目标文件夹。")
+            }
+            let realTarget = newTarget.real.path
+            guard !isInside(source.path, realTarget), !isInside(realTarget, source.path) else {
+                throw DockError("软链接不能指向自身或父目录。")
+            }
+            location = root
+            target = source
+            origin = try revision(of: source)
+            next = "link:" + realTarget
+            details = "将失效软链接重新指向：\(realTarget)（自动备份原链接，可随时恢复）。"
         } else {
-            guard ["link", "copy", "sync"].contains(request.action),
+            guard ["link", "copy", "sync", "adapt"].contains(request.action),
                   let root = locations.first(where: { $0.key == request.target }) else {
                 throw DockError("请选择有效的操作和目标目录。")
             }
@@ -177,6 +247,12 @@ extension Dock {
                 guard target.directory, target.symlink == nil, snapshot.entries.contains(where: {
                     $0.path == target.path && $0.name == name && !$0.digest.isEmpty
                 }) else { throw DockError("同步需要目标下已有同名的独立安装。") }
+            } else if request.action == "adapt" {
+                if target.exists {
+                    guard target.directory, target.symlink == nil else {
+                        throw DockError("目标位置已是软链接或非目录，请先解除链接后再生成适配副本。")
+                    }
+                }
             } else if target.exists {
                 throw DockError("目标已存在，\(target.path)。独立安装可使用同步，链接可先解除。")
             }
@@ -184,6 +260,14 @@ extension Dock {
             if request.action == "link" {
                 next = "link:" + src
                 details = "创建指向源目录的软链接。修改源文件会影响所有引用它的入口。"
+            } else if request.action == "adapt" {
+                guard let targetAgent = activeAgents.first(where: { $0.key == root.agent }) else {
+                    throw DockError("未找到目标目录对应的 Agent 能力画像。")
+                }
+                try validateCopy(source.real, into: target)
+                let transform = try computeAdaptTransform(for: source.real, targetAgent: targetAgent)
+                next = try revision(of: source.real, overrideSkillMD: transform.skillMarkdownData)
+                details = transform.summary
             } else {
                 try validateCopy(source.real, into: target)
                 next = origin
@@ -194,7 +278,8 @@ extension Dock {
         try validate(target, in: location)
         let old = try revision(of: target)
         guard next != old else { throw DockError("目标已经符合所选状态。") }
-        if old != absent {
+        let inPlaceActions: Set<String> = ["fix", "fix-license", "fix-tmp", "fix-port", "update-desc", "relink"]
+        if old != absent && !inPlaceActions.contains(request.action) {
             try checkDependents(target, inventory: snapshot)
         }
         return Plan(request: request, name: selected.name, destination: target.path, location: location.key,
@@ -264,7 +349,10 @@ extension Dock {
         guard current == prior.next || interrupted else {
             throw DockError("操作后目标已被改动，已停止恢复以保留新内容。请检查 \(target.path)")
         }
-        if !interrupted && current != absent { try checkDependents(target, inventory: scan()) }
+        let inPlaceRestore: Set<String> = ["fix", "fix-license", "fix-tmp", "fix-port", "update-desc", "relink"]
+        if !interrupted && current != absent && !inPlaceRestore.contains(prior.request.action) {
+            try checkDependents(target, inventory: scan())
+        }
         if prior.previous != absent && !interrupted {
             let backup = recordDirectory(record.id).appendingPathComponent("before")
             guard try revision(of: backup) == prior.previous else { throw DockError("快照缺失或已变动。") }
@@ -312,12 +400,40 @@ extension Dock {
             try save(record)
             if plan.previous != plan.next {
                 let source = restoring ? backup : URL(fileURLWithPath: plan.request.source).real
-                try replace(target, source: source, plan: plan)
+                var transform: SkillTransform?
+                if !restoring {
+                    switch plan.request.action {
+                    case "fix":
+                        transform = try computeFixTransform(for: target, folder: target.lastPathComponent)
+                    case "fix-license":
+                        transform = try computeLicenseFixTransform(for: target, license: plan.request.target)
+                    case "fix-tmp":
+                        transform = try computeConcurrencyTmpFixTransform(for: target, sharedTmpPath: plan.request.target)
+                    case "fix-port":
+                        transform = try computeConcurrencyPortFixTransform(for: target, portSpec: plan.request.target)
+                    case "update-desc":
+                        transform = try computeDescriptionUpdateTransform(for: target, newDescription: plan.request.target)
+                    case "adapt":
+                        if let root = locations.first(where: { $0.key == plan.location }),
+                           let agent = activeAgents.first(where: { $0.key == root.agent }) {
+                            transform = try computeAdaptTransform(for: source, targetAgent: agent)
+                        }
+                    default:
+                        break
+                    }
+                }
+                try replace(target, source: source, plan: plan, transform: transform)
             }
             record.state = restoring ? "restored" : "applied"
             record.message = restoring ? "已恢复并复检" : "已完成，目标复检通过"
             if restoring { record.restored = Date() }
             try save(record)
+            recordAudit(action: restoring ? "change.restore" : "change.\(plan.request.action)",
+                        target: plan.name,
+                        outcome: "ok",
+                        detail: "\(plan.destination) · \(record.message)",
+                        beforeRevision: plan.previous,
+                        afterRevision: plan.next)
             return record
         } catch {
             let unchanged = (try? revision(of: target)) == plan.previous
@@ -325,6 +441,12 @@ extension Dock {
             record.message = "\(plan.destination) · \(error.localizedDescription) · " +
                 (unchanged ? "已核实目标为操作前状态" : "目标状态有变化，请在操作记录中检查快照")
             try? save(record)
+            recordAudit(action: restoring ? "change.restore" : "change.\(plan.request.action)",
+                        target: plan.name,
+                        outcome: "failed",
+                        detail: record.message,
+                        beforeRevision: plan.previous,
+                        afterRevision: plan.next)
             throw DockError(record.message)
         }
     }
@@ -332,7 +454,7 @@ extension Dock {
 
 extension Dock {
     // A sibling staging path keeps the atomic rename on the target volume.
-    private func replace(_ target: URL, source: URL, plan: Plan) throws {
+    private func replace(_ target: URL, source: URL, plan: Plan, transform: SkillTransform?) throws {
         let parent = target.deletingLastPathComponent()
         try fm.createDirectory(at: parent, withIntermediateDirectories: true)
         let staged = parent.appendingPathComponent(".skilldock-" + UUID().uuidString)
@@ -342,18 +464,62 @@ extension Dock {
             try fm.createSymbolicLink(atPath: staged.path, withDestinationPath: String(plan.next.dropFirst(5)))
         } else if plan.next != absent {
             try fm.copyItem(at: source, to: staged)
+            if let transform {
+                if let newMD = transform.skillMarkdownData {
+                    try newMD.write(to: staged.skillFile, options: .atomic)
+                }
+                for (rel, data) in transform.fileOverrides {
+                    try data.write(to: staged.appendingPathComponent(rel), options: .atomic)
+                }
+                for rel in transform.chmodRelativePaths {
+                    let scriptURL = staged.appendingPathComponent(rel)
+                    let attrs = try fm.attributesOfItem(atPath: scriptURL.path)
+                    let mode = (attrs[.posixPermissions] as? NSNumber)?.intValue ?? 0o644
+                    try fm.setAttributes([.posixPermissions: mode | 0o111], ofItemAtPath: scriptURL.path)
+                }
+            }
         }
         guard try revision(of: staged) == plan.next, try revision(of: target) == plan.previous,
               parent.real.path == parent.path else { throw DockError("准备期间目标或来源发生变化。") }
         func commit(_ from: URL, _ to: URL, _ flags: Int32) throws {
+            #if canImport(Darwin)
             guard renamex_np(from.path, to.path, UInt32(flags)) == 0 else {
                 throw DockError("切换文件失败，\(String(cString: strerror(errno)))")
             }
+            #else
+            if flags == 1 { // RENAME_EXCL equivalent check
+                guard !to.exists else { throw DockError("切换文件失败，目标已存在") }
+                guard rename(from.path, to.path) == 0 else {
+                    throw DockError("切换文件失败，\(String(cString: strerror(errno)))")
+                }
+            } else {
+                let tmpSwap = to.deletingLastPathComponent().appendingPathComponent(".skilldock-swap-" + UUID().uuidString)
+                guard rename(to.path, tmpSwap.path) == 0 else {
+                    throw DockError("切换文件失败，\(String(cString: strerror(errno)))")
+                }
+                if rename(from.path, to.path) != 0 {
+                    _ = rename(tmpSwap.path, to.path)
+                    throw DockError("切换文件失败，\(String(cString: strerror(errno)))")
+                }
+                if rename(tmpSwap.path, from.path) != 0 {
+                    _ = rename(to.path, from.path)
+                    _ = rename(tmpSwap.path, to.path)
+                    throw DockError("切换文件失败，\(String(cString: strerror(errno)))")
+                }
+            }
+            #endif
         }
+        #if canImport(Darwin)
+        let exclFlag = Int32(RENAME_EXCL)
+        let swapFlag = Int32(RENAME_SWAP)
+        #else
+        let exclFlag: Int32 = 1
+        let swapFlag: Int32 = 2
+        #endif
         if plan.next == absent {
-            try commit(target, staged, RENAME_EXCL)
+            try commit(target, staged, exclFlag)
         } else {
-            try commit(staged, target, plan.previous == absent ? RENAME_EXCL : RENAME_SWAP)
+            try commit(staged, target, plan.previous == absent ? exclFlag : swapFlag)
         }
         cleanup = false
         do {
@@ -366,9 +532,9 @@ extension Dock {
             }
             cleanup = true
         } catch {
-            if plan.next == absent { try commit(staged, target, RENAME_EXCL) }
-            else if plan.previous == absent { try commit(target, staged, RENAME_EXCL) }
-            else { try commit(staged, target, RENAME_SWAP) }
+            if plan.next == absent { try commit(staged, target, exclFlag) }
+            else if plan.previous == absent { try commit(target, staged, exclFlag) }
+            else { try commit(staged, target, swapFlag) }
             cleanup = (try? revision(of: staged)) == plan.next
             throw error
         }

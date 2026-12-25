@@ -1,0 +1,99 @@
+name: CI
+
+on:
+  push:
+    branches: [main, "**"]
+  pull_request:
+  workflow_dispatch:
+
+# Cancel superseded runs on the same branch to avoid wasting minutes.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # The full gate: everything the project ships today.
+  macos:
+    name: macOS · build + test
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Select Xcode
+        run: sudo xcode-select -switch /Applications/Xcode_15.4.app
+
+      - name: Show toolchain
+        run: swift --version
+
+      - name: Fetch Yams
+        run: bash Tools/prepare.sh
+
+      - name: Build
+        run: swift build
+
+      - name: Test
+        run: swift test
+
+  # The cross-platform guard. DockCore and the CLI must keep compiling on a
+  # non-Apple platform; the desktop shell is excluded from the package there.
+  # If a change sneaks an Apple-only API into DockCore, this job fails.
+  linux:
+    name: Linux · core + CLI build
+    runs-on: ubuntu-latest
+    container: swift:6.0-jammy
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Show toolchain
+        run: swift --version
+
+      - name: Fetch Yams
+        run: bash Tools/prepare.sh
+
+      - name: Build core and CLI
+        run: swift build
+
+  # A fast, readable failure before the compilers even run: DockCore must stay
+  # free of Apple-only frameworks, and must not hardcode macOS paths.
+  portability-lint:
+    name: Portability lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Reject Apple-only frameworks in DockCore
+        run: |
+          set -euo pipefail
+          # CryptoKit is allowed only inside Hash.swift, which wraps it behind
+          # a portable fallback.
+          status=0
+          for framework in AppKit WebKit Combine CoreGraphics SwiftUI UIKit; do
+            if grep -rn "^import ${framework}$" Sources/DockCore/; then
+              echo "::error::DockCore must not import ${framework} (Apple-only)."
+              status=1
+            fi
+          done
+          if grep -rn "^import CryptoKit$" Sources/DockCore/ \
+              | grep -v "Sources/DockCore/Hash.swift:"; then
+            echo "::error::CryptoKit may only be imported by Sources/DockCore/Hash.swift."
+            status=1
+          fi
+          exit $status
+
+      - name: Reject hardcoded macOS paths in DockCore
+        run: |
+          set -euo pipefail
+          status=0
+          # Known migration points live in Platform.swift; anything else that
+          # hardcodes a macOS location blocks the Linux and Windows path.
+          if grep -rn "Library/Application Support\|/opt/homebrew\|/usr/local/bin" Sources/DockCore/ \
+              | grep -v "Sources/DockCore/Platform.swift:"; then
+            echo "::error::Hardcoded macOS path in DockCore. Route it through Platform.swift."
+            status=1
+          fi
+          if grep -rn '"/bin/sh"\|"/bin/bash"' Sources/DockCore/ \
+              | grep -v "Sources/DockCore/Platform.swift:"; then
+            echo "::error::Hardcoded shell path in DockCore. Route it through Platform.swift."
+            status=1
+          fi
+          exit $status

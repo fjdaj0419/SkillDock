@@ -2,15 +2,61 @@ import AppKit
 import WebKit
 import DockCore
 
+final class DropWebView: WKWebView {
+    var onFileDrop: ((URL) -> Void)?
+    var onDragState: ((Bool) -> Void)?
+
+    override init(frame: CGRect, configuration: WKWebViewConfiguration) {
+        super.init(frame: frame, configuration: configuration)
+        registerForDraggedTypes([.fileURL])
+    }
+
+    required init?(coder: NSCoder) {
+        super.init(coder: coder)
+        registerForDraggedTypes([.fileURL])
+    }
+
+    private func extractURL(from sender: NSDraggingInfo) -> URL? {
+        guard let urls = sender.draggingPasteboard.readObjects(forClasses: [NSURL.self],
+                                                               options: [.urlReadingFileURLsOnly: true]) as? [URL],
+              let first = urls.first else { return nil }
+        return first
+    }
+
+    override func draggingEntered(_ sender: NSDraggingInfo) -> NSDragOperation {
+        guard extractURL(from: sender) != nil else { return [] }
+        onDragState?(true)
+        return .copy
+    }
+
+    override func draggingExited(_ sender: NSDraggingInfo?) {
+        onDragState?(false)
+    }
+
+    override func performDragOperation(_ sender: NSDraggingInfo) -> Bool {
+        onDragState?(false)
+        guard let url = extractURL(from: sender) else { return false }
+        onFileDrop?(url)
+        return true
+    }
+}
+
 final class AppDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate {
     private let bridge = Bridge()
     private var window: NSWindow!
-    private var web: WKWebView!
+    private var web: DropWebView!
     private var start: URL!
+    private var lastActiveCheck: Date = .distantPast
+    private var activeObserver: NSObjectProtocol?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
-        NSApp.appearance = NSAppearance(named: .aqua)
         configureMenu()
+        let initialTheme = bridge.currentTheme()
+        bridge.onThemeChange = { [weak self] mode in
+            DispatchQueue.main.async { self?.applyTheme(mode) }
+        }
+        applyTheme(initialTheme)
+
         let available = NSScreen.main?.visibleFrame.size ?? NSSize(width: 1240, height: 820)
         let size = NSSize(width: min(1210, available.width - 48), height: min(802, available.height - 44))
         window = NSWindow(contentRect: NSRect(origin: .zero, size: size),
@@ -24,11 +70,40 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate {
         window.center()
         window.setFrameAutosaveName("SkillDock.Main")
         let config = WKWebViewConfiguration()
-        config.websiteDataStore = .nonPersistent()
+        config.websiteDataStore = .default()
+        if initialTheme == "dark" {
+            let script = WKUserScript(
+                source: "document.documentElement.dataset.theme='dark';",
+                injectionTime: .atDocumentStart,
+                forMainFrameOnly: true
+            )
+            config.userContentController.addUserScript(script)
+        }
         config.userContentController.addScriptMessageHandler(bridge, contentWorld: .page, name: "dock")
-        web = WKWebView(frame: .zero, configuration: config)
+        web = DropWebView(frame: .zero, configuration: config)
         web.navigationDelegate = self
         web.allowsLinkPreview = false
+        applyTheme(initialTheme)
+        web.onDragState = { [weak self] active in
+            DispatchQueue.main.async {
+                self?.web.callAsyncJavaScript("window.onFileDragState?.(active)",
+                                              arguments: ["active": active],
+                                              in: nil, in: .page, completionHandler: nil)
+            }
+        }
+        web.onFileDrop = { [weak self] url in
+            guard let self else { return }
+            let targetURL = url.lastPathComponent.lowercased() == "skill.md"
+                ? url.deletingLastPathComponent() : url
+            let isDir = (try? targetURL.resourceValues(forKeys: [.isDirectoryKey]).isDirectory) == true
+            guard isDir else { return }
+            self.bridge.registerDroppedImport(path: targetURL.path)
+            DispatchQueue.main.async {
+                self.web.callAsyncJavaScript("window.onFileDropped?.(path)",
+                                             arguments: ["path": targetURL.path],
+                                             in: nil, in: .page, completionHandler: nil)
+            }
+        }
         window.contentView = web
         window.makeKeyAndOrderFront(nil)
         NSApp.activate(ignoringOtherApps: true)
@@ -37,6 +112,42 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate {
             URL(fileURLWithPath: FileManager.default.currentDirectoryPath).appendingPathComponent("Interface")
         start = folder.appendingPathComponent("index.html").absoluteURL
         web.loadFileURL(start, allowingReadAccessTo: folder)
+
+        activeObserver = NotificationCenter.default.addObserver(
+            forName: NSApplication.didBecomeActiveNotification,
+            object: nil,
+            queue: .main
+        ) { [weak self] _ in
+            guard let self else { return }
+            guard Date().timeIntervalSince(self.lastActiveCheck) > 4.0 else { return }
+            self.lastActiveCheck = Date()
+            self.bridge.checkExternalChanges { changed in
+                guard changed else { return }
+                DispatchQueue.main.async {
+                    self.web.callAsyncJavaScript("window.onExternalChange?.()",
+                                                 arguments: [:],
+                                                 in: nil, in: .page, completionHandler: nil)
+                }
+            }
+        }
+    }
+
+    private func applyTheme(_ mode: String) {
+        switch mode {
+        case "dark":
+            NSApp.appearance = NSAppearance(named: .darkAqua)
+            let bg = NSColor(srgbRed: 11.0 / 255.0, green: 20.0 / 255.0, blue: 41.0 / 255.0, alpha: 1.0)
+            window?.backgroundColor = bg
+            web?.underPageBackgroundColor = bg
+        case "light":
+            NSApp.appearance = NSAppearance(named: .aqua)
+            window?.backgroundColor = .white
+            web?.underPageBackgroundColor = .white
+        default:
+            NSApp.appearance = nil
+            window?.backgroundColor = .windowBackgroundColor
+            web?.underPageBackgroundColor = .windowBackgroundColor
+        }
     }
 
     func webView(_ webView: WKWebView, decidePolicyFor navigationAction: WKNavigationAction,

@@ -1,0 +1,1206 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SkillDock 4.0 使用方法完整演示</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  color-scheme:light;
+  --ease:cubic-bezier(.22,1,.36,1);--fast:140ms;--med:220ms;
+  --cobalt:#0044ff;--cobalt-dark:#0033cc;--navy:#0d2052;--ink:#0d2052;
+  --sub:#4e6288;--muted:#7386a8;--line:#d2def7;--line-strong:#9fb8f5;
+  --surface:#fff;--side:#f7faff;--panel:#f7f9ff;--head:#f3f6ff;--hover:#f6f9ff;
+  --ice:#ebf1ff;--soft:#e6edfc;
+  --ok:#0a6f56;--ok-bg:#e7f7f2;--ok-bd:#b4e4d6;
+  --warn:#965304;--warn-bg:#fff5e3;--warn-bd:#f0d29c;
+  --bad:#b01f32;--bad-bg:#ffedf0;--bad-bd:#f2b8c0;
+  --pur:#2b239c;--pur-bg:#eeeeff;--pur-bd:#c6c3f7;
+  font:13.5px/1.55 "Inter","PingFang SC",-apple-system,BlinkMacSystemFont,"Microsoft YaHei",sans-serif;
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --cobalt:#3b75ff;--cobalt-dark:#255ce0;--navy:#eaf0ff;--ink:#e4ecff;
+  --sub:#9cb0d8;--muted:#7b90ba;--line:#1f3057;--line-strong:#355089;
+  --surface:#0b1429;--side:#091022;--panel:#0f1b38;--head:#122040;--hover:#142447;
+  --ice:#172b57;--soft:#1a2b50;
+  --ok:#7ce2c1;--ok-bg:#0d2e26;--ok-bd:#1e6250;
+  --warn:#ffd18a;--warn-bg:#3a2809;--warn-bd:#7d5410;
+  --bad:#ff9ba8;--bad-bg:#3c1019;--bad-bd:#8a2232;
+  --pur:#c6c2ff;--pur-bg:#1e1a4a;--pur-bd:#443c99;
+}
+html,body{margin:0;height:100%}
+body{background:var(--panel);color:var(--ink);-webkit-font-smoothing:antialiased;transition:background var(--med) ease,color var(--med) ease}
+button,input,select,textarea{color:inherit;font:inherit}
+button{border:none;background:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0;text-align:left;white-space:nowrap}
+button:disabled{opacity:.45;cursor:default}
+button:active:not(:disabled){filter:brightness(.94)}
+code,pre,.mono{font-family:"SF Mono",Menlo,monospace}
+[hidden]{display:none!important}
+h1,h2,h3,p{margin:0}
+.muted{color:var(--sub)}
+.space{flex:1}
+
+/* ── 顶栏 ── */
+.top{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  padding:10px 18px;background:var(--surface);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:flex-end;gap:7px;padding-bottom:2px}
+.brand b{font:800 17px/1 "SF Mono",Menlo,monospace;letter-spacing:-.5px;color:var(--navy)}
+.brand b i{font-style:normal;color:var(--cobalt)}
+.brand span{font:700 10px/1 "SF Mono",Menlo,monospace;letter-spacing:1.4px;color:var(--cobalt);border:1px solid var(--line-strong);padding:2px 5px}
+.top h1{font-size:14.5px;font-weight:700;color:var(--navy)}
+.seg{display:inline-flex;border:1px solid var(--line-strong);border-radius:2px;background:var(--panel);padding:2px;gap:2px}
+.seg button{height:24px;padding:0 9px;border-radius:2px;font-size:11.5px;font-weight:700;color:var(--sub);transition:background var(--fast),color var(--fast)}
+.seg button.on{background:var(--cobalt);color:#fff}
+.btn{height:30px;padding:0 11px;border:1px solid var(--line-strong);border-radius:2px;background:var(--surface);
+  font-size:12px;font-weight:600;color:var(--navy);transition:background var(--fast),border-color var(--fast),color var(--fast),transform 90ms}
+.btn:hover{color:var(--cobalt);border-color:var(--cobalt);background:var(--ice)}
+.btn:active:not(:disabled){transform:scale(.98)}
+.btn.blue{background:var(--cobalt);color:#fff;border-color:var(--cobalt-dark)}
+.btn.blue:hover{background:var(--cobalt-dark);color:#fff}
+.btn.danger{color:var(--bad);border-color:var(--bad-bd)}
+.btn.danger:hover{background:var(--bad-bg)}
+.btn.sm{height:26px;padding:0 8px;font-size:11.5px}
+.btn.flat{background:transparent;border-color:transparent}
+.btn.flat:hover{border-color:var(--line-strong);background:var(--panel)}
+
+/* ── 章节轨道 ── */
+.rail{position:sticky;top:51px;z-index:30;display:flex;gap:4px;overflow-x:auto;padding:8px 18px;
+  background:var(--side);border-bottom:1px solid var(--line);scrollbar-width:thin}
+.ch{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border:1px solid var(--line);
+  border-radius:2px;background:var(--surface);color:var(--sub);font-size:12px;font-weight:600;flex:none;
+  transition:all var(--fast)}
+.ch i{font:700 10px/1 "SF Mono",Menlo,monospace;font-style:normal;color:var(--muted)}
+.ch:hover{border-color:var(--cobalt);color:var(--cobalt)}
+.ch.done i{color:var(--ok)}
+.ch.on{background:var(--cobalt);color:#fff;border-color:var(--cobalt-dark)}
+.ch.on i{color:#fff}
+.prog{height:2px;background:var(--soft)}
+.prog div{height:100%;background:var(--cobalt);transition:width 240ms var(--ease)}
+
+/* ── 主体 ── */
+.wrap{max-width:1180px;margin:0 auto;padding:16px 18px 60px;display:flex;flex-direction:column;gap:12px}
+.head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.head .badge-no{font:700 10.5px/1 "SF Mono",Menlo,monospace;padding:4px 7px;background:var(--navy);color:var(--surface);letter-spacing:.4px}
+.head h2{font-size:20px;font-weight:800;letter-spacing:-.5px;color:var(--navy)}
+.head span{font-size:12.5px;color:var(--sub)}
+.goal{border:1px solid var(--line);border-left:3px solid var(--cobalt);background:var(--ice);padding:9px 13px;font-size:12.5px;color:var(--navy);border-radius:2px}
+.goal b{color:var(--cobalt)}
+
+/* 步骤卡 */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:8px}
+.step{display:flex;gap:9px;padding:10px 12px;border:1px solid var(--line);background:var(--surface);border-radius:2px;
+  transition:border-color var(--fast),background var(--fast);cursor:pointer;text-align:left;align-items:flex-start}
+.step:hover{border-color:var(--cobalt)}
+.step.on{border-color:var(--cobalt);background:var(--ice)}
+.step .n{flex:none;width:20px;height:20px;display:grid;place-items:center;background:var(--cobalt);color:#fff;
+  font:700 10.5px/1 "SF Mono",Menlo,monospace;margin-top:1px}
+.step b{display:block;font-size:12.5px;color:var(--navy);margin-bottom:2px}
+.step small{display:block;font-size:11.5px;color:var(--sub);line-height:1.5;white-space:normal}
+
+/* 舞台（模拟应用窗口） */
+.stage{border:1px solid var(--navy);border-top:3px solid var(--cobalt);background:var(--surface);border-radius:2px;overflow:hidden}
+.stage-bar{display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--head);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.stage-bar .dots{display:flex;gap:5px}
+.stage-bar .dots i{width:9px;height:9px;background:var(--line-strong);display:block}
+.stage-bar .dots i:first-child{background:var(--cobalt)}
+.stage-bar strong{font-size:12px;color:var(--navy)}
+.stage-bar .tip{font-size:11.5px;color:var(--sub)}
+.stage-body{padding:14px;min-height:250px;position:relative;
+  background-image:linear-gradient(var(--soft) 1px,transparent 1px),linear-gradient(90deg,var(--soft) 1px,transparent 1px);
+  background-size:28px 28px}
+.caption{display:flex;align-items:center;gap:10px;padding:9px 13px;background:var(--navy);color:var(--surface);font-size:12.5px}
+.caption i{font:700 10px/1 "SF Mono",Menlo,monospace;font-style:normal;padding:4px 6px;background:var(--cobalt);color:#fff;flex:none}
+
+/* 通用小部件 */
+.pill{display:inline-flex;align-items:center;gap:4px;font:600 11px/18px "Inter","PingFang SC",sans-serif;padding:0 6px;
+  border:1px solid var(--line-strong);background:var(--ice);color:var(--cobalt);border-radius:2px;white-space:nowrap}
+.pill:before{content:"";width:5px;height:5px;background:currentColor;display:block}
+.pill.ok{color:var(--ok);background:var(--ok-bg);border-color:var(--ok-bd)}
+.pill.warn{color:var(--warn);background:var(--warn-bg);border-color:var(--warn-bd)}
+.pill.bad{color:var(--bad);background:var(--bad-bg);border-color:var(--bad-bd)}
+.pill.pur{color:var(--pur);background:var(--pur-bg);border-color:var(--pur-bd)}
+.pill.muted{color:var(--sub);background:var(--panel);border-color:var(--line)}
+.pill.navy{color:#fff;background:#0d2052;border-color:#0d2052}
+:root[data-theme="dark"] .pill.navy{color:#091124;background:#dce6ff;border-color:#dce6ff}
+.card{border:1px solid var(--line);background:var(--surface);border-radius:2px;padding:12px 13px;transition:border-color var(--fast)}
+.card:hover{border-color:var(--cobalt)}
+.card h3{font-size:13px;color:var(--navy);margin-bottom:5px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.rowline{display:flex;align-items:center;gap:10px;padding:9px 12px;border:1px solid var(--line);background:var(--surface);
+  border-radius:2px;transition:background var(--fast),border-color var(--fast);width:100%;white-space:normal}
+.rowline+.rowline{border-top:none}
+.rowline:hover{background:var(--hover);border-color:var(--cobalt)}
+.kv{display:flex;justify-content:space-between;gap:10px;font-size:12px;padding:4px 0;border-bottom:1px dashed var(--line)}
+.kv:last-child{border-bottom:none}
+.kv span{color:var(--sub)}
+.kv b{color:var(--navy);font:600 12px "SF Mono",Menlo,monospace}
+.note{padding:8px 11px;background:var(--ice);border-left:3px solid var(--cobalt);color:var(--navy);font-size:12px;white-space:pre-wrap}
+.note.warn{background:var(--warn-bg);border-left-color:var(--warn);color:var(--warn)}
+.note.bad{background:var(--bad-bg);border-left-color:var(--bad);color:var(--bad)}
+.note.ok{background:var(--ok-bg);border-left-color:var(--ok);color:var(--ok)}
+.tabs{display:flex;gap:14px;border-bottom:1px solid var(--line);margin-bottom:10px;flex-wrap:wrap}
+.tabs button{height:32px;font-size:12.5px;color:var(--sub);position:relative;font-weight:500}
+.tabs button:hover{color:var(--cobalt)}
+.tabs button.on{color:var(--cobalt);font-weight:700}
+.tabs button.on:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--cobalt)}
+.meter{height:7px;background:var(--soft);border:1px solid var(--line);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--cobalt);transition:width 420ms var(--ease)}
+.meter i.amber{background:#c97b0b}.meter i.red{background:#b82034}.meter i.green{background:#0a6f56}
+.kbd{font:600 10.5px/1.3 "SF Mono",Menlo,monospace;padding:1px 5px;border:1px solid var(--line-strong);background:var(--surface);border-radius:2px;color:var(--sub)}
+table.t{width:100%;border-collapse:collapse;font-size:12px}
+table.t th,table.t td{border:1px solid var(--line);padding:6px 8px;text-align:center}
+table.t th{background:var(--head);color:var(--navy);font-weight:700}
+table.t td:first-child{text-align:left;font-weight:600;background:var(--panel);color:var(--navy)}
+table.t td.cell{cursor:pointer;transition:box-shadow var(--fast)}
+table.t td.cell:hover{box-shadow:inset 0 0 0 2px var(--cobalt)}
+.term{background:#0d1b3e;color:#e6eeff;border-radius:2px;padding:11px 13px;font:500 12px/1.7 "SF Mono",Menlo,monospace;overflow-x:auto}
+.term .cm{color:#7da0e8}.term .fl{color:#7dd3fc}.term .ok{color:#6ee7b7}.term .bad{color:#fca5a5}
+.term-row{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:3px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.term-row:last-child{border-bottom:none}
+.diff{font:500 11.5px/1.6 "SF Mono",Menlo,monospace;border:1px solid var(--line);border-radius:2px;overflow:hidden}
+.diff span{display:block;padding:1px 9px;white-space:pre-wrap;word-break:break-all}
+.diff .del{background:var(--bad-bg);color:var(--bad)}
+.diff .add{background:var(--ok-bg);color:var(--ok)}
+.diff .ctx{color:var(--sub)}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.flow>div{border:1px solid var(--line);background:var(--surface);padding:9px 6px;text-align:center;font-size:11.5px;color:var(--sub);
+  transition:all 240ms var(--ease);border-radius:2px}
+.flow>div b{display:block;font:700 10px/1 "SF Mono",Menlo,monospace;color:var(--muted);margin-bottom:5px}
+.flow>div.on{border-color:var(--cobalt);background:var(--ice);color:var(--navy);transform:translateY(-2px)}
+.flow>div.on b{color:var(--cobalt)}
+.flow>div.done{border-color:var(--ok-bd);background:var(--ok-bg);color:var(--ok)}
+.flow>div.done b{color:var(--ok)}
+.flow>div.stop{border-color:var(--bad-bd);background:var(--bad-bg);color:var(--bad)}
+.flow>div.stop b{color:var(--bad)}
+.toast{position:absolute;right:14px;bottom:14px;z-index:5;padding:7px 12px;background:#0d2052;color:#fff;border:1px solid var(--cobalt);
+  font-size:12px;font-weight:500;border-radius:2px;box-shadow:0 8px 24px rgba(13,32,82,.25);animation:pop 240ms var(--ease)}
+:root[data-theme="dark"] .toast{background:#122040}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+/* 扫描等待动画（与正式版一致：整窗毛玻璃 + 居中逐列点亮像素矩阵，无底板） */
+.scan{position:absolute;inset:0;z-index:8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  background:rgba(255,255,255,.56);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);animation:fadein 180ms var(--ease)}
+:root[data-theme="dark"] .scan{background:rgba(9,16,34,.58)}
+.px{display:grid;grid-template-columns:repeat(5,12px);gap:6px}
+.px i{width:12px;height:12px;background:rgba(159,184,245,.42);animation:lit 1.35s ease-in-out infinite}
+:root[data-theme="dark"] .px i{background:rgba(53,80,137,.55);animation-name:litd}
+.px i:nth-child(5n+1){animation-delay:0s}.px i:nth-child(5n+2){animation-delay:.11s}
+.px i:nth-child(5n+3){animation-delay:.22s}.px i:nth-child(5n+4){animation-delay:.33s}.px i:nth-child(5n+5){animation-delay:.44s}
+@keyframes lit{0%,100%{background:rgba(159,184,245,.42);transform:scale(1)}32%{background:var(--cobalt);transform:scale(1.16)}58%{background:var(--cobalt);transform:scale(1.06);opacity:.85}}
+@keyframes litd{0%,100%{background:rgba(53,80,137,.55);transform:scale(1)}32%{background:var(--cobalt);transform:scale(1.16)}58%{background:var(--cobalt);transform:scale(1.06);opacity:.85}}
+.scan span{font:600 12px/1 "SF Mono",Menlo,monospace;color:var(--navy);letter-spacing:.3px}
+
+/* 详情抽屉 */
+.detail{border:1px solid var(--line);background:var(--surface);border-radius:2px;padding:13px 15px}
+.detail h3{font-size:13px;color:var(--navy);margin-bottom:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:11.5px;color:var(--sub)}
+.foot .nav{display:flex;gap:6px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}.flow{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="brand"><b>SK<i>ILL</i>DOCK</b><span>V4</span></div>
+  <h1>使用方法完整演示</h1>
+  <span class="muted" style="font-size:12px">数据取自本机真实扫描：47 个 Skill · 18 家已接入 Agent · 39 个内置预设</span>
+  <div class="space"></div>
+  <button class="btn sm" id="btnTheme" title="切换浅色 / 深色">深色</button>
+  <button class="btn sm" id="btnAuto">▶ 自动播放</button>
+</div>
+
+<div class="rail" id="rail"></div>
+<div class="prog"><div id="progFill" style="width:0%"></div></div>
+
+<div class="wrap">
+  <div class="head">
+    <span class="badge-no" id="chNo">CH 00</span>
+    <h2 id="chTitle"></h2>
+    <span id="chSub"></span>
+  </div>
+  <div class="goal" id="chGoal"></div>
+  <div class="steps" id="steps"></div>
+  <div class="stage">
+    <div class="stage-bar">
+      <div class="dots"><i></i><i></i><i></i></div>
+      <strong id="stageName">模拟窗口</strong>
+      <div class="space"></div>
+      <span class="tip" id="stageTip"></span>
+    </div>
+    <div class="stage-body" id="stage"></div>
+    <div class="caption"><i id="capTag">讲解</i><span id="capText"></span></div>
+  </div>
+  <div class="detail">
+    <h3>⌨️ 配套命令行 <span class="muted" style="font-weight:400">桌面端能做的，命令行都能做；改动默认只预览，加 <code>--apply</code> 才执行</span></h3>
+    <div class="term" id="cli"></div>
+  </div>
+  <div class="detail">
+    <h3>💡 避坑与原理</h3>
+    <div id="tips"></div>
+  </div>
+  <div class="foot">
+    <span>提示：点上方步骤卡可切换演示；舞台里的按钮都能亲手点。<span class="kbd">←</span> <span class="kbd">→</span> 换章节，<span class="kbd">空格</span> 自动播放。</span>
+    <div class="nav">
+      <button class="btn sm" id="btnPrev">← 上一章</button>
+      <button class="btn sm blue" id="btnNext">下一章 →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const P = (t, cls = "") => `<span class="pill ${cls}">${esc(t)}</span>`;
+const KV = (k, v) => `<div class="kv"><span>${esc(k)}</span><b>${esc(v)}</b></div>`;
+const NOTE = (t, cls = "") => `<div class="note ${cls}">${t}</div>`;
+const B = (label, act, val = "", cls = "") =>
+  `<button class="btn ${cls}" data-act="${act}" data-val="${esc(val)}">${esc(label)}</button>`;
+const METER = (pct, cls = "") => `<div class="meter"><i class="${cls}" style="width:${Math.min(100, pct)}%"></i></div>`;
+
+/* ── 本机真实扫描快照（skilldock --json scan，2026-12-25） ── */
+const R = {
+  skills: 47, agents: 18, presets: 39, locations: 19,
+  shared: 28, dup: 17, fixable: 19, issueSkills: 32,
+  conflicts: { "同名覆盖": 17, "平台字段差异": 21, "触发词重叠": 1 },
+  mtx: { "无入口": 452, "字段差异": 78, "需核对": 164, "静态通过": 48, "共享候选": 80, "多份来源": 8, "检查异常": 16 },
+  budget: { total: 47, desc: 13290, meta: 8375, body: 136766, refs: 382407, all: 527548 },
+  heavy: [["last30days", 111122], ["good-world", 72277], ["archify", 44061], ["openui", 42946], ["humanizer", 29277], ["cli-anything", 26401]],
+  budgetAgents: [
+    { k: "codex", t: "Codex", inst: 47, rec: 35, d: 13290, max: 24000, lvl: "超限", trunc: true, tok: 527548 },
+    { k: "opencode", t: "OpenCode", inst: 47, rec: 25, d: 13290, max: 16000, lvl: "超限", trunc: true, tok: 527548 },
+    { k: "cursor", t: "Cursor", inst: 47, rec: 30, d: 13290, max: 20000, lvl: "超限", trunc: true, tok: 527548 },
+    { k: "claude", t: "Claude Code", inst: 10, rec: 25, d: 4811, max: 15000, lvl: "低", trunc: false, tok: 49539 },
+    { k: "workbuddy", t: "WorkBuddy", inst: 34, rec: 25, d: 7756, max: 16000, lvl: "超限", trunc: true, tok: 336625 },
+    { k: "roo", t: "Roo Code", inst: 3, rec: 25, d: 1503, max: 16000, lvl: "低", trunc: false, tok: 18902 }
+  ],
+  overlap: { pairs: 6, clusters: 1, high: 1, skills: 8 },
+  mcpServers: [
+    { n: "node_repl", a: "Codex", f: "toml", tr: "stdio", on: true, sec: 0, env: 17 },
+    { n: "computer-use", a: "Codex", f: "toml", tr: "stdio", on: false, sec: 0, env: 0 },
+    { n: "playwright", a: "WorkBuddy", f: "json", tr: "stdio", on: true, sec: 0, env: 1 },
+    { n: "renoise", a: "WorkBuddy", f: "json", tr: "streamable-http", on: true, sec: 0, env: 0 }
+  ],
+  mcpSources: 14,
+  env: [["python3", "3.13.16"], ["node", "24.19.0"], ["git", "2.54.0"], ["uv", "0.12.1"], ["swift", "1.168.6"],
+        ["go", "1.27.4"], ["docker", "29.8.2"], ["jq", "1.7.1"], ["ffmpeg", "7.1.1"]],
+  runs: 2, suites: 0, failedPairs: 1,
+  findSkills: [
+    { p: "~/.agents/skills/find-skills", root: "共享目录", src: "A", link: false },
+    { p: "~/.agents/skills/find-skills__skillhub", root: "共享目录", src: "B", link: true },
+    { p: "~/.claude/skills/find-skills", root: "Claude Code", src: "A", link: true },
+    { p: "~/.roo/skills/find-skills", root: "Roo Code", src: "A", link: true },
+    { p: "~/.workbuddy/skills/find-skills__skillhub", root: "WorkBuddy", src: "B", link: false },
+    { p: "~/.codebuddy/skills/find-skills", root: "CodeBuddy", src: "A", link: true },
+    { p: "~/.trae-cn/skills/find-skills", root: "Trae CN", src: "A", link: true },
+    { p: "~/.qoder-cn/skills/find-skills", root: "Qoder CN", src: "A", link: true },
+    { p: "~/.zcode/skills/find-skills", root: "ZCode 智谱", src: "A", link: true },
+    { p: "~/.openclaw/skills/find-skills", root: "OpenClaw", src: "A", link: true }
+  ],
+  enabled: ["Codex", "Claude Code", "Cursor", "Gemini CLI", "OpenCode", "Roo Code", "GitHub Copilot", "LM Studio",
+    "WorkBuddy", "WorkBuddy AI", "CodeBuddy", "DeepSeek Harness", "Trae CN", "Qoder CN", "MarsCode 豆包", "ZCode 智谱", "OpenClaw", "CC Switch"],
+  presets: ["Windsurf", "Kiro", "Amp", "Cline", "Kilo Code", "Aider", "Continue", "Goose", "Zencoder", "DeepSeek CLI",
+    "Qwen Code", "Trae", "Qoder", "QoderWork", "通义灵码", "文心快码", "心流 iFlow", "Kimi Code", "MiniMax", "CatPaw 美团", "JoyCode 京东"]
+};
+
+/* ── 章节定义 ── */
+const CH = [
+  {
+    no: "CH 00", short: "上手首屏", title: "打开就能用：扫描、导航、⌘K",
+    sub: "启动自动盘点 → 五大指标 → 12 个页面 → 全局搜索",
+    goal: "<b>这一步要解决：</b>我到底装了多少 Skill、装在哪些 AI 里、现在有没有问题。",
+    stageName: "SkillDock 主窗口", stageTip: "点步骤卡切换；舞台里所有按钮都能点",
+    steps: [
+      ["启动自动扫描", "打开即扫描本机 19 个目录，不用点任何按钮", "首次打开会自动扫描全部已接入 AI 的 Skill 目录。扫描期间整窗毛玻璃模糊，中间 5×3 像素矩阵逐列点亮。"],
+      ["看懂 5 个大指标", "技能总数 / 跨 AI 共用 / 待处理问题 / MCP 服务 / 已接 Agent", "首屏 5 个数字都是按钮：点「待处理问题」直接跳到诊断页，点「MCP 服务」跳到同步页。"],
+      ["认识左侧导航", "日常管理 3 项 + 诊断与配置 4 项 + 治理与记录 4 项 + 19 个安装目录", "左侧按「日常管理 / 诊断与配置 / 治理与记录」分组；最下面列出每个 AI 的安装目录，点哪个就只看哪个目录下的 Skill。"],
+      ["⌘K 全局搜索", "搜 Skill、MCP、Agent，或直接执行命令", "任何页面按 ⌘K 打开命令面板：能跳页面、搜 Skill、搜 MCP 服务，也能直接触发「重新扫描」「切换主题」「切换术语」。"],
+      ["主题与术语", "浅色 / 深色一键切；白话版 ↔ 专业版术语", "右上角可切深色主题（会记住你的选择）。「白话 / 专业」开关把「同源共享」「漂移」「回归测试」换成「共用同一份」「有改动」「复查测试」。"]
+    ],
+    cli: [["skilldock scan", "扫描本机全部 Skill、MCP、环境与状态"], ["skilldock --json scan", "输出结构化 JSON，给脚本或其他 Agent 用"], ["skilldock agents", "查看已接入与内置的 39 家 Agent"]],
+    tips: ["<b>什么都不用配置。</b>装好后第一次打开，它会自己去读 <code>~/.agents/skills</code>、<code>~/.claude/skills</code>、<code>~/.codex/skills</code> 以及所有已接入 AI 的目录。",
+           "<b>白话 / 专业</b>只影响显示文字，不影响任何判断逻辑；新手建议先看白话版。",
+           "扫描结果只读，不会改动你电脑上任何文件。"],
+    stage: (st, i) => S.boot(st, i)
+  },
+  {
+    no: "CH 01", short: "技能库", title: "技能库：分清「共用同一份」和「同名但内容不同」",
+    sub: "以本机 find-skills 为例：10 个入口，其实只有 2 份原文件",
+    goal: "<b>这一步要解决：</b>删掉某个文件夹之前，先确认它是快捷方式还是真文件、删了会影响谁。",
+    stageName: "技能库 · 列表视图", stageTip: "点任意一行看它的入口关系",
+    steps: [
+      ["先看筛选页签", "全部 / 共用同一份 / 同名多份 / 可自动修复 / 已停用", "本机 47 个 Skill 里，28 个是「共用同一份」（一个原文件被多个 AI 用快捷方式指向），17 个是「同名多份」（内容不一样，要小心）。"],
+      ["读懂入口数", "「位置数」= 有几个 AI 能看到它；「原文件」= 实际有几份内容", "find-skills 显示 10 个位置、2 份原文件——说明有 8 个位置只是快捷方式，指向同 2 份文件。"],
+      ["点开看入口关系", "每个入口都标明：是快捷方式还是实体目录、真实路径在哪", "点开详情能看到 10 个入口按「原文件」分组：A 组 8 个入口指向同一份，B 组 2 个指向另一份。"],
+      ["对比同名不同内容", "点「对比文件」，左右选两份，看红绿逐行差异", "find-skills 的 A 版是英文官方版，B 版是中文 SkillHub 版（v1.7.0），开头设置和正文完全不同——留哪份由你决定。"],
+      ["安全清理", "快捷方式点「取消快捷方式」；实体目录点「停用」（自动备份）", "取消快捷方式不会动原文件；停用会把整个目录备份到本机，在「已停用」里随时能重新启用。"]
+    ],
+    cli: [["skilldock show find-skills", "看它的全部入口、真实路径、校验码与依赖"], ["skilldock unlink ~/.claude/skills/find-skills", "预览解除快捷方式（加 --apply 才执行）"], ["skilldock disable ~/.agents/skills/old --apply", "停用并备份，随时可用 enable 恢复"]],
+    tips: ["<b>最常见的误会：</b>以为删掉 <code>~/.claude/skills/find-skills</code> 会丢东西——它其实只是指向共享目录的快捷方式，删了原文件纹丝不动。",
+           "<b>永远先预览。</b>所有会改文件的操作都先弹「变更预览」，写清楚目标路径、关联入口、备份位置。",
+           "「同名多份」用紫色徽章标出来，因为它是最容易出事的一类。"],
+    stage: (st, i) => S.library(st, i)
+  },
+  {
+    no: "CH 02", short: "详情五页", title: "点开一个 Skill：5 个页签把它的底细看完",
+    sub: "安装来源 → 检查与依赖 → 兼容性与适配 → 测试验证 → 版本锁定",
+    goal: "<b>这一步要解决：</b>这个 Skill 从哪来、有没有问题、别的 AI 能不能用、改了会不会被发现。",
+    stageName: "Skill 详情弹窗", stageTip: "点上方页签切换",
+    steps: [
+      ["安装来源", "按「原文件」分组列出全部入口、校验码、版本、篇幅", "每个原文件显示开头简介字数、正文与附页各占多少「字量」、多少行、有没有引用文件。"],
+      ["检查与依赖", "8 类文件与安全检查 + 要先装的 Skill + 环境变量 + 配套软件版本", "本机 32 个 Skill 有检查提醒，例如 archify 有 5 个脚本缺运行权限、aim-common-rules 引用层数太深。"],
+      ["兼容性与适配", "逐个 AI 说明：能否看到、设置不兼容项、缺哪些 MCP", "这里能直接点「生成兼容版」，自动去掉目标 AI 不认识的额外设置项后单独安装。"],
+      ["测试验证", "一键生成 4 类考题 → 选目标 AI → 运行并看逐题报告", "没建过考题的点「一键生成考题」；跑完能看到每道题的通过情况和耗时。"],
+      ["版本锁定", "给整个文件夹记一个校验码，以后被改就亮灯", "锁定后只要有人动了这个 Skill 里的任何文件，状态会从「已锁定」变成「有改动」。"]
+    ],
+    cli: [["skilldock show aim-common-rules", "来源、链接、依赖、预算、安全与验证依据"], ["skilldock check", "列出所有文件、依赖与安全检查问题"], ["skilldock fix ~/.agents/skills/archify --apply", "预览并应用脚本权限等辅助修复"]],
+    tips: ["<b>「字量」是什么？</b>Skill 的开头简介每次对话都会被塞进 AI 的系统提示词；正文和附页只有真被调用时才读。所以简介越短越省。",
+           "<b>「校验码」是什么？</b>把文件内容算出来的一串固定长度的指纹，内容只要改一个字符，指纹就完全不同。",
+           "缺运行权限的脚本在 macOS 上点了没反应，这是最常见的「明明装了却跑不起来」的原因之一。"],
+    stage: (st, i) => S.detail(st, i)
+  },
+  {
+    no: "CH 03", short: "兼容矩阵", title: "兼容矩阵：换个 AI 还能不能用",
+    sub: "行是 Skill，列是 AI，每格都实话实说",
+    goal: "<b>这一步要解决：</b>同一个 Skill 在 18 家 AI 里分别是什么状态，哪些能直接用、哪些要适配。",
+    stageName: "兼容矩阵", stageTip: "点任意格子看说明",
+    steps: [
+      ["看懂 7 种格子", "文件检查通过 / 可共用 / 设置不兼容 / 缺少 MCP / 检查异常 / 多份来源 / 无入口", "本机 47×18 = 846 格里：452 格「无入口」（那个 AI 根本没装它）、78 格「设置不兼容」、48 格「文件检查通过」。"],
+      ["用筛选抓重点", "全部 / 全部已覆盖 / 设置不兼容缺 MCP / 待验证已过期 / 部分缺失", "日常最有用的是「设置不兼容/缺 MCP」——它把所有需要动手的格子集中到一起。"],
+      ["点格子开药方", "弹窗直接给：生成兼容版 / 从别家同步 MCP / 生成配置片段 / 验证", "比如 agent-browser-core 在 Codex 下有 7 个额外设置项会被忽略，点「生成兼容版」就自动剥掉它们再装一份。"],
+      ["看最右列实测结果", "AI 能否看到 + 考题是否通过 + 是否已过期", "「待验证」表示只查过文件、没实际跑过；「已过期」表示文件改过了、上次的结论不能用了。"]
+    ],
+    cli: [["skilldock matrix", "在终端打印全部 Skill × Agent 兼容矩阵"], ["skilldock caps", "查看各 Agent 平台能力画像数据库"], ["skilldock adapt ~/.agents/skills/demo --to codex --apply", "按目标平台剔除不兼容项并生成兼容版"]],
+    tips: ["<b>「设置不兼容」不等于不能用。</b>它表示开头写了目标 AI 不认识的字段（比如 Claude 专属的 <code>allowed-tools</code>），那些字段会被忽略。",
+           "<b>「无入口」不是错误。</b>只说明那个 AI 的目录里没有它——想让它用，就去「分发 / 适配」装一份或建快捷方式。",
+           "矩阵不会假装测过：没实际验证的格子一律标「待验证」。"],
+    stage: (st, i) => S.matrix(st, i)
+  },
+  {
+    no: "CH 04", short: "分发与预览", title: "分发 / 适配的 4 种方式 + 变更预览",
+    sub: "改文件之前，一定先看预览",
+    goal: "<b>这一步要解决：</b>想把一个 Skill 装到另一个 AI，选哪种方式最合适，以及怎么确认操作安全。",
+    stageName: "分发与适配 · 变更预览", stageTip: "点方式切换，再点「预览变更」",
+    steps: [
+      ["直接共用", "建一个快捷方式指向原文件，改一处全生效", "最省事、最省磁盘；缺点是所有 AI 一起变，不能单独魔改。"],
+      ["单独复制", "复制整个文件夹，各自独立更新", "适合要针对某个 AI 单独改内容的情况；缺点是以后要手动同步两份。"],
+      ["生成兼容版", "自动去掉目标 AI 不认识的额外设置项，再单独安装", "解决「设置不兼容」格子最直接的办法，本机有 78 格属于这类。"],
+      ["更新副本", "先备份目标下的旧副本，再整体替换", "已有独立副本、想升级到最新版时用；旧版本自动备份，随时能撤回。"],
+      ["看变更预览", "目标路径、来自哪里、关联入口、备份位置、风险提示", "预览里的每一项都是在告诉你「这一步会碰哪些文件」。确认无误再点「确认执行」。"]
+    ],
+    cli: [["skilldock link ~/.agents/skills/demo --to claude --apply", "用快捷方式共享给 Claude"], ["skilldock copy ~/.agents/skills/demo --to cursor --apply", "独立复制一份给 Cursor"], ["skilldock sync ~/.agents/skills/demo --to cursor --apply", "备份后替换目标下的同名副本"]],
+    tips: ["<b>怎么选？</b>想同步迭代 → 直接共用；要兼容不同平台 → 生成兼容版；要单独改 → 单独复制；已有副本要升级 → 更新副本。",
+           "<b>拖进来也行。</b>把 Skill 文件夹或 SKILL.md 直接拖到窗口里，会自动进入导入流程并先给预览。",
+           "所有改文件的操作都会在「操作记录」留一条，随时可撤回还原。"],
+    stage: (st, i) => S.distribute(st, i)
+  },
+  {
+    no: "CH 05", short: "任务分组", title: "任务分组：干什么活就换哪套装备",
+    sub: "只用这一组 / 只补缺的，切换全程自动备份",
+    goal: "<b>这一步要解决：</b>本机 47 个 Skill 已经让 6 家 AI「超限」，按任务分组只留当前要用的。",
+    stageName: "任务分组", stageTip: "点「智能推荐」或切换模式",
+    steps: [
+      ["智能推荐分组", "按主题自动聚类，一键采纳", "系统根据已装 Skill 的主题自动分组，点「一键采纳分组」就存成自己的分组。"],
+      ["手动新建分组", "右上角「新建任务分组」，勾选 Skill、选生效范围", "范围分「全电脑通用」和「仅当前项目」两种——项目专属的规范放项目级更合适。"],
+      ["预览切换影响", "切换前算清：装几个、简介多少字、省百分之多少", "预览会列出每一步会做什么，以及分组带来的描述字数下降比例。"],
+      ["只用这一组 / 只补缺的", "只用这一组会停用组外 Skill；只补缺的只补不加", "本机 Codex 已装 47 个、建议不超过 35 个——「只用这一组」是把它降下来的最快办法。"],
+      ["整组一键还原", "切换记录里点「整组还原」，一步倒回", "一次切换可能包含多步改动，它们被打包成一条记录，还原也是整组一起还原。"]
+    ],
+    cli: [["skilldock group-suggest", "根据本机已装 Skill 生成推荐分组"], ["skilldock group-save 前端组 --skills ui,react,test", "保存自定义任务分组"], ["skilldock group-activate <分组ID> --to claude --exclusive --apply", "只用这一组（--additive 为只补缺的）"], ["skilldock group-rollback <切换记录编号>", "整组一键还原"]],
+    tips: ["<b>为什么分组能省钱？</b>AI 每次对话都要读完所有 Skill 的简介。47 个全开，简介就有 13,290 字；按任务只开 10 个，简介立刻降到 3,000 字左右。",
+           "<b>先用预览算账。</b>预览里会直接写出「省 42% 描述」，确认值得再切换。",
+           "分组切换同样会走备份与操作记录，不是不可逆操作。"],
+    stage: (st, i) => S.groups(st, i)
+  },
+  {
+    no: "CH 06", short: "预算与重叠", title: "预算与重叠：防被砍掉、防互相抢活",
+    sub: "6 家 AI 已超限，1 对 Skill 极易抢活",
+    goal: "<b>这一步要解决：</b>AI 的简介字数上限会不会被撑爆，以及两个太像的 Skill 会不会抢同一句话。",
+    stageName: "预算与重叠", stageTip: "点页签切换；点「功能重复」看抢活对",
+    steps: [
+      ["看每个 AI 的预算条", "简介字数 / 上限、已装数量 / 建议数量、负担等级", "本机 OpenCode、GitHub Copilot、DeepSeek Harness、OpenClaw 都是 13,290 / 16,000 字（83%），已标「太长会被砍掉」。"],
+      ["看最占空间 TOP 榜", "按字量排序，点一下直接跳到那个 Skill", "last30days 单个就 111,122 字量，good-world 72,277 字量——这两个是瘦身收益最高的。"],
+      ["看功能重复对", "相像度、共同词、同时装在哪些 AI", "white-model-video 与 white-model-video-fast 相像度 48%，共同词 blend/blender/mp4，同时装在 9 家 AI 里，标「极易抢活」。"],
+      ["处理抢活", "生成对比测试 / 转为任务分组", "「生成对比测试」会自动出「相似提问选对它」的考题；「转为任务分组」让它们分开上岗。"]
+    ],
+    cli: [["skilldock budget", "各 Agent 预算拆分、截断风险与重型 Skill 排行"], ["skilldock budget --agent claude", "只看 Claude 的预算与 TOP 榜"], ["skilldock overlap", "功能重叠对、抢活风险与重叠簇建议"]],
+    tips: ["<b>「被砍掉」是什么意思？</b>AI 的系统提示词有长度上限，简介排到后面的 Skill 会被直接截掉——你以为装了，AI 其实看不见。",
+           "<b>附页占大头。</b>本机正文约 136,766 字量，附页高达 382,407 字量，但附页只在真调用时才读，所以不用太担心；真正要省的是简介。",
+           "两个 Skill 太像时，AI 会挑一个执行，你以为用的是 A、实际跑的是 B——这就是「抢活」。"],
+    stage: (st, i) => S.budget(st, i)
+  },
+  {
+    no: "CH 07", short: "MCP 同步", title: "MCP 同步：跨格式搬家，写死的密码不裸奔",
+    sub: "JSON / TOML / YAML 互转 + 自动换成 ${ENV} + 按家单独还原",
+    goal: "<b>这一步要解决：</b>同一个外接工具要在不同 AI 里各配一遍，格式还不一样；密钥不能明文躺在配置文件里。",
+    stageName: "MCP 同步", stageTip: "点「安全同步」看跨格式转换",
+    steps: [
+      ["盘点全部服务", "服务名、所属 AI、连接方式、格式、端口、被哪些 Skill 用到", "本机扫到 14 个 MCP 配置文件、4 个服务：Codex 用 TOML，WorkBuddy 用 JSON。"],
+      ["查风险与冲突", "写死的密码、配置不一致、抢同一个端口、连接方式不支持", "「一键隐去密码」会把配置文件里的明文密钥原地换成 <code>${ENV_VAR}</code> 引用。"],
+      ["跨格式安全同步", "选来源 AI → 勾多个目标 AI → 预览 → 写入并复检", "写入时只改这一项，保留原文件的其他配置和注释；写完会自动再读一遍确认格式没坏、不含明文密码。"],
+      ["只要配置片段", "不想自动写文件时，生成脱敏片段一键复制", "选目标格式（JSON / TOML）即时预览，自己粘到对方的配置文件里。"],
+      ["按家单独还原", "同步记录里每家 AI 单独一条，可单独还原", "如果中途你自己手改过那个文件，还原会被拦下来提醒，避免盖掉你的修改。"]
+    ],
+    cli: [["skilldock mcp", "盘点全部 MCP 服务、配置文件与风险冲突"], ["skilldock mcp-sanitize github --agent claude --apply", "原地把写死的密码替换为 ${ENV_VAR}"], ["skilldock mcp-sync github --from claude --to codex,goose --apply", "跨格式安全同步到多个 Agent"], ["skilldock mcp-probe", "探测已启用 MCP 服务的连通性与启动命令"], ["skilldock mcp-rollback <记录编号>", "按单个 Agent 还原该次同步"]],
+    tips: ["<b>为什么密钥要用 ${ENV_VAR}？</b>配置文件经常会被同步到 Git 或分享给别人，写死密码等于泄露；换成环境变量引用后，真实值只存在你自己电脑上。",
+           "<b>格式差异表：</b>Claude / Cursor / Gemini / OpenCode / WorkBuddy 用 JSON，Codex / Kimi 用 TOML，Goose / Continue 用 YAML。",
+           "同步是「合并」不是「覆盖」：对方文件里的其他服务和注释都会原样保留。"],
+    stage: (st, i) => S.mcp(st, i)
+  },
+  {
+    no: "CH 08", short: "测试中心", title: "测试中心：4 类考题 + 改文件自动过期",
+    sub: "该启动时能启动 / 不该启动时不乱动 / 相似提问选对它 / 实际运行检查",
+    goal: "<b>这一步要解决：</b>「装了到底好不好用」别靠猜，跑一遍考题看结果；文件改了旧成绩自动作废。",
+    stageName: "测试中心", stageTip: "点「一键生成考题」→ 再点「运行验证」",
+    steps: [
+      ["一键生成考题", "按描述和重叠对手自动出 4 类题", "本机目前 0 个考题组、47 个 Skill 待建；生成后可以随时在「编辑考题」里改提示词和检查命令。"],
+      ["运行验证与复查", "选目标 AI → 跑「AI 能否看到」+ 全部考题", "会输出逐题报告：是否通过、耗时、当时的文件校验码。"],
+      ["看最近运行报告", "最近运行 / 全部复查 / 未建考题技能三个页签", "本机已有 2 条运行记录，其中 white-model-video 在 CodeBuddy 下「看不到」→ 整体失败。"],
+      ["理解已过期", "文件或 AI 版本一变，旧结论自动标黄", "这是最关键的保护：不会拿三天前的「通过」来骗你，改了就得重跑。"],
+      ["全部复查", "右上角一键跑完所有考题组", "跑完结果会直接写回兼容矩阵的最右列。"]
+    ],
+    cli: [["skilldock test-init white-model-video", "为指定 Skill 自动生成 4 类考题组"], ["skilldock test-list", "查看已保存的考题组与最近验证状态（含过期标记）"], ["skilldock test-run white-model-video --agent claude", "在 Claude 下运行加载验证与回归测试"], ["skilldock test-run --all --strict", "全量复查；有任何失败返回非零退出码（适合 CI）"]],
+    tips: ["<b>为什么「AI 能否看到」单独算一层？</b>文件没问题 ≠ AI 真能发现它。本机那条失败记录就是：目录里根本没有入口，所以 AI 看不到。",
+           "<b>「相似提问选对它」</b>专门用来解决上一章说的「抢活」问题——让 AI 在两个很像的 Skill 之间选对。",
+           "执行类考题会在独立临时目录里跑并带超时，不会弄乱你当前的工作目录。"],
+    stage: (st, i) => S.tests(st, i)
+  },
+  {
+    no: "CH 09", short: "诊断与冲突", title: "诊断与冲突：39 条问题，每条都配修复按钮",
+    sub: "同名冲突 17 · 设置不兼容 21 · 容易抢活 1",
+    goal: "<b>这一步要解决：</b>把跨 Skill、跨 AI 的隐患一次性列出来，并且能当场处理掉。",
+    stageName: "诊断与冲突", stageTip: "点冲突类型筛选；点按钮看处理方式",
+    steps: [
+      ["按类型看冲突", "同名覆盖 / 平台字段差异 / 触发词重叠 + 更多类型", "本机共 39 条：17 条「同名冲突」（10 个入口指向 2 份内容）、21 条「设置不兼容」、1 条「容易互相抢活」。"],
+      ["每条都配按钮", "对比差异并统一 / 适配到某家 AI / 同步 MCP / 停用 / 设为单独分组", "按钮是按冲突类型生成的：能对比的直接对比，能适配的直接适配，高危的直接停用。"],
+      ["看单个 Skill 的问题", "异常 / 依赖与安全 / 编写建议 三个页签", "本机 32 个 Skill 有检查提醒，多数是「脚本缺运行权限」「描述异常」「嵌套引用」这类非阻断项。"],
+      ["预览自动修复", "看清改哪一行、加哪项权限，确认后一步到位替换", "修复前会先备份；修完在「操作记录」里留一条，随时可撤回。"]
+    ],
+    cli: [["skilldock conflicts", "列出全部跨 Skill 与跨平台冲突"], ["skilldock check", "列出所有文件、依赖与安全检查问题"], ["skilldock fix ~/.agents/skills/archify --apply", "预览并应用脚本权限辅助修复"]],
+    tips: ["<b>冲突共 8 类：</b>同名冲突、平台设置不兼容、缺 MCP、容易互相抢活、要求互相矛盾、安全风险、互相卡住、缺失依赖。本机命中了前 3 类中的 3 种。",
+           "<b>红色 = 阻断级</b>（建议马上处理），<b>黄色 = 提醒级</b>（可以先放着）。",
+           "「同名冲突」最危险：不同 AI 可能加载到不同版本，你以为在用新功能，其实某家 AI 还在跑旧的。"],
+    stage: (st, i) => S.health(st, i)
+  },
+  {
+    no: "CH 10", short: "版本锁定", title: "版本锁定：谁偷偷改了一个字，当场亮灯",
+    sub: "锁的是整个文件夹，不只是 SKILL.md",
+    goal: "<b>这一步要解决：</b>把调好的状态记下来，以后任何改动（你自己改的、第三方更新的、误触的）都能被发现。",
+    stageName: "版本锁定", stageTip: "点「锁定全部技能」，再模拟一次改动",
+    steps: [
+      ["锁定全部技能", "右上角一键给 47 个 Skill 记下校验码", "本机目前还没建基线（47 个全是「未锁定」）。锁定后会生成一个本机的锁定记录文件。"],
+      ["四种状态", "已锁定 / 有改动 / 已缺失 / 未锁定", "绿灯一致、黄灯内容变了、红灯目录没了、灰灯没锁过。"],
+      ["快速筛异常", "切到「有改动/缺失」页签", "日常只看这一页就够了：没有条目就说明一切正常。"],
+      ["确认后更新基线", "正常升级就点「更新」，把新校验码记为标准", "升级后不更新基线，它会一直亮黄灯提醒你。"],
+      ["核验", "命令行一键核验，异常时返回非零退出码", "适合放进 CI 或定时任务里做自动巡检。"]
+    ],
+    cli: [["skilldock lock", "锁定全部已安装 Skill 的文件夹校验码"], ["skilldock lock find-skills", "只锁定或刷新指定 Skill"], ["skilldock verify --strict", "核验是否发生改动；异常时返回非零退出码"], ["skilldock unlock --all", "清空全部锁定记录"]],
+    tips: ["<b>锁的是整个目录树。</b>SKILL.md、脚本、参考文档任何一处变动都会被算进去——本机 find-skills 的 B 版就带 160 行正文加额外设置项。",
+           "<b>什么时候用？</b>在把一批 Skill 调稳定之后锁一次；之后第三方更新或别人改动都能第一时间发现。",
+           "锁定记录只存在你本机，不会上传任何地方。"],
+    stage: (st, i) => S.locks(st, i)
+  },
+  {
+    no: "CH 11", short: "操作记录", title: "操作记录：5 步防翻车 + 后悔药",
+    sub: "预览 → 加锁 → 备份 → 一步到位替换 → 复检",
+    goal: "<b>这一步要解决：</b>任何一次改动都能查、能撤回，而且不会盖掉你之后的手动修改。",
+    stageName: "操作记录 · 变更流水线", stageTip: "点「执行一次变更」看 5 步；点「撤回还原」看保护",
+    steps: [
+      ["5 步流水线", "先预览方案 → 加独占锁 → 备份 → 一步到位替换 → 写完复检", "「一步到位替换」的意思是：要么整份换成功，要么原封不动，绝不会留下改了一半的烂摊子。"],
+      ["每次改动都记账", "分发、适配、同步、修复、停用、取消快捷方式、恢复", "每条记录都能点开看：改了什么、目标在哪、备份文件夹在哪、关联了哪些入口。"],
+      ["一键撤回还原", "「已完成」和「待撤回」的记录都有恢复按钮", "恢复前会先弹预览，让你确认要倒回什么。"],
+      ["保护你的手改", "还原前复查当前校验码，和当时不一致就拦下", "这是最贴心的设计：如果你在操作之后自己又改过文件，它不会无情覆盖。"],
+      ["桌面端和命令行不打架", "同一瞬间只允许一个写入，另一个排队", "所以你可以一边开桌面端、一边在终端跑命令，不会把目录写坏。"]
+    ],
+    cli: [["skilldock history", "查看本机全部变更记录与操作编号"], ["skilldock restore <操作编号>", "预览并安全撤回还原某次变更（加 --apply 执行）"], ["skilldock enable <操作编号>", "重新启用之前停用的 Skill"]],
+    tips: ["<b>备份存在哪？</b>本机 <code>~/Library/Application Support/SkillDock/Transactions/</code>，每条记录一个文件夹，断网也能用。",
+           "<b>「待撤回」是什么状态？</b>有些操作分多步，中途被中断时记录会停在这个状态，随时可以继续还原。",
+           "停用不是删除：停用的 Skill 在「技能库 → 已停用」里，随时能一键重新启用。"],
+    stage: (st, i) => S.history(st, i)
+  },
+  {
+    no: "CH 12", short: "团队与仓库", title: "团队与仓库：私有源、项目锁、安全规矩、自动体检",
+    sub: "把团队统一的一套 Skill 分发到每个人电脑上",
+    goal: "<b>这一步要解决：</b>团队要统一 Skill 版本、要有撤回机制、要能检查每个人的电脑是否合规。",
+    stageName: "团队与仓库（当前为空）", stageTip: "点页签切换；此处为功能演示",
+    steps: [
+      ["订阅私有源", "添加公司私有 Git 仓库，支持 HTTPS / SSH / git@ / file://", "添加后可以「预览并拉取」，拉之前会列出计划：新增哪些、更新哪些、有没有撤回的。"],
+      ["项目锁", "生成项目清单，把项目固定到指定版本", "「一键对齐项目版本」会按清单把 Skill 调整到记录的版本，并更新锁文件。"],
+      ["安全规矩", "用一份策略文件规定哪些 Skill 必须有、哪些不许用", "保存后立即在本机评估，违规项会列出来，阻断级的会标红。"],
+      ["自动体检", "一键运行门禁，输出报告，可复制成 PR 说明或 SARIF", "适合放进 CI：不合规就让流水线失败。"],
+      ["撤回与废弃", "源里标记撤回或废弃，本机立刻收到提醒", "被撤回的 Skill 会在技能库里标红，避免继续使用有问题的版本。"]
+    ],
+    cli: [["skilldock remote-add 团队源 git@github.com:org/skills.git", "订阅团队私有仓库"], ["skilldock remote-sync", "拉取并更新私有源缓存，校验索引"], ["skilldock pull --all --remote 团队源 --apply", "从团队源预览并拉取"], ["skilldock manifest-init", "生成项目级清单"], ["skilldock sync-lock --apply", "按清单对齐并更新锁文件"], ["skilldock policy-check --strict", "评估团队策略合规性"], ["skilldock ci-gate --format markdown", "运行门禁并输出 Markdown 报告"]],
+    tips: ["<b>本机目前是空的。</b>这一页所有功能都需要先添加一个团队源（或初始化一个仓库模板）才会出现内容——上面展示的是启用后的样子。",
+           "<b>私有源不联网也行。</b>支持本地路径和 <code>file://</code>，可以先在本地搭一个仓库模板试手。",
+           "「撤回」比「废弃」更严重：撤回通常意味着这个版本有安全问题，要立刻停用。"],
+    stage: (st, i) => S.team(st, i)
+  },
+  {
+    no: "CH 13", short: "审计与服务", title: "审计与服务：谁在什么时候做了什么",
+    sub: "追加式审计日志 + 把诊断能力开放给其他 AI",
+    goal: "<b>这一步要解决：</b>团队里谁改了什么要能查；别的 AI 也想直接问「这个 Skill 能不能用」。",
+    stageName: "审计与服务（当前为空）", stageTip: "点页签切换；此处为功能演示",
+    steps: [
+      ["审计日志", "每次改动自动追加一条，记录时间、动作、目标", "日志是「只追加」的——只能往后写，不能改历史。可按动作类型筛选。"],
+      ["配置通知", "设置一个接收地址，重要事件自动推送到群里", "需要鉴权时用环境变量名引用，不把密钥写进配置。"],
+      ["MCP 服务", "把 SkillDock 的诊断能力以标准协议开放出去", "复制配置片段贴到 Claude / Cursor / Codex 的 MCP 设置里，那个 AI 就能直接查你的 Skill 状态。"],
+      ["只读模式", "加 --read-only 开放，禁止对方通过它改文件", "推荐默认用只读：让别的 AI 能问、能诊断，但不能动手。"],
+      ["探测连通性", "一键检查已启用的 MCP 服务能不能连上", "会检查启动命令是否存在、延迟多少毫秒、哪里不通。"]
+    ],
+    cli: [["skilldock audit 50", "查看最近 50 条审计日志"], ["skilldock audit-config --webhook <地址> --auth-env <变量名> --on", "配置审计通知"], ["skilldock mcp-serve --read-only", "以只读方式对外提供 MCP 诊断服务"], ["skilldock mcp-probe --timeout 3", "探测已启用 MCP 服务连通性"]],
+    tips: ["<b>本机目前没有审计事件。</b>因为还没有执行过任何改动操作——你在别处做过一次分发或修复后，这里就会有记录。",
+           "<b>为什么要开放 MCP 服务？</b>这样你在 Claude 里就能直接问「find-skills 在 Codex 下能用吗」，不用切回 SkillDock 查。",
+           "审计日志里的敏感信息会被自动脱敏，只留必要字段。"],
+    stage: (st, i) => S.audit(st, i)
+  },
+  {
+    no: "CH 14", short: "Agent 接入", title: "Agent 接入：39 家内置，点一下就纳入管理",
+    sub: "本机已接入 18 家，另有 21 家预设可随时启用",
+    goal: "<b>这一步要解决：</b>你用的 AI 不在列表里怎么办，以及每家 AI 的规则差异从哪看。",
+    stageName: "Agent 接入", stageTip: "点预设卡片上的「接入」",
+    steps: [
+      ["已接入的 AI", "18 家自动检测到的 AI 已在管理中", "每张卡片显示它的 Skills 目录、MCP 格式、简介字数上限、支持几项开头设置、是否支持共享目录。"],
+      ["查看平台说明", "点卡片上的「查看说明」", "里面有最关键的三条：优先用哪份文件（作用域优先级）、支持哪些开头设置项、改完何时生效。"],
+      ["启用预设", "21 家未检测到的预设，点「接入」即可纳入", "包含 Windsurf、Kiro、Aider、Continue、Goose、通义灵码、文心快码、Kimi Code 等。"],
+      ["添加自定义 Agent", "「+ 添加」填名称和目录路径即可", "公司内部的小众 AI 也能管起来；移除时只删登记，绝不删你的 Skill 文件。"],
+      ["核对运行环境", "页面底部列出 Python、Node、Git 等 9 个工具的版本", "本机 9/9 全部就绪；某些 Skill 需要特定配套软件时，这里能一眼看出缺什么。"]
+    ],
+    cli: [["skilldock agents", "查看所有已接入与内置的 39 家 Agent"], ["skilldock agent-toggle kimi --on", "启用 Kimi 预设（--off 为隐藏）"], ["skilldock agent-add 内网AI --path ~/.myai/skills --shared", "添加支持共享目录的自定义 Agent"], ["skilldock agent-remove <标识>", "移除自定义 Agent 登记"]],
+    tips: ["<b>为什么需要知道「优先用哪份」？</b>同一家 AI 可能同时有项目目录和用户目录、还可能支持共享目录；优先级决定了它实际加载哪一份。",
+           "<b>「改完何时生效」</b>很重要：有的 AI 实时生效，有的要开新会话才生效——改完没反应往往就是这个原因。",
+           "隐藏内置 Agent 不会删除它的任何文件，只是从扫描范围里去掉。"],
+    stage: (st, i) => S.agents(st, i)
+  },
+  {
+    no: "CH 15", short: "快捷键与桌宠", title: "快捷键、桌宠与日常动线",
+    sub: "4 个快捷键 + 会说话的小桌宠",
+    goal: "<b>这一步要解决：</b>把最高频的 4 个动作记住，日常维护就够用了。",
+    stageName: "日常动线", stageTip: "点快捷键卡片看效果",
+    steps: [
+      ["⌘K 搜索 / 命令", "任何页面都能用", "搜 Skill、搜 MCP、搜 Agent，或者直接执行「重新扫描」「切换主题」「切换术语」。"],
+      ["⌘R 重新扫描", "外部刚改过文件时用", "平时不用手动扫：目录有变化时窗口顶部会自动弹出「检测到新变化」提示条。"],
+      ["⌘I 导入 Skill", "或者直接把文件夹拖进窗口", "导入前一定会先给影响预览，确认后才写入。"],
+      ["⌘O 切换项目", "把某个项目目录也纳入扫描", "选中项目后，项目内的 Skill、MCP 设置和专属分组都会一起管理。"],
+      ["桌宠", "右下角的像素小助手，会播报当前状态", "它会提示「有 39 条待处理」「已锁定 47 项」这类状态；可以拖到任意边缘吸附，也可以收进左下角侧栏。"]
+    ],
+    cli: [["skilldock scan --project /path/to/app", "同时扫描指定项目的目录级资产"], ["skilldock --help", "查看全部命令与参数"], ["skilldock --version", "查看版本号"]],
+    tips: ["<b>最短日常动线：</b>打开 → 看「待处理问题」→ 点冲突按钮处理 → 需要时去「版本锁定」核验一次。",
+           "<b>不用怕点错。</b>所有改文件的操作都有预览 + 备份 + 可撤回，三重保险。",
+           "桌宠在系统开启「减弱动态效果」时会自动停止动画。"],
+    stage: (st, i) => S.keys(st, i)
+  }
+];
+const S = {};
+const LIB = [
+  ["trace-code-data", 15, 1, "同源共享", false, []],
+  ["find-skills", 10, 2, "同名异版", true, ["目录名不同", "同名异版"]],
+  ["aim-common-rules", 8, 1, "同源共享", true, ["描述异常", "嵌套引用"]],
+  ["ai-teardown", 3, 2, "同名异版", false, ["硬编码路径", "同名异版"]],
+  ["openui", 3, 2, "同名同文", false, ["同名同文"]],
+  ["orca-cli", 3, 1, "同源共享", false, []],
+  ["orchestration", 3, 1, "同源共享", false, []],
+  ["skill-builder", 3, 2, "同名异版", true, ["嵌套引用", "脚本缺少执行权限", "同名异版"]],
+  ["teach-me", 3, 2, "同名同文", true, ["YAML 异常", "上下文偏大", "脚本缺少执行权限", "同名同文"]],
+  ["vibe-knowledge", 3, 2, "同名异版", false, ["引用待核对", "上下文偏大", "硬编码路径", "同名异版"]],
+  ["white-model-video", 3, 2, "同名异版", true, ["脚本缺少执行权限", "同名异版"]],
+  ["white-model-video-fast", 3, 2, "同名异版", true, ["脚本缺少执行权限", "同名异版"]],
+  ["agent-browser-core", 2, 1, "同源共享", false, []],
+  ["agent-team-orchestration", 2, 1, "同源共享", true, ["目录名不同"]],
+  ["archify", 2, 1, "同源共享", true, ["脚本缺少执行权限"]],
+  ["cli-anything", 2, 1, "同源共享", false, ["脚本含交互输入"]],
+  ["distilly", 2, 1, "同源共享", false, []],
+  ["eli5", 2, 1, "同源共享", false, []],
+  ["good-world", 2, 1, "同源共享", true, ["上下文偏大", "脚本缺少执行权限"]],
+  ["grill-me-ytang", 2, 1, "同源共享", true, ["缺少名称"]]
+];
+const MTX = [
+  ["find-skills", ["多份来源", "静态通过", "多份来源", "多份来源", "需核对", "静态通过"]],
+  ["aim-common-rules", ["需核对", "需核对", "需核对", "需核对", "无入口", "需核对"]],
+  ["agent-browser-core", ["字段差异", "无入口", "字段差异", "字段差异", "字段差异", "无入口"]],
+  ["archify", ["需核对", "无入口", "需核对", "需核对", "需核对", "无入口"]],
+  ["white-model-video", ["需核对", "需核对", "需核对", "需核对", "无入口", "需核对"]],
+  ["trace-code-data", ["静态通过", "静态通过", "静态通过", "静态通过", "静态通过", "静态通过"]],
+  ["ai-teardown", ["静态通过", "静态通过", "共享候选", "共享候选", "需核对", "无入口"]],
+  ["good-world", ["需核对", "无入口", "需核对", "需核对", "需核对", "无入口"]]
+];
+const cellCls = s => ({ "静态通过": "ok", "共享候选": "", "多份来源": "pur", "字段差异": "warn", "无入口": "muted", "需核对": "warn", "检查异常": "bad", "缺少 MCP": "bad" })[s] || "";
+const NAVS = [
+  ["日常管理", [["技能库", R.skills], ["兼容矩阵", ""], ["任务分组", ""]]],
+  ["诊断与配置", [["诊断与冲突", R.conflicts["同名覆盖"] + R.conflicts["平台字段差异"] + R.conflicts["触发词重叠"]], ["预算与重叠", 6], ["MCP 同步", 4], ["测试中心", 2]]],
+  ["治理与记录", [["版本锁定", ""], ["团队与仓库", ""], ["审计与服务", ""], ["操作记录", ""]]]
+];
+const SIDEBAR = `<div class="brand" style="padding:8px 10px;border-bottom:2px solid var(--cobalt);font:800 13px/1 'SF Mono',Menlo,monospace;color:var(--navy)">SKILLDOCK <span style="color:var(--cobalt);font-size:10px">V4</span></div>` +
+  NAVS.map(([g, items]) => `<div style="padding:9px 10px 3px;font-size:10px;font-weight:700;color:var(--muted)">${g}</div>` +
+    items.map(([n, c]) => `<div style="display:flex;align-items:center;gap:8px;padding:6px 10px;font-size:12px;color:var(--sub)"><span>${n}</span>${c !== "" ? `<span style="margin-left:auto;font:600 10px 'SF Mono',Menlo,monospace;color:var(--muted)">${c}</span>` : ""}</div>`).join("")).join("") +
+  `<div style="padding:9px 10px 3px;font-size:10px;font-weight:700;color:var(--muted)">安装目录（${R.locations}）</div>
+   <div style="padding:4px 10px;font:11px 'SF Mono',Menlo,monospace;color:var(--cobalt)">共享目录 · Claude Code · Codex · Cursor …</div>`;
+
+const SCAN_HTML = `<div class="scan"><div class="px">${"<i></i>".repeat(15)}</div><span>正在扫描本机目录…</span></div>`;
+
+/* CH00 上手 */
+S.boot = (st, i) => {
+  const scanning = st.scanning || i === 0;
+  const cmd = st.cmd || i === 3;
+  const stats = [["技能总数", R.skills], ["跨 AI 共用", R.shared], ["待处理问题", 39], ["MCP 服务", 4], ["已接 Agent", R.agents]];
+  const hi = i === 1 ? "border-color:var(--cobalt);background:var(--ice)" : "";
+  const navHi = i === 2 ? "border-color:var(--cobalt)" : "";
+  return `<div style="display:grid;grid-template-columns:190px 1fr;gap:0;border:1px solid var(--line);min-height:280px;background:var(--surface);position:relative">
+    <div style="background:var(--side);border-right:1px solid var(--line);${navHi}">${SIDEBAR}</div>
+    <div style="padding:12px 14px">
+      <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:9px;margin-bottom:12px">
+        <b style="font-size:15px;color:var(--navy)">技能库</b>
+        <div style="display:flex;gap:5px">${B("⌘K 搜索", "bootCmd")}${B(st.lang === "pro" ? "白话" : "专业", "bootLang", "", "sm")}${B("深色", "bootTheme", "", "sm")}</div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;${hi};padding:${i === 1 ? "6px" : "0"};border:1px solid ${i === 1 ? "var(--cobalt)" : "transparent"}">
+        ${stats.map(([k, v]) => `<button data-act="bootStat" data-val="${k}" style="display:block;padding:8px 6px;border:1px solid var(--line);background:var(--surface)">
+          <div style="font-size:10.5px;color:var(--sub)">${k}</div>
+          <div style="font:700 20px/1.3 'SF Mono',Menlo,monospace;color:${k === "待处理问题" ? "var(--cobalt)" : "var(--navy)"}">${v}</div></button>`).join("")}
+      </div>
+      <div style="margin-top:12px;display:flex;gap:6px;flex-wrap:wrap">${P("全部 " + R.skills)}${P("共用同一份 " + R.shared)}${P("同名多份 " + R.dup, "pur")}${P("可自动修复 " + R.fixable, "warn")}</div>
+      <div style="margin-top:12px">${NOTE(`<b>提示：</b>${st.bootMsg || "点上面 5 个数字试试跳转，或点「⌘K 搜索」打开命令面板。"}`)}</div>
+    </div>
+    ${scanning ? SCAN_HTML : ""}
+    ${cmd ? `<div style="position:absolute;inset:0;background:rgba(13,32,82,.28);display:flex;align-items:flex-start;justify-content:center;padding-top:38px">
+      <div style="width:min(460px,90%);border:1px solid var(--navy);border-top:3px solid var(--cobalt);background:var(--surface);box-shadow:0 18px 40px rgba(13,32,82,.28)">
+        <div style="padding:10px 12px;border-bottom:1px solid var(--line);font-size:13px;color:var(--sub)">⌕　搜索 Skill、MCP、Agent 或输入命令…　<span class="kbd">ESC</span></div>
+        <div style="padding:6px">${[["快捷操作", "重新扫描本机目录", "⌘R"], ["快捷操作", "切换为深色主题", "主题"], ["页面跳转", "兼容矩阵", "Matrix"], ["页面跳转", "诊断与冲突", "Health"], ["Skill", "find-skills", "10 入口"], ["MCP 服务", "playwright (WorkBuddy)", "stdio"]].map(([g, l, h]) =>
+          `<div style="display:flex;align-items:center;gap:8px;padding:6px 8px;font-size:12px"><span style="color:var(--muted);width:64px">${g}</span><b style="color:var(--navy)">${l}</b><span style="margin-left:auto;color:var(--muted);font:11px 'SF Mono',Menlo,monospace">${h}</span></div>`).join("")}</div>
+      </div></div>` : ""}
+  </div>`;
+};
+
+/* CH01 技能库 */
+S.library = (st, i) => {
+  const f = st.libFilter || (i === 1 ? "shared" : i === 2 || i === 3 || i === 4 ? "dup" : "all");
+  const list = LIB.filter(([n, e, s, r, fx]) =>
+    f === "shared" ? s === 1 && e > 1 : f === "dup" ? s > 1 : f === "fixable" ? fx : f === "disabled" ? false : true);
+  const sel = st.libSel || (i >= 2 ? "find-skills" : "");
+  const diff = st.libDiff || i === 3;
+  const tabs = [["all", "全部"], ["shared", "共用同一份"], ["dup", "同名多份"], ["fixable", "可自动修复"], ["disabled", "已停用"]];
+  return `<div class="tabs">${tabs.map(([k, t]) => `<button class="${f === k ? "on" : ""}" data-act="libTab" data-val="${k}">${t}</button>`).join("")}
+    <span class="space"></span><span class="muted" style="font-size:11.5px;align-self:center">共 ${list.length} 项（本机全部 47 项）</span></div>
+    <div style="border:1px solid var(--line)">${list.map(([n, e, s, r, fx, iss]) =>
+      `<button class="rowline" style="border-radius:0;border:none;border-bottom:1px solid var(--soft);${sel === n ? "background:var(--ice);border-left:3px solid var(--cobalt)" : ""}" data-act="libSel" data-val="${n}">
+        <b style="color:var(--navy);min-width:175px;font-size:12.5px">${n}</b>
+        <span class="muted" style="font-size:11px;min-width:150px">${P("共享目录", "muted")} ${s > 1 ? P("同名多份", "pur") : P("共用同一份")}</span>
+        <span style="margin-left:auto;display:flex;gap:5px;align-items:center">
+          ${fx ? P("可自动修复", "warn") : ""}${iss.length ? P(iss[0], "") : P("正常", "ok")}
+          <span class="kbd">${e} 个位置 · ${s} 份原文件</span></span></button>`).join("")}</div>
+    ${sel === "find-skills" ? `<div class="detail" style="margin-top:10px">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+        <h3 style="margin:0">find-skills · 入口关系</h3>${P("同名异版", "pur")}${P("10 个位置 · 2 份原文件", "navy")}
+        <span class="space"></span>${B("对比文件", "libDiff")}${B("取消快捷方式", "libUnlink", "", "sm")}${B("停用", "libDisable", "", "sm danger")}
+      </div>
+      ${diff ? `<div class="diff">
+        <span class="ctx">---</span><span class="ctx">name: find-skills</span>
+        <span class="del">- description: Helps users discover and install agent skills…（英文官方版）</span>
+        <span class="add">+ slug: find-skills</span><span class="add">+ displayName: 技能发现·Find Skills</span>
+        <span class="add">+ description: 不知道装什么技能？…场景驱动+关键词双模式…（中文 SkillHub 版）</span>
+        <span class="add">+ version: "1.7.0"</span><span class="ctx">---</span>
+        <span class="del">- # Find Skills</span><span class="add">+ # find-skills（场景技能匹配器）</span>
+      </div>
+      <div style="margin-top:7px;font-size:11.5px;color:var(--sub)">原文件 A：<code>~/.agents/skills/find-skills/SKILL.md</code>（142 行 · 1075 字量 · 校验码 c00eeea0）　↔　原文件 B：<code>~/.workbuddy/skills/find-skills__skillhub</code>（160 行 · 1963 字量 · v1.7.0 · 校验码 93279862）</div>`
+      : `<div class="grid2">${[["A 组 · 8 个入口（英文官方版）", "A", "ok"], ["B 组 · 2 个入口（中文 SkillHub 版）", "B", "pur"]].map(([title, key, cls]) =>
+          `<div class="card"><h3>${title} ${P(key === "A" ? "c00eeea0" : "93279862", cls)}</h3>
+            ${R.findSkills.filter(x => x.src === key).map(x => `<div style="font:11px/1.8 'SF Mono',Menlo,monospace;color:var(--sub)">${x.link ? "↳ 快捷方式" : "● 原文件"}　${x.p}　<span style="color:var(--muted)">[${x.root}]</span></div>`).join("")}
+          </div>`).join("")}</div>`}
+      ${st.libMsg ? NOTE(st.libMsg, st.libMsg.includes("已") ? "ok" : "warn") : ""}
+    </div>` : st.libMsg ? NOTE(st.libMsg) : ""}`;
+};
+
+/* CH02 详情 5 页签 */
+S.detail = (st, i) => {
+  const tab = st.detTab || ["source", "issues", "evidence", "tests", "lock"][i] || "source";
+  const tabs = [["source", "安装来源"], ["issues", "检查与依赖"], ["evidence", "兼容性与适配"], ["tests", "测试验证"], ["lock", "版本锁定"]];
+  let body = "";
+  if (tab === "source") body = `<h3>aim-common-rules <span class="muted" style="font-weight:400">8 个位置 · 1 份原文件</span> ${P("共用同一份")} ${P("未锁定", "muted")}</h3>
+    ${KV("原文件", "~/.agents/skills/aim-common-rules/SKILL.md")}${KV("校验码", "ee8204c928…")}
+    ${KV("篇幅", "1120 字简介 · 5 个附页文件 · 多层引用")}
+    <div style="margin-top:8px;font-size:12px;color:var(--sub)">8 个入口按「原文件」合并显示：共享目录、Claude Code、Roo Code、CodeBuddy、Trae CN、Qoder CN、ZCode 智谱、OpenClaw 全部指向同一份文件。</div>`;
+  else if (tab === "issues") body = `<h3>2 项文件与安全检查 ${P("提醒", "warn")}</h3>
+    ${NOTE("<b>描述异常</b>：description 长度为 1120（建议 1–1024 个字符）。<br>建议：补充或精简到 1–1024 个字符。")}
+    <div style="height:6px"></div>
+    ${NOTE("<b>嵌套引用</b>：references/ 下 5 个文件内又包含下级相对引用。<br>建议：部分 Agent 仅展开一层引用，建议把关键说明保持在单层引用深度内。", "warn")}
+    <div style="margin-top:8px">${P("前置 Skill：不需要", "muted")} ${P("环境变量：不需要", "muted")} ${P("脚本：无风险", "ok")}</div>
+    <div style="margin-top:8px">${B("预览自动修复", "detFix", "", "sm blue")}</div>`;
+  else if (tab === "evidence") body = `<h3>agent-browser-core · 逐家适配情况</h3>
+    ${NOTE("<b>设置不兼容</b>：Codex 会忽略 7 个开头额外设置项（allowed-tools、description_en、description_zh、display_name、display_name_en、tags、visibility）；Cursor / OpenCode / WorkBuddy 各会忽略 6 项。")}
+    <div style="display:flex;gap:6px;margin:9px 0;flex-wrap:wrap">${B("生成兼容版", "detAdapt", "", "sm blue")}${B("验证", "detVerify", "", "sm")}${P("加载有风险", "warn")}</div>
+    <div style="font-size:12px;color:var(--sub)">每层分别看：① AI 能否看到　② 复查结果　③ 改完何时生效。没实测的一律标「待验证」，不装懂。</div>`;
+  else if (tab === "tests") body = `<h3>三层验证与复查测试 ${P("待验证", "muted")}</h3>
+    <div class="grid2"><div class="card"><h3>4 类考题</h3>
+      ${KV("该启动时能启动", "正向触发")}${KV("不该启动时不乱动", "反向排斥")}
+      ${KV("相似提问选对它", "边界竞争")}${KV("实际运行检查", "独立沙盘")}</div>
+      <div class="card"><h3>运行一次</h3>
+      <div style="margin-bottom:8px;font-size:12px;color:var(--sub)">目标 Agent：Codex · 绑定当前校验码</div>
+      ${B("一键生成考题", "detGen", "", "sm")} ${B("运行验证与复查", "detRun", "", "sm blue")}</div></div>
+    ${st.detRunMsg ? NOTE(st.detRunMsg, "ok") : ""}`;
+  else body = `<h3>版本锁定状态 ${P(st.detLocked ? "已锁定" : "未锁定", st.detLocked ? "ok" : "muted")}</h3>
+    ${KV("锁定校验码", st.detLocked ? "ee8204c92884…" : "尚未建立标准记录")}
+    ${KV("当前校验码", "ee8204c92884…")}
+    <div style="margin-top:9px">${B(st.detLocked ? "更新标准记录" : "锁定当前版本", "detLock", "", "sm blue")} ${st.detLocked ? B("解除锁定", "detUnlock", "", "sm flat") : ""}</div>
+    <div style="margin-top:8px;font-size:12px;color:var(--sub)">锁定记录存在本机，记录整个 Skill 文件夹的校验码；以后只要有人悄悄改过文件，就会提醒「有改动」。</div>`;
+  return `<div class="detail"><div class="tabs">${tabs.map(([k, t]) => `<button class="${tab === k ? "on" : ""}" data-act="detTab" data-val="${k}">${t}</button>`).join("")}</div>${body}</div>`;
+};
+
+/* CH03 兼容矩阵 */
+S.matrix = (st, i) => {
+  const f = st.mtxFilter || "all";
+  const tabs = [["all", "全部"], ["allAgents", "全部已覆盖"], ["diff", "设置不兼容/缺 MCP"], ["stale", "待验证/已过期"], ["missing", "部分缺失"]];
+  const rows = f === "diff" ? MTX.filter(([, cs]) => cs.includes("字段差异")) : f === "missing" ? MTX.filter(([, cs]) => cs.includes("无入口")) : MTX;
+  const sel = st.mtxSel || (i === 2 ? "agent-browser-core|codex" : "");
+  const detail = sel ? (() => {
+    const [n, a] = sel.split("|");
+    const title = { codex: "Codex", claude: "Claude Code", cursor: "Cursor", opencode: "OpenCode", workbuddy: "WorkBuddy", codebuddy: "CodeBuddy" }[a];
+    return `<div class="detail" style="margin-top:10px"><h3>${n} × ${title} <span class="muted" style="font-weight:400">格子病历单</span></h3>
+      ${a === "codex" && n === "agent-browser-core" ? `
+        ${NOTE("<b>设置不兼容</b>：Codex 会忽略 7 个开头额外设置项（allowed-tools、description_en、description_zh、display_name、display_name_en、tags、visibility）。")}
+        <div style="display:flex;gap:6px;margin-top:8px">${B("生成兼容版", "mtxAdapt", "", "sm blue")}${B("验证", "mtxVerify", "", "sm")}</div>
+        <div style="margin-top:8px;font-size:12px;color:var(--sub)">① 文件检查：通过（额外字段会被忽略）　② AI 能否看到：加载有风险　③ 复查测试：待验证</div>`
+      : `${NOTE("<b>status：</b>该格显示的是静态判断依据；没有实际跑过的一律标「待验证」。")}
+         <div style="margin-top:8px;display:flex;gap:6px">${B("查看详情", "mtxDetail", "", "sm")}${B("验证", "mtxVerify", "", "sm blue")}</div>`}
+      ${st.mtxMsg ? NOTE(st.mtxMsg, "ok") : ""}</div>`;
+  })() : "";
+  return `<div class="tabs">${tabs.map(([k, t]) => `<button class="${f === k ? "on" : ""}" data-act="mtxTab" data-val="${k}">${t}</button>`).join("")}</div>
+    <div style="overflow-x:auto"><table class="t"><thead><tr><th>Skill \\ Agent</th>${["Codex", "Claude", "Cursor", "OpenCode", "WorkBuddy", "CodeBuddy"].map(x => `<th>${x}</th>`).join("")}<th>实测结果</th></tr></thead>
+    <tbody>${rows.map(([n, cs]) => `<tr><td>${n}</td>${cs.map((c, j) => `<td class="cell" data-act="mtxCell" data-val="${n}|${["codex", "claude", "cursor", "opencode", "workbuddy", "codebuddy"][j]}">${P(c, cellCls(c))}</td>`).join("")}<td>${P(n === "white-model-video" ? "已过期" : "待验证", n === "white-model-video" ? "warn" : "muted")}</td></tr>`).join("")}</tbody></table></div>
+    <div style="margin-top:9px;font-size:11.5px;color:var(--sub)">本机 47×18 = 846 格：<b>无入口 ${R.mtx["无入口"]}</b> · 字段差异 ${R.mtx["字段差异"]} · 需核对 ${R.mtx["需核对"]} · 静态通过 ${R.mtx["静态通过"]} · 共享候选 ${R.mtx["共享候选"]} · 多份来源 ${R.mtx["多份来源"]} · 检查异常 ${R.mtx["检查异常"]}</div>
+    ${detail}`;
+};
+
+/* CH04 分发与变更预览 */
+S.distribute = (st, i) => {
+  const modes = [["link", "直接共用", "建快捷方式指向原文件，改一处全生效"], ["copy", "单独复制", "复制完整文件夹，可独立更新"],
+    ["adapt", "生成兼容版", "按目标 AI 支持情况自动去掉不兼容的额外设置项并单独安装"], ["sync", "更新副本", "先备份再替换目标下的同名独立副本"]];
+  const m = st.disMode || ["link", "copy", "adapt", "sync", "link"][i] || "link";
+  const preview = st.disPreview || i === 4;
+  return `<div class="grid2"><div class="card"><h3>分发与适配 · find-skills</h3>
+    ${KV("来源", "~/.agents/skills/find-skills（原文件 A）")}
+    ${KV("安装到", "Claude Code · ~/.claude/skills")}
+    <div style="font-size:11px;font-weight:700;color:var(--muted);margin:10px 0 4px">安装方式</div>
+    ${modes.map(([k, t, d]) => `<button data-act="disMode" data-val="${k}" style="display:flex;gap:8px;width:100%;padding:8px;border:1px solid ${m === k ? "var(--cobalt)" : "var(--line)"};background:${m === k ? "var(--ice)" : "var(--surface)"};margin-bottom:5px;white-space:normal">
+      <span style="width:13px;height:13px;border:1px solid ${m === k ? "var(--cobalt)" : "var(--muted)"};background:${m === k ? "var(--cobalt)" : "transparent"};flex:none;margin-top:2px"></span>
+      <span><b style="color:var(--navy);font-size:12.5px">${t}</b><small style="display:block;color:var(--sub);font-size:11.5px">${d}</small></span></button>`).join("")}
+    <div style="margin-top:8px">${B("预览变更", "disPreview", "", "sm blue")}</div></div>
+    <div class="card"><h3>${preview ? "变更预览" : "等待预览"} ${preview ? P("可撤回", "ok") : ""}</h3>
+    ${preview ? `${KV("动作", modes.find(x => x[0] === m)[1])}${KV("来自哪里", "~/.agents/skills/find-skills")}
+      ${KV("目标位置", "~/.claude/skills/find-skills")}
+      ${KV("关联入口", "共享目录 / Roo / CodeBuddy / Trae CN 等 8 处")}
+      ${KV("自动备份", "本机 Transactions/ 下留存完整快照")}
+      <div style="margin-top:9px">${NOTE("目标会先完整自动备份到本机，可随时一键撤回还原。")}</div>
+      <div style="margin-top:9px">${B("确认执行", "disApply", "", "sm blue")} ${B("取消", "disCancel", "", "sm flat")}</div>`
+      : `<div style="font-size:12.5px;color:var(--sub);padding:22px 0;text-align:center">先在左侧选一种安装方式，再点「预览变更」<br>所有会改文件的操作都必须先看这一步</div>`}
+    ${st.disMsg ? NOTE(st.disMsg, "ok") : ""}</div></div>`;
+};
+
+/* CH05 任务分组 */
+S.groups = (st, i) => {
+  const tab = st.grpTab || (i === 0 ? "suggest" : "mine");
+  const mode = st.grpMode || "exclusive";
+  const activated = st.grpActivated || false;
+  const tabs = [["mine", "我的分组"], ["suggest", "智能推荐"], ["history", "切换记录"]];
+  let body = "";
+  if (tab === "suggest") body = `<div class="grid3">
+    ${[["白模视频组", ["white-model-video", "white-model-video-fast"], "把 48% 相像度的一对拆开管理，避免抢活"], ["知识整理组", ["aim-common-rules", "trace-code-data", "vibe-knowledge"], "代码理解与规范类，适合读代码时启用"], ["技能开发组", ["skill-builder", "find-skills", "orchestration"], "维护与创建 Skill 时集中启用"]].map(([t, s, d]) =>
+      `<div class="card"><h3>${t} ${P("智能推荐", "pur")} ${P(s.length + " 个 Skill")}</h3>
+        <div style="font-size:12px;color:var(--sub);margin-bottom:8px">${d}</div>
+        <div style="display:flex;flex-wrap:wrap;gap:4px">${s.map(x => P(x, "muted")).join("")}</div>
+        <div style="margin-top:10px">${B("一键采纳分组", "grpAdopt", "", "sm blue")}</div></div>`).join("")}</div>`;
+  else if (tab === "history") body = activated
+    ? `<div class="rowline">${P("已应用", "ok")} <b>白模视频组</b> → Codex · ${P("只用这一组", "navy")} <span style="margin-left:auto">${B("整组还原", "grpRollback", "", "sm")}</span></div>`
+    : NOTE("尚未切换过分组。切到「我的分组」或「智能推荐」试一次，这里会出现整组切换记录。");
+  else body = `${NOTE("<b>按项目与任务分组按需加载</b>：只保留当前要用的 Skill，少占 AI 记忆空间、避免互相抢活；切换全程自动备份，随时一键还原。")}
+    <div class="grid3" style="margin-top:10px">
+      ${[["白模视频组", "white-model-video / white-model-video-fast", "省 84% 描述", "全电脑通用"], ["读代码装备包", "aim-common-rules / trace-code-data / archify", "省 81% 描述", "全电脑通用"], ["Skill 维护组", "skill-builder / find-skills / orca-cli", "省 88% 描述", "仅当前项目"]].map(([n, s, save, scope]) =>
+        `<div class="card"><h3>${n} ${P(scope, scope === "仅当前项目" ? "pur" : "muted")}</h3>
+          <div style="font-size:11.5px;color:var(--sub);margin-bottom:6px">${s}</div>
+          <div style="font-size:11.5px;color:var(--ok)">${P(save, "ok")} 就绪</div>
+          <div style="margin-top:9px">${B("按需切换", "grpSwitch", "", "sm blue")}</div></div>`).join("")}</div>
+    <div class="detail" style="margin-top:10px"><h3>预览切换影响 · Codex</h3>
+      <div style="display:flex;gap:6px;margin-bottom:9px">${B("只用这一组（推荐）", "grpMode", "exclusive", "sm " + (mode === "exclusive" ? "blue" : ""))}${B("只补缺的", "grpMode", "additive", "sm " + (mode === "additive" ? "blue" : ""))}</div>
+      ${KV("切换前", "47 个 Skill · 简介 13,290 字 · 超限")}
+      ${KV("切换后", mode === "exclusive" ? "2 个 Skill · 简介约 1,900 字" : "47 个 Skill · 简介 13,290 字（仅补缺）")}
+      ${KV("描述节省", mode === "exclusive" ? "约 86%" : "0%")}
+      <div style="margin-top:9px">${B("确认执行切换", "grpApply", "", "sm blue")}</div>
+      ${st.grpMsg ? NOTE(st.grpMsg, "ok") : ""}</div>`;
+  return `<div class="tabs">${tabs.map(([k, t]) => `<button class="${tab === k ? "on" : ""}" data-act="grpTab" data-val="${k}">${t}</button>`).join("")}</div>${body}`;
+};
+
+/* CH06 预算与重叠 */
+S.budget = (st, i) => {
+  const tab = st.budTab || (i >= 2 ? "overlap" : "agents");
+  const tabs = [["agents", "Agent 预算"], ["overlap", "功能重复"], ["clusters", "重复分组建议"]];
+  let body = "";
+  if (tab === "agents") body = `${NOTE(`<b>本机全部 Skill 占用的 AI 记忆空间（共 ${R.budget.total} 个）</b><br>简介总计 ${R.budget.desc.toLocaleString()} 字 · 开头简介约 ${R.budget.meta.toLocaleString()} · 正文约 ${R.budget.body.toLocaleString()} · 附页约 ${R.budget.refs.toLocaleString()} 字量 · 全量合计 ${R.budget.all.toLocaleString()} 字量`)}
+    <div class="grid2" style="margin-top:10px">${R.budgetAgents.map(a => `<div class="card"><div style="display:flex;align-items:center;gap:6px"><b style="color:var(--navy)">${a.t}</b><span class="space"></span>${P("负担：" + a.lvl, a.lvl === "超限" ? "bad" : "ok")}${a.trunc ? P("太长会被砍掉", "bad") : ""}</div>
+      <div style="margin-top:8px;display:flex;justify-content:space-between;font:600 11px 'SF Mono',Menlo,monospace;color:var(--sub)"><span>简介 ${a.d.toLocaleString()} / ${a.max.toLocaleString()}</span><span>${Math.round(a.d / a.max * 100)}%</span></div>
+      <div style="margin-top:4px">${METER(a.d / a.max * 100, a.lvl === "超限" ? "red" : "green")}</div>
+      <div style="margin-top:5px;font-size:11px;color:var(--sub)">已装 ${a.inst} / 建议 ≤ ${a.rec} 个 · 合计约 ${a.tok.toLocaleString()} 字量</div></div>`).join("")}</div>
+    <div class="card" style="margin-top:10px"><h3>最占记忆的 TOP 6</h3>${R.heavy.map(([n, t]) => `<div class="kv"><span>${n}</span><b>${t.toLocaleString()} 字量</b></div>`).join("")}</div>`;
+  else if (tab === "overlap") body = `${NOTE(`<b>功能重复与自动抢活分析</b>：极易抢活 ${R.overlap.high} · 涉及 Skill ${R.overlap.skills} · 共 ${R.overlap.pairs} 对`)}
+    <div class="rowline" style="margin-top:10px;flex-wrap:wrap">
+      ${P("极易抢活", "bad")}${P("相像度 48%", "navy")} <b style="color:var(--navy)">white-model-video</b> <span class="muted">↔</span> <b style="color:var(--navy)">white-model-video-fast</b>
+      <span class="space"></span>${B("生成对比测试", "budTest", "", "sm")}
+      <div style="width:100%;margin-top:4px"><div class="meter"><i class="red" style="width:48%"></i></div></div>
+      <div style="font-size:11.5px;color:var(--sub);width:100%">共同词：blend / blender / mp4 / 上下 / 不要 / 仅当　·　同时装在 9 家 AI 里</div>
+    </div>
+    ${[["understand", "understand-dashboard", 32], ["understand", "understand-knowledge", 31], ["understand", "understand-domain", 30], ["understand", "understand-chat", 29], ["understand", "understand-figma", 28]].map(([a, b, s]) =>
+      `<div class="rowline"><span class="muted" style="width:52px">${s}%</span><b style="color:var(--navy)">${a}</b><span class="muted">↔</span><b style="color:var(--navy)">${b}</b><span class="space"></span>${P("弱关联", "muted")}</div>`).join("")}`;
+  else body = `<div class="card"><h3>blend / blender / mp4 重叠簇 ${P("平均相像度 48%", "warn")}</h3>
+    <div style="display:flex;gap:5px;margin:8px 0">${P("white-model-video")}${P("white-model-video-fast")}</div>
+    <div style="font-size:12px;color:var(--sub)">该簇包含 2 个功能相近的 Skill。建议保留 1 个主力 Skill 常驻，其余移入独立任务分组或通过边界测试用例确认触发分工。</div>
+    <div style="margin-top:10px">${B("转为任务分组", "budGroup", "", "sm blue")}</div></div>`;
+  return `<div class="tabs">${tabs.map(([k, t]) => `<button class="${tab === k ? "on" : ""}" data-act="budTab" data-val="${k}">${t}</button>`).join("")}</div>${body}${st.budMsg ? NOTE(st.budMsg, "ok") : ""}`;
+};
+
+/* CH07 MCP 同步 */
+S.mcp = (st, i) => {
+  const tab = st.mcpTab || "all";
+  const step = st.mcpStep || 0;
+  const tabs = [["all", "全部服务"], ["syncHistory", "同步与撤回"], ["conflicts", "风险与冲突"], ["sources", "配置文件"]];
+  let body = "";
+  if (tab === "all") body = `${NOTE("<b>跨格式安全同步</b>：自动把一种 AI 的外接工具设置搬到另一种 AI；同步前自动把写死的密码换成 <code>${ENV_VAR}</code> 安全代号，自动备份原文件，随时可以按单个 AI 还原。")}
+    <div style="margin-top:10px">${R.mcpServers.map(s => `<div class="rowline">
+      <b style="color:var(--navy);min-width:110px">${s.n}</b>${P(s.a)}${P(s.f.toUpperCase(), "muted")}${P(s.tr, s.tr === "streamable-http" ? "warn" : "ok")}
+      ${!s.on ? P("已禁用", "muted") : ""}${s.env ? P(s.env + " 个环境变量", "muted") : ""}
+      <span class="space"></span>${B("配置片段", "mcpSnippet", "", "sm")}${B("安全同步", "mcpSync", "", "sm blue")}</div>`).join("")}</div>
+    ${step > 0 ? `<div class="detail" style="margin-top:10px"><h3>安全同步演示：playwright · WorkBuddy(JSON) → Codex(TOML)</h3>
+      <div class="flow"><div class="${step >= 1 ? "done" : ""}"><b>1</b>预览计划</div><div class="${step >= 2 ? "done" : ""}"><b>2</b>隐去密码</div><div class="${step >= 3 ? "done" : ""}"><b>3</b>备份原文件</div><div class="${step >= 4 ? "done" : ""}"><b>4</b>转 TOML 写入</div><div class="${step >= 5 ? "done" : ""}"><b>5</b>写完复查</div></div>
+      <div class="grid2" style="margin-top:10px"><div class="diff"><span class="ctx">// ~/.workbuddy/mcp.json（来源 JSON）</span><span class="ctx">"mcpServers": {</span><span class="ctx">  "playwright": {</span><span class="del">-   "env": { "API_KEY": "sk-live-xxxx" }</span><span class="add">+   "env": { "API_KEY": "${API_KEY}" }</span><span class="ctx">  }</span><span class="ctx">}</span></div>
+      <div class="diff"><span class="ctx"># ~/.codex/config.toml（目标 TOML）</span><span class="ctx">[mcp_servers.playwright]</span><span class="ctx">command = "npx"</span><span class="ctx">transport = "stdio"</span><span class="add">+ [mcp_servers.playwright.env]</span><span class="add">+ API_KEY = "${API_KEY}"</span><span class="ctx"># 其余配置与注释原样保留</span></div></div>
+      <div style="margin-top:8px;display:flex;gap:6px">${B("下一步", "mcpNext", "", "sm blue")}${step >= 5 ? B("单独还原 Codex", "mcpRollback", "", "sm") : ""}</div>
+      ${st.mcpMsg ? NOTE(st.mcpMsg, "ok") : ""}</div>` : ""}`;
+  else if (tab === "conflicts") body = NOTE("<b>未发现 MCP 配置冲突或写死密码风险</b>。已核对不同 AI 的同名设置是否一致、连接方式是否支持、是否抢端口，以及是否直接写了明文密码。", "ok");
+  else if (tab === "sources") body = `<div class="grid2">${[["Codex", "toml", "已读取 · 2 个服务", "~/.codex/config.toml"], ["WorkBuddy", "json", "已读取 · 2 个服务", "~/.workbuddy/mcp.json"], ["Claude Code", "json", "无 MCP 项", "~/.claude.json"], ["Gemini CLI", "json", "无 MCP 项", "~/.gemini/settings.json"], ["OpenCode", "json", "无 MCP 项", "~/.config/opencode/opencode.json"], ["DeepSeek Harness", "yaml", "无 MCP 项", "~/.dsh/settings.yaml.imported"]].map(([a, f, stt, p]) =>
+    `<div class="rowline">${P(a)}${P(f.toUpperCase(), "muted")}<span class="muted" style="font:11px 'SF Mono',Menlo,monospace">${p}</span><span class="space"></span>${P(stt, stt.includes("已读取") ? "ok" : "muted")}</div>`).join("")}</div>
+    <div style="margin-top:8px;font-size:11.5px;color:var(--sub)">本机共扫描 ${R.mcpSources} 个 MCP 配置文件。</div>`;
+  else body = NOTE("暂无 MCP 同步记录。在「全部服务」中点击任意 MCP 的「安全同步」，系统会自动备份目标配置并在此提供按 Agent 单独还原。");
+  return `<div class="tabs">${tabs.map(([k, t]) => `<button class="${tab === k ? "on" : ""}" data-act="mcpTab" data-val="${k}">${t}</button>`).join("")}</div>${body}`;
+};
+
+/* CH08 测试中心 */
+S.tests = (st, i) => {
+  const gen = st.tstGen || i >= 1;
+  const run = st.tstRun || i >= 2;
+  const stale = st.tstStale || i >= 3;
+  return `${NOTE(`<b>三层验证与复查测试中心</b>：关联 Skill 文件校验码与 Agent 版本；一旦 SKILL.md 或目录文件变动，上次测试结果会自动标记为「已过期」。`)}
+    <div style="display:flex;gap:6px;margin:9px 0;flex-wrap:wrap">${P("测试集 " + R.suites)}${P("失败 " + R.failedPairs, "bad")}${P("已过期 " + (stale ? 1 : 0), stale ? "warn" : "muted")}</div>
+    ${!gen ? `<div class="card" style="text-align:center;padding:24px">尚未建立考题组 · ${B("一键生成考题", "tstGen", "", "sm blue")}</div>`
+    : `<div class="detail"><h3>white-model-video · ${P("4 道考题")} ${stale ? P("已过期", "warn") : (run ? P("已通过", "ok") : P("待验证", "muted"))}</h3>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">${[["该启动时能启动", "正向触发"], ["不该启动时不乱动", "反向排斥"], ["相似提问选对它", "边界竞争"], ["实际运行检查", "独立沙盘"]].map(([t, k]) => `<span class="kv" style="border:1px solid var(--line);padding:4px 8px;gap:8px"><span>${k}</span><b>${t}</b></span>`).join("")}</div>
+      <div style="margin-top:9px;display:flex;gap:6px;flex-wrap:wrap">${B("运行验证与复查", "tstRun", "", "sm blue")}${B("模拟改文件", "tstStale", "", "sm")}${B("编辑考题", "tstEdit", "", "sm flat")}</div>
+      ${run ? `<div class="diff" style="margin-top:10px"><span class="ctx">最近运行 · CodeBuddy v2.191.6 · 耗时 81ms · 校验码 ac52ea5c…</span>
+        <span class="bad">✗ 加载受阻：目录未发现，CodeBuddy 扫描目录中无此 Skill 入口</span>
+        <span class="ok">✓ 描述预算正常 · 检测到可执行文件 ~/.local/bin/codebuddy</span></div>` : ""}
+      ${stale ? NOTE("<b>文件已变更 · 已过期</b>：上次运行绑定的校验码与当前文件不一致，旧成绩自动作废，必须重跑。", "warn") : ""}
+      ${st.tstMsg ? NOTE(st.tstMsg, "ok") : ""}</div>`}
+    <div style="margin-top:9px">${NOTE("<b>最近运行报告（本机真实记录）</b>：共 2 条，其中 white-model-video @ CodeBuddy 整体失败（加载受阻）。")}</div>`;
+};
+
+/* CH09 诊断与冲突 */
+S.health = (st, i) => {
+  const kind = st.hltKind || "all";
+  const tabs = [["conflicts", "冲突分析"], ["all", "全部问题"], ["error", "异常"], ["deps", "依赖与安全"], ["notice", "编写建议"]];
+  const items = [
+    ["同名覆盖", "bad", "find-skills", "「find-skills」存在 10 个入口指向 2 份不同路径的源文件（同名异版），各 Agent 按作用域优先级生效可能加载不同版本。", "对比差异并统一", "hltDiff"],
+    ["同名覆盖", "bad", "ai-teardown", "「ai-teardown」存在 3 个入口指向 2 份不同路径的源文件（同名异版），各 Agent 按作用域优先级生效可能加载不同版本。", "对比差异并统一", "hltDiff"],
+    ["平台字段差异", "warn", "agent-browser-core", "Codex 将忽略 7 个开头额外设置项（allowed-tools、description_en、description_zh 等）；Cursor / OpenCode / WorkBuddy 各忽略 6 项。", "生成兼容版", "hltAdapt"],
+    ["触发词重叠", "warn", "white-model-video ↔ white-model-video-fast", "两 Skill 在 blend / blender / mp4 上高度重叠（48%），同时装在 9 家 AI 中，容易互相抢活。", "设为单独分组", "hltGroup"]
+  ];
+  const list = items.filter(x => kind === "all" || kind === "conflicts" || x[0] === kind);
+  return `<div class="tabs">${tabs.map(([k, t]) => `<button class="${(st.hltKind || "conflicts") === k ? "on" : ""}" data-act="hltTab" data-val="${k}">${t}</button>`).join("")}</div>
+    ${NOTE(`<b>本机真实冲突统计：39 条</b>　${P("同名覆盖 17", "bad")} ${P("平台字段差异 21", "warn")} ${P("触发词重叠 1", "warn")}`)}
+    <div style="margin-top:10px">${list.map(([k, cls, n, d, act, a]) => `<div class="card" style="margin-bottom:7px">
+      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">${P(k, cls)}${P("高风险", cls)}<b style="color:var(--navy)">${n}</b><span class="space"></span>${B(act, a, "", "sm blue")}</div>
+      <div style="font-size:12px;color:var(--sub);margin-top:6px">${d}</div>
+      <div style="font-size:11.5px;color:var(--sub);margin-top:4px">建议：${k === "同名覆盖" ? "在详情中对比正文，保留权威源文件并将其他入口改为软链接或同步。" : k === "平台字段差异" ? "按目标 AI 能力画像生成兼容副本，剥离不认识的额外设置项。" : "让容易抢活的技能分开上岗，或用对比测试确认触发分工。"}</div></div>`).join("")}</div>
+    ${st.hltMsg ? NOTE(st.hltMsg, "ok") : ""}`;
+};
+
+/* CH10 版本锁定 */
+S.locks = (st, i) => {
+  const locked = st.lckLocked || i >= 1;
+  const drifted = st.lckDrifted || i >= 2;
+  return `${NOTE(locked ? "<b>防改锁已启用</b>：已记录 47 个 Skill 整个文件夹的校验码；任何改动都会当场亮灯。" : "<b>尚未保存标准校验码</b>：点击右上角「锁定全部技能」记录当前所有 Skill 整个文件夹的防篡改校验码。", locked ? "ok" : "")}
+    <div style="display:flex;gap:6px;margin:10px 0;flex-wrap:wrap">${P("一致 " + (locked ? (drifted ? 46 : 47) : 0), "ok")}${P("有改动 " + (drifted ? 1 : 0), drifted ? "warn" : "muted")}${P("缺失 0", "muted")}${P("未锁 " + (locked ? 0 : 47), "muted")}
+      <span class="space"></span>${B("锁定全部技能", "lckLock", "", "sm blue")}${locked ? B("模拟改动一个文件", "lckDrift", "", "sm") : ""}${drifted ? B("更新标准记录", "lckUpdate", "", "sm") : ""}</div>
+    <div class="grid3">${[["find-skills", "c00eeea0", drifted ? "有改动" : (locked ? "已锁定" : "未锁定")], ["aim-common-rules", "ee8204c928", locked ? "已锁定" : "未锁定"], ["trace-code-data", "ac52ea5c53", locked ? "已锁定" : "未锁定"]].map(([n, d, s]) =>
+      `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><b style="color:var(--navy)">${n}</b>${P(s, s === "有改动" ? "warn" : s === "已锁定" ? "ok" : "muted")}</div>
+        <div style="font:11px 'SF Mono',Menlo,monospace;color:var(--sub);margin-top:6px">锁定校验码 ${s === "未锁定" ? "—" : d.slice(0, 10)}</div>
+        <div style="font:11px 'SF Mono',Menlo,monospace;color:var(--sub)">当前校验码 ${d.slice(0, 10)}${n === "find-skills" && drifted ? " ← 变过" : ""}</div></div>`).join("")}</div>
+    ${st.lckMsg ? NOTE(st.lckMsg, "ok") : ""}`;
+};
+
+/* CH11 操作记录 */
+S.history = (st, i) => {
+  const step = st.hisStep || 0;
+  const blocked = st.hisBlocked || false;
+  return `<div class="detail"><h3>5 步防翻车流水线 ${P("预览 → 加锁 → 备份 → 一步到位替换 → 复检")}</h3>
+    <div class="flow"><div class="${step >= 1 ? "done" : ""}"><b>1</b>预览方案</div><div class="${step >= 2 ? "done" : ""}"><b>2</b>独占锁</div><div class="${step >= 3 ? "done" : ""}"><b>3</b>自动备份</div><div class="${step >= 4 ? "done" : ""}"><b>4</b>一步到位替换</div><div class="${step >= 5 ? (blocked ? "stop" : "done") : ""}"><b>5</b>复检 / 撤回</div></div>
+    <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap">${B("执行一次变更", "hisExec", "", "sm blue")}${step >= 5 ? B("撤回还原", "hisUndo", "", "sm") : ""}${step >= 5 ? B("模拟中途手改", "hisBlock", "", "sm") : ""}</div>
+    ${blocked ? NOTE("<b>已拦截：检测到人工改动</b>。当前文件校验码与当时操作后的状态不同，已拒绝覆盖，保护你的新修改。", "bad") : ""}
+    ${st.hisMsg ? NOTE(st.hisMsg, "ok") : ""}</div>
+    <div class="grid2" style="margin-top:10px"><div class="card"><h3>操作记录账本</h3>
+      ${KV("记录编号", "7F3A…")}${KV("动作", "停用入口")}${KV("目标", "~/.agents/skills/old-skill")}
+      ${KV("状态", "已完成 / 可撤回")}${KV("自动备份", "~/Library/Application Support/SkillDock/Transactions/7F3A…")}</div>
+      <div class="card"><h3>为什么不怕桌面端和 CLI 同时开？</h3>
+      <div style="font-size:12px;color:var(--sub)">核心层内置了 <b>flock 文件独占锁</b>（同一瞬间只允许一个程序写入受管目录），另一个会排队等待。所以两边同时开也不会把目录写坏。</div>
+      <div style="margin-top:9px">${P("本地透明保管", "muted")} ${P("断网可用", "muted")} ${P("可撤回", "ok")}</div></div></div>`;
+};
+
+/* CH12 团队与仓库 */
+S.team = (st, i) => {
+  const tab = st.teamTab || ["remotes", "manifest", "policy", "ci"][i] || "remotes";
+  const tabs = [["remotes", "私有源"], ["manifest", "项目锁"], ["policy", "安全规矩"], ["ci", "自动体检"]];
+  const body = {
+    remotes: `<div class="card" style="text-align:center;padding:26px"><h3>尚未添加团队私有仓库</h3>
+      <div style="font-size:12px;color:var(--sub);margin:8px 0">点击右上角「添加团队源」接入公司私有 Git 仓库，即可统一拉取、校验校验码并接收撤回提醒。</div>
+      ${B("添加团队源", "teamAdd", "", "sm blue")} ${B("初始化空仓库模板", "teamInit", "", "sm")}</div>`,
+    manifest: `<div class="card"><h3>项目锁（skilldock.manifest.json / skilldock.lock.json）</h3>
+      <div style="font-size:12px;color:var(--sub);margin-bottom:9px">先为项目生成清单，记录这个项目要用哪些 Skill 和版本；其他人打开同一项目时一键对齐。</div>
+      ${B("初始化清单", "teamManifest", "", "sm blue")}</div>`,
+    policy: `<div class="card"><h3>权限策略（policy.yaml）</h3>
+      <div style="font-size:12px;color:var(--sub);margin-bottom:9px">规定团队里哪些 Skill 必须有、哪些不许用、哪些版本被撤回。保存后立即在本机评估合规性。</div>
+      ${B("生成默认策略", "teamPolicy", "", "sm blue")}</div>`,
+    ci: `<div class="card"><h3>自动体检（CI 门禁）</h3>
+      <div style="font-size:12px;color:var(--sub);margin-bottom:9px">把合规检查放进流水线，输出 Markdown 或 SARIF 报告；不合规就让构建失败。</div>
+      ${B("运行自动体检", "teamCI", "", "sm blue")}</div>`
+  }[tab];
+  return `<div class="tabs">${tabs.map(([k, t]) => `<button class="${tab === k ? "on" : ""}" data-act="teamTab" data-val="${k}">${t}</button>`).join("")}</div>${body}
+    ${st.teamMsg ? NOTE(st.teamMsg, "ok") : ""}
+    <div style="margin-top:9px;font-size:11.5px;color:var(--muted)">※ 本机目前没有团队源与策略，以上为启用后的样子；所有操作同样默认先预览。</div>`;
+};
+
+/* CH13 审计与服务 */
+S.audit = (st, i) => {
+  const tab = st.audTab || (i >= 2 ? "mcpServer" : "events");
+  const tabs = [["events", "审计日志"], ["mcpServer", "MCP 服务"]];
+  return `<div class="tabs">${tabs.map(([k, t]) => `<button class="${tab === k ? "on" : ""}" data-act="audTab" data-val="${k}">${t}</button>`).join("")}</div>
+    ${tab === "events" ? `<div class="card"><h3>追加式脱敏审计日志（audit.jsonl）</h3>
+      <div style="font-size:12px;color:var(--sub);margin:6px 0 10px">每次改动自动追加一条，记录时间、动作、目标；日志只追加、不可改写历史，敏感字段自动脱敏。</div>
+      ${NOTE("本机暂无审计事件。你在别处做过一次分发、修复或停用后，这里就会出现记录。")}
+      <div style="margin-top:10px;display:flex;gap:6px">${B("配置 Webhook", "audConf", "", "sm")}${B("刷新日志", "audRefresh", "", "sm blue")}</div></div>`
+    : `<div class="card"><h3>把诊断能力开放给其他 AI（stdio JSON-RPC 2.0）</h3>
+      <div style="font-size:12px;color:var(--sub);margin:6px 0 10px">复制下面任一配置片段贴到对方的 MCP 设置里，那个 AI 就能直接查询 Skill 状态与兼容性。</div>
+      <div class="grid2"><div class="diff"><span class="ctx">// Claude / Cursor / 通用 JSON（只读推荐）</span><span class="add">{ "mcpServers": { "skilldock": {</span><span class="add">  "command": "skilldock", "args": ["mcp-serve", "--read-only"]</span><span class="add">} } }</span></div>
+      <div class="diff"><span class="ctx"># Codex / Kimi TOML（只读推荐）</span><span class="add">[mcp_servers.skilldock]</span><span class="add">command = "skilldock"</span><span class="add">args = ["mcp-serve", "--read-only"]</span></div></div>
+      <div style="margin-top:9px;display:flex;gap:6px">${B("探测连通性", "audProbe", "", "sm blue")}${P("--read-only 推荐", "ok")}</div></div>`}
+    ${st.audMsg ? NOTE(st.audMsg, "ok") : ""}`;
+};
+
+/* CH14 Agent 接入 */
+S.agents = (st, i) => {
+  const tab = st.agtTab || "all";
+  const tabs = [["all", "全部"], ["active", "已接入"], ["cn", "国内"], ["global", "国际"]];
+  const added = st.agtAdded || {};
+  return `<div class="tabs">${tabs.map(([k, t]) => `<button class="${tab === k ? "on" : ""}" data-act="agtTab" data-val="${k}">${t}</button>`).join("")}</div>
+    <div class="card"><div style="display:flex;align-items:center;gap:7px"><b style="color:var(--navy)">已接入的 AI 助手（${R.agents}）</b><span class="space"></span>${P("内置 39 家现成支持", "navy")}</div>
+      <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:9px">${R.enabled.map(x => P(x, "ok")).join("")}</div>
+      <div style="margin-top:9px">${B("查看平台说明", "agtCaps", "", "sm")} ${B("+ 添加自定义 Agent", "agtAdd", "", "sm blue")}</div></div>
+    <div class="card" style="margin-top:9px"><h3>未检测到但可一键接入的预设（${R.presets.length} 家）</h3>
+      <div class="grid3" style="margin-top:8px">${R.presets.slice(0, 9).map(x => `<div class="rowline" style="padding:6px 9px"><b style="color:var(--navy);font-size:12px">${x}</b><span class="space"></span>
+        ${B(added[x] ? "已接入" : "接入", "agtToggle", x, "sm " + (added[x] ? "" : "blue"))}</div>`).join("")}</div>
+      <div style="font-size:11.5px;color:var(--muted);margin-top:7px">还有 12 家预设（Kimi Code、MiniMax、CatPaw 美团、JoyCode 京东…）</div></div>
+    <div class="card" style="margin-top:9px"><h3>本机运行环境探测（9/9 就绪）</h3>
+      <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:7px">${R.env.map(([n, v]) => P(`${n} ${v}`, "ok")).join("")}</div></div>
+    ${st.agtMsg ? NOTE(st.agtMsg, "ok") : ""}`;
+};
+
+/* CH15 快捷键与桌宠 */
+S.keys = (st, i) => {
+  const keys = [["k", "⌘K", "全局搜索 / 命令面板", "搜 Skill、MCP、Agent，或直接执行「重新扫描」「切换主题」「切换术语」"],
+    ["r", "⌘R", "重新扫描", "外部刚改过文件时用；平时目录有变化顶部会自动弹提示条"],
+    ["i", "⌘I", "导入 Skill", "把文件夹或 SKILL.md 拖进窗口也行，导入前先展示影响预览"],
+    ["o", "⌘O", "切换项目", "把某个项目目录也纳入扫描，项目内 Skill、MCP 与专属分组一起管"]];
+  const cur = st.keySel || ["k", "r", "i", "o", "pet"][i] || "k";
+  return `<div class="grid2"><div class="card"><h3>4 个高频快捷键</h3>
+    ${keys.map(([k, kb, t, d]) => `<button data-act="keySel" data-val="${k}" style="display:flex;gap:10px;width:100%;padding:9px;border:1px solid ${cur === k ? "var(--cobalt)" : "var(--line)"};background:${cur === k ? "var(--ice)" : "var(--surface)"};margin-bottom:6px;white-space:normal">
+      <span class="kbd" style="font-size:13px;padding:4px 8px">${kb}</span><span><b style="color:var(--navy)">${t}</b><small style="display:block;color:var(--sub);font-size:11.5px">${d}</small></span></button>`).join("")}
+    <button data-act="keySel" data-val="pet" style="display:flex;gap:10px;width:100%;padding:9px;border:1px solid ${cur === "pet" ? "var(--cobalt)" : "var(--line)"};background:${cur === "pet" ? "var(--ice)" : "var(--surface)"};white-space:normal">
+      <span style="width:34px;height:34px;background:var(--cobalt);color:#fff;display:grid;place-items:center;font:800 14px 'SF Mono',Menlo,monospace;flex:none">◉</span>
+      <span><b style="color:var(--navy)">像素桌宠</b><small style="display:block;color:var(--sub);font-size:11.5px">右下角会说话的小助手，可拖拽吸附到任意边缘或收进侧栏</small></span></button></div>
+    <div class="card"><h3>${cur === "pet" ? "桌宠气泡" : keys.find(k => k[0] === cur)[2]}</h3>
+      ${cur === "pet" ? `<div style="display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border:1px solid var(--line-strong);border-radius:999px;background:var(--ice);color:var(--navy);font-size:12px;font-weight:600">
+          <i style="width:6px;height:6px;background:var(--cobalt);display:block"></i>有 39 条待处理问题，点我看看 →</div>
+        <div style="font-size:12px;color:var(--sub);margin-top:10px">它会播报「已锁定 47 项」「有 39 条待处理」这类实时状态。拖到窗口边缘会自动吸附，也可以收进左下角侧栏变成一个小图标。</div>`
+      : `<div style="font-size:12.5px;color:var(--sub)">${keys.find(k => k[0] === cur)[3]}</div>`}
+      <div style="margin-top:14px">${NOTE("<b>最短日常动线：</b>打开 → 看「待处理问题」→ 点冲突按钮处理 → 需要时去「版本锁定」核验一次。")}</div>
+      <div style="margin-top:9px">${B("体验扫描动画", "keyScan", "", "sm blue")} ${B("切深色主题", "bootTheme", "", "sm")}</div>
+      ${st.keyMsg ? NOTE(st.keyMsg, "ok") : ""}</div></div>`;
+};
+let ci = 0, si = 0, st = {}, playing = false, timer = null;
+const visited = new Set([0]);
+
+function renderRail() {
+  $("#rail").innerHTML = CH.map((c, i) => `<button class="ch ${i === ci ? "on" : ""} ${visited.has(i) && i !== ci ? "done" : ""}" data-ch="${i}">
+    <i>${visited.has(i) && i !== ci ? "✓" : String(i).padStart(2, "0")}</i>${esc(c.short)}</button>`).join("");
+  $("#progFill").style.width = ((ci + 1) / CH.length * 100) + "%";
+  const el = $("#rail .ch.on");
+  if (el) el.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+}
+function renderHead() {
+  const c = CH[ci];
+  $("#chNo").textContent = c.no;
+  $("#chTitle").textContent = c.title;
+  $("#chSub").textContent = c.sub;
+  $("#chGoal").innerHTML = c.goal;
+  $("#stageName").textContent = c.stageName;
+  $("#stageTip").textContent = c.stageTip;
+  $("#steps").innerHTML = c.steps.map(([t, d], i) => `<button class="step ${i === si ? "on" : ""}" data-step="${i}">
+    <span class="n">${i + 1}</span><span><b>${esc(t)}</b><small>${esc(d)}</small></span></button>`).join("");
+  $("#capTag").textContent = `第 ${si + 1} 步讲解`;
+  $("#capText").innerHTML = c.steps[si][2];
+  $("#cli").innerHTML = c.cli.map(([cmd, desc]) => `<div class="term-row"><div><span class="cm"># ${esc(desc)}</span><br>$ <span class="fl">${esc(cmd)}</span></div>
+    <button class="btn sm flat" data-copy="${esc(cmd)}">复制</button></div>`).join("");
+  $("#tips").innerHTML = c.tips.map(t => `<div class="note" style="margin-bottom:6px">${t}</div>`).join("");
+  $("#btnPrev").disabled = ci === 0;
+  $("#btnNext").textContent = ci === CH.length - 1 ? "回到开头 ↺" : "下一章 →";
+}
+function renderStage() {
+  const el = $("#stage");
+  el.innerHTML = CH[ci].stage(st, si);
+  // 首次进入扫描步骤时短暂演示扫描动画
+  if (ci === 0 && si === 0 && !st.scanDone) {
+    st.scanning = true;
+    el.innerHTML = CH[ci].stage(st, si);
+    setTimeout(() => { st.scanning = false; st.scanDone = true; if (ci === 0) renderStage(); }, 1700);
+  }
+}
+function renderAll() { renderRail(); renderHead(); renderStage(); }
+function goChapter(i, step = 0) {
+  ci = (i + CH.length) % CH.length;
+  si = step;
+  st = {};
+  visited.add(ci);
+  renderAll();
+}
+function goStep(i) {
+  si = Math.max(0, Math.min(CH[ci].steps.length - 1, i));
+  renderHead();
+  renderStage();
+}
+function setPlaying(on) {
+  playing = on;
+  $("#btnAuto").textContent = playing ? "⏸ 暂停" : "▶ 自动播放";
+  clearInterval(timer);
+  if (playing) {
+    timer = setInterval(() => {
+      if (si < CH[ci].steps.length - 1) goStep(si + 1);
+      else if (ci < CH.length - 1) goChapter(ci + 1);
+      else setPlaying(false);
+    }, 5600);
+  }
+}
+function toast(msg) {
+  const old = $("#stage .toast");
+  if (old) old.remove();
+  const el = document.createElement("div");
+  el.className = "toast";
+  el.textContent = msg;
+  $("#stage").appendChild(el);
+  setTimeout(() => el.remove(), 2600);
+}
+
+/* 交互动作 */
+const ACT = {
+  bootStat: v => { st.bootMsg = `你点了「${v}」→ 会直接跳到对应页面，不用先回首页。`; toast("跳转到 " + v); },
+  bootCmd: () => { st.cmd = !st.cmd; },
+  bootLang: () => { st.lang = st.lang === "pro" ? "plain" : "pro"; toast(st.lang === "pro" ? "已切换为「专业版」术语" : "已切换为「白话版」术语"); },
+  bootTheme: () => { const d = document.documentElement.dataset.theme === "dark" ? "light" : "dark"; document.documentElement.dataset.theme = d; $("#btnTheme").textContent = d === "dark" ? "浅色" : "深色"; },
+  libTab: v => { st.libFilter = v; st.libSel = ""; },
+  libSel: v => { st.libSel = v; st.libDiff = false; },
+  libDiff: () => { st.libDiff = !st.libDiff; },
+  libUnlink: () => { st.libMsg = "已预览：只取消 Claude 的快捷方式，共享目录里的原文件 A 完整保留。"; toast("已展示取消快捷方式预览"); },
+  libDisable: () => { st.libMsg = "已预览：整个目录先完整备份到本机，在「已停用」里可随时重新启用。"; },
+  detTab: v => { st.detTab = v; },
+  detFix: () => { st.detRunMsg = "已预览：补充 description 到 1024 字以内，并给出嵌套引用建议；确认后自动备份并一步到位修改。"; },
+  detAdapt: () => { st.detRunMsg = "已生成兼容版预览：剥离 7 个 Codex 不认识的额外设置项，单独安装。"; },
+  detVerify: () => { st.detRunMsg = "已运行：AI 能否看到 = 加载有风险，复查测试 = 待验证。"; },
+  detGen: () => { st.detRunMsg = "已生成 4 类考题：正向触发、反向排斥、边界竞争、独立沙盘执行。"; },
+  detRun: () => { st.detRunMsg = "运行完成：4/4 通过（演示），结果绑定当前校验码。"; },
+  detLock: () => { st.detLocked = true; },
+  detUnlock: () => { st.detLocked = false; },
+  mtxTab: v => { st.mtxFilter = v; },
+  mtxCell: v => { st.mtxSel = v; },
+  mtxAdapt: () => { st.mtxMsg = "已生成兼容版预览：剥离 7 个不兼容额外设置项后单独安装。"; },
+  mtxVerify: () => { st.mtxMsg = "已提交验证：将检查 AI 能否看到并跑一遍四类考题。"; },
+  mtxDetail: () => { st.mtxMsg = "已打开该 Skill 的详情弹窗（5 个页签）。"; },
+  disMode: v => { st.disMode = v; st.disPreview = false; },
+  disPreview: () => { st.disPreview = true; },
+  disApply: () => { st.disMsg = "已完成变更：目标已自动备份，可在「操作记录」随时一键撤回还原。"; toast("操作完成 · 已自动备份"); },
+  disCancel: () => { st.disPreview = false; st.disMsg = ""; },
+  grpTab: v => { st.grpTab = v; },
+  grpMode: v => { st.grpMode = v; },
+  grpAdopt: () => { st.grpTab = "mine"; st.grpMsg = "已采纳为「我的分组」，可点「按需切换」立即试算节省量。"; },
+  grpSwitch: () => { st.grpTab = "mine"; },
+  grpApply: () => { st.grpActivated = true; st.grpMsg = "切换完成：47 → 2 个 Skill，简介从 13,290 降到约 1,900 字；可在「切换记录」整组还原。"; toast("切换完成 · 可整组还原"); },
+  grpRollback: () => { st.grpActivated = false; st.grpMsg = "已整组还原到切换前的 47 个 Skill。"; },
+  budTab: v => { st.budTab = v; },
+  budTest: () => { st.budMsg = "已跳到测试中心，为 white-model-video 生成「相似提问选对它」的边界考题。"; },
+  budGroup: () => { st.budMsg = "已转为任务分组：两个视频 Skill 分开上岗，避免抢活。"; },
+  mcpTab: v => { st.mcpTab = v; },
+  mcpSync: () => { st.mcpStep = 1; },
+  mcpNext: () => { st.mcpStep = Math.min(5, (st.mcpStep || 0) + 1); if (st.mcpStep === 5) st.mcpMsg = "写入并复查完成：格式正确、不含明文密码、原文件其他配置与注释保留。"; },
+  mcpSnippet: () => { st.mcpMsg = "已生成脱敏配置片段，可直接复制粘贴到目标 AI 的配置文件。"; },
+  mcpRollback: () => { st.mcpMsg = "已按 Codex 单独还原该次同步，其他 AI 不受影响。"; },
+  tstGen: () => { st.tstGen = true; },
+  tstRun: () => { st.tstRun = true; st.tstStale = false; },
+  tstStale: () => { st.tstStale = true; st.tstMsg = "模拟修改了 SKILL.md → 校验码变化，上次结论自动标记「已过期」。"; },
+  tstEdit: () => { st.tstMsg = "已打开考题编辑器：可增删改提示词、指定竞争对手 Skill 或编写自动检查命令。"; },
+  hltTab: v => { st.hltKind = v; },
+  hltDiff: () => { st.hltMsg = "已打开「对比文件」：左右选两份版本，红绿逐行看差异后决定保留哪份。"; },
+  hltAdapt: () => { st.hltMsg = "已生成兼容版预览：按 Codex 能力画像剥离不兼容字段并单独安装。"; },
+  hltGroup: () => { st.hltMsg = "已打开分组创建：把两个容易抢活的 Skill 分到不同任务分组。"; },
+  lckLock: () => { st.lckLocked = true; st.lckDrifted = false; st.lckMsg = "已记录 47 个 Skill 整个文件夹的校验码，基线建立完成。"; },
+  lckDrift: () => { st.lckDrifted = true; st.lckMsg = "检测到 find-skills 的 SKILL.md 发生变化 → 状态变为「有改动」。"; },
+  lckUpdate: () => { st.lckDrifted = false; st.lckMsg = "已把新校验码记为标准记录，恢复全绿。"; },
+  hisExec: () => { st.hisStep = 5; st.hisBlocked = false; st.hisMsg = "一次变更已完成：预览 → 独占锁 → 备份 → 一步到位替换 → 复检，全程可撤回。"; },
+  hisUndo: () => { st.hisStep = 0; st.hisBlocked = false; st.hisMsg = "已按备份安全倒带恢复，并留下恢复记录。"; },
+  hisBlock: () => { st.hisBlocked = true; st.hisMsg = ""; },
+  teamTab: v => { st.teamTab = v; },
+  teamAdd: () => { st.teamMsg = "已打开「添加团队源」：填 Git 仓库地址（HTTPS / SSH / file://）后即可预览拉取。"; },
+  teamInit: () => { st.teamMsg = "已打开「初始化仓库模板」：选择目录后生成 policy / CODEOWNERS / CI / registry。"; },
+  teamManifest: () => { st.teamMsg = "已生成项目级清单 skilldock.manifest.json，可用「一键对齐项目版本」同步给团队。"; },
+  teamPolicy: () => { st.teamMsg = "已生成默认 policy.yaml 模板，可编辑后保存并立即评估合规性。"; },
+  teamCI: () => { st.teamMsg = "自动体检完成：可复制 PR Markdown 或 SARIF 报告贴到流水线。"; },
+  audTab: v => { st.audTab = v; },
+  audConf: () => { st.audMsg = "已打开 Webhook 配置：可填接收地址，鉴权推荐用环境变量名引用。"; },
+  audRefresh: () => { st.audMsg = "已刷新审计日志，当前仍无事件（尚未执行过任何改动）。"; },
+  audProbe: () => { st.audMsg = "已探测连通性：检查启动命令是否存在、延迟多少毫秒、哪里不通。"; },
+  agtTab: v => { st.agtTab = v; },
+  agtCaps: () => { st.agtMsg = "已打开 Codex 平台说明：MCP 用 TOML、简介上限 24,000 字、支持 9 项开头设置、优先用共享目录。"; },
+  agtAdd: () => { st.agtMsg = "已打开「添加自定义 Agent」：填名称与 Skills 目录路径即可；移除时只删登记不删文件。"; },
+  agtToggle: v => { st.agtAdded = st.agtAdded || {}; st.agtAdded[v] = !st.agtAdded[v]; toast(st.agtAdded[v] ? "已接入 " + v : "已隐藏 " + v); },
+  keySel: v => { st.keySel = v; },
+  keyScan: () => { st.keyMsg = "这是「重新扫描」时的等待动画：整窗毛玻璃模糊，中间 5×3 像素逐列点亮，无底板。"; $("#stage").insertAdjacentHTML("beforeend", SCAN_HTML); setTimeout(() => { const s = $("#stage .scan"); if (s) s.remove(); }, 1700); }
+};
+
+document.addEventListener("click", e => {
+  const c = e.target.closest("[data-ch]");
+  if (c) { setPlaying(false); goChapter(Number(c.dataset.ch)); return; }
+  const sp = e.target.closest("[data-step]");
+  if (sp) { goStep(Number(sp.dataset.step)); return; }
+  const cp = e.target.closest("[data-copy]");
+  if (cp) { navigator.clipboard?.writeText(cp.dataset.copy).catch(() => {}); toast("已复制命令"); return; }
+  const a = e.target.closest("[data-act]");
+  if (a && ACT[a.dataset.act]) { ACT[a.dataset.act](a.dataset.val); renderStage(); }
+});
+$("#btnPrev").addEventListener("click", () => { setPlaying(false); goChapter(ci - 1); });
+$("#btnNext").addEventListener("click", () => { setPlaying(false); goChapter(ci + 1); });
+$("#btnAuto").addEventListener("click", () => setPlaying(!playing));
+$("#btnTheme").addEventListener("click", () => ACT.bootTheme());
+window.addEventListener("keydown", e => {
+  if (["INPUT", "TEXTAREA"].includes(e.target.tagName)) return;
+  if (e.key === "ArrowRight") { setPlaying(false); goChapter(ci + 1); }
+  else if (e.key === "ArrowLeft") { setPlaying(false); goChapter(ci - 1); }
+  else if (e.code === "Space") { e.preventDefault(); setPlaying(!playing); }
+});
+goChapter(0);
+</script>
+</body>
+</html>
