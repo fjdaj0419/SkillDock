@@ -15,32 +15,23 @@
 
 <br/>
 
-[简体中文](README.md) &nbsp;·&nbsp; **English**
+🇨🇳 [简体中文](README.md) &nbsp;·&nbsp; 🇬🇧 **English**
 
 <sub>
-  <a href="#interface-preview">Preview</a> &nbsp;·&nbsp;
-  <a href="#capabilities">Capabilities</a> &nbsp;·&nbsp;
-  <a href="#supported-agents">39 Agents</a> &nbsp;·&nbsp;
-  <a href="#quick-start">Quick Start</a> &nbsp;·&nbsp;
-  <a href="#cli-reference">CLI</a> &nbsp;·&nbsp;
-  <a href="#architecture">Architecture</a> &nbsp;·&nbsp;
-  <a href="#documentation">Docs</a>
+  <a href="#-why-skilldock">Why SkillDock</a> &nbsp;·&nbsp;
+  <a href="#-live-demos">Demos</a> &nbsp;·&nbsp;
+  <a href="#-installation">Install</a> &nbsp;·&nbsp;
+  <a href="#-desktop-app-guide">Desktop Guide</a> &nbsp;·&nbsp;
+  <a href="#-complete-cli-usage">CLI Guide</a> &nbsp;·&nbsp;
+  <a href="#-39-built-in-agents">39 Agents</a> &nbsp;·&nbsp;
+  <a href="#-architecture--docs">Architecture</a>
 </sub>
 
 </div>
 
 <br/>
 
-> **In one sentence**: A local-first control plane to **inventory, diagnose, adapt, sync, test, and govern** AI Skills and MCP configurations across all your coding agents—available as a **macOS Desktop App**, a **cross-platform CLI**, and a **stdio MCP Diagnostic Server**.
-
-<br/>
-
-## Interface Preview
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/preview-dark.svg">
-  <img alt="SkillDock Desktop Interface Preview" src="assets/preview-light.svg" width="100%">
-</picture>
+> 🧭 **In one sentence**: A local-first control plane for all your AI **Skills & MCP configurations**—built to **inventory, diagnose, adapt, sanitize-sync, regression-test, and govern** across **39 built-in coding agents**, shipped as a **macOS Desktop App**, a **cross-platform CLI**, and a **stdio MCP Diagnostic Server**.
 
 <br/>
 
@@ -49,73 +40,92 @@
   <img alt="" src="assets/divider-light.svg" width="100%">
 </picture>
 
-## Capabilities
+## ✨ Why SkillDock?
+
+Using Codex, Claude Code, Cursor, Gemini CLI, OpenCode, and Windsurf side-by-side quickly turns Skills and MCP configs into an unmanageable maze. **SkillDock replaces fragile manual copying with a verifiable, reversible workflow:**
+
+| Everyday Pain Point | ❌ Manual Copy-Paste | ✅ With SkillDock |
+|---|---|---|
+| **📂 Scattered Directories** | Hidden across `~/.claude`, `~/.codex`, `~/.agents`, and project folders | **Auto-inventories 39 agents**—maps entry paths, real files, symlinks & duplicate variants |
+| **🔀 Silent Incompatibility** | Frontmatter or dependencies break quietly when moving across agents | **Capability profiles + 132 rules** flag unsupported fields & generate adapted copies |
+| **🧠 Context Bloat & Trigger Wars** | Too many skills eat context budget and hijack each other's triggers | **Per-agent token budget meters**, overlap clustering & **exclusive task group switching** |
+| **🧪 Blind Edits** | No easy way to verify whether a skill still triggers or executes safely | **3-layer Test Center** (Static → Load → Positive/Negative/Boundary/Exec) with auto-stale flags |
+| **🔐 Leaky, Fragmented MCP** | Copying JSON / TOML / YAML by hand breaks comments & leaks API keys | **Comment-preserving cross-format sync**, `${ENV_VAR}` sanitization & port reassignment |
+| **🧯 Irreversible Mistakes** | Unlinking a shared folder accidentally deletes the source file | **Preview-first (Dry-Run) by default** (`--apply` to write) + atomic snapshot rollback |
+| **🏢 Team Drift & Governance** | No lockfile, no emergency yank, no CI checks | **Private Git registries + SHA-256 lock + `policy.yaml` + `0o600` audit + SARIF CI gate** |
+
+### 🏆 Six Core Advantages
 
 <table>
   <tr>
     <td width="50%" valign="top">
-      <p><code>01</code> &nbsp;<strong>Unified Inventory &amp; Safe Distribution</strong></p>
-      <p>Scans user-level, project-level, and shared <code>~/.agents/skills/</code> directories; resolves symlinks, duplicate variants, and broken links with cross-agent copy, link, and format adaptation.</p>
+      <p>🎯 <code>01</code> &nbsp;<strong>Zero-Migration Onboarding</strong></p>
+      <p>Start directly from your existing setup. Automatically discovers <strong>39 global &amp; regional AI agents</strong> plus <code>~/.agents/skills/</code>, clearly distinguishing symlink unlinking from deleting source files.</p>
     </td>
     <td width="50%" valign="top">
-      <p><code>02</code> &nbsp;<strong>Health Diagnostics &amp; Assisted Fixes</strong></p>
-      <p>Detects malformed frontmatter, missing dependencies, hardcoded secrets/paths, risky scripts, and prompt injection patterns—with previewed auto-fixes and one-click rollback.</p>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <p><code>03</code> &nbsp;<strong>Context Budget &amp; Overlap Control</strong></p>
-      <p>Estimates description, metadata, and body token footprint against agent truncation limits; clusters overlapping skills and enables on-demand task group switching.</p>
-    </td>
-    <td width="50%" valign="top">
-      <p><code>04</code> &nbsp;<strong>3-Layer Test &amp; Regression Center</strong></p>
-      <p>Generates positive, negative, boundary, and isolated execution test suites per agent; automatically marks historical verifications stale whenever skill files change.</p>
+      <p>🛡️ <code>02</code> &nbsp;<strong>Safety-by-Default Guardrails</strong></p>
+      <p>Every mutating operation dry-runs first and writes only with <code>--apply</code> or explicit confirmation. Atomic snapshots support single-op, full group-switch, and per-agent rollback.</p>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <p><code>05</code> &nbsp;<strong>Tamper Lock &amp; Sanitized MCP Sync</strong></p>
-      <p>Locks directory trees with SHA-256 drift detection; inventories JSON / TOML / YAML MCP configs, strips plaintext secrets to <code>${ENV_VAR}</code>, and resolves port conflicts.</p>
+      <p>🧪 <code>03</code> &nbsp;<strong>3-Layer Verification &amp; Regression</strong></p>
+      <p>Backed by <strong>14 categories / 132 compatibility rules</strong>. Verifies static spec, agent loading, and isolated execution—automatically marking stale verdicts whenever files change.</p>
     </td>
     <td width="50%" valign="top">
-      <p><code>06</code> &nbsp;<strong>Team Registry &amp; CI Gate</strong></p>
-      <p>Private Git skill registries, committable <code>manifest</code>/<code>lock</code> alignment, <code>deprecated</code>/<code>yanked</code> alerts, <code>policy.yaml</code> enforcement, <code>0o600</code> audit logs, and Markdown / SARIF CI gates.</p>
+      <p>⚡ <code>04</code> &nbsp;<strong>Context Budget &amp; Overlap Control</strong></p>
+      <p>Measures description, metadata, and body footprint against per-agent truncation caps, clusters overlapping skills, and switches curated task groups on demand.</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <p>🔌 <code>05</code> &nbsp;<strong>Unified Skill + Sanitized MCP</strong></p>
+      <p>Syncs JSON / TOML / YAML MCP configs while keeping comments, strips plaintext secrets to <code>${ENV_VAR}</code>, and exposes <code>skilldock mcp-serve</code> so agents can self-diagnose.</p>
+    </td>
+    <td width="50%" valign="top">
+      <p>🧱 <code>06</code> &nbsp;<strong>Local-First &amp; Portable Core</strong></p>
+      <p>No cloud lock-in. <code>DockCore</code> depends only on Foundation + Yams (macOS &amp; Linux CI-verified), zero-build Web-standard UI, plus private Git registry &amp; CI/CD governance.</p>
     </td>
   </tr>
 </table>
 
 <br/>
 
-| Safety Principle | Guarantee |
-|---|---|
-| **Preview First** | All mutating commands dry-run by default; disk writes only happen when `--apply` is explicitly passed |
-| **Atomic Rollback** | Snapshots are captured before every write—supporting single-op, group-switch, and per-agent rollback |
-| **Secret Sanitization** | Plaintext tokens are stripped to `${ENV_VAR}` across MCP syncs, `0o600` audit logs, and MCP server output |
-
-<br/>
-
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/divider-dark.svg">
   <img alt="" src="assets/divider-light.svg" width="100%">
 </picture>
 
-## Supported Agents
+## 🎬 Live Demos
 
-Ships with **39 built-in presets** (17 global + 22 regional ecosystem tools) plus custom directory registration via `skilldock agent-add`.
+### 🖥️ Desktop App Workflow
+
+> Four core flows in one loop: **Compatibility Matrix** → **Dry-Run Preview & Atomic Rollback** → **Context Budget & Exclusive Group Switch** → **Sanitized MCP Sync & 3-Layer Regression Tests**.
+
+<p align="center">
+  <img alt="SkillDock Desktop Animated Demo" src="assets/demo-desktop.gif" width="100%">
+</p>
 
 <details>
-<summary>View all 39 built-in Agent presets</summary>
+<summary>🖼️ View Hi-DPI Static UI Preview (Adaptive GitHub Light / Dark Mode)</summary>
 
 <br/>
 
-| Category | Built-in Presets |
-|---|---|
-| **Core Defaults (2)** | `Codex` · `Claude Code` |
-| **Global (15)** | `Cursor` · `Gemini CLI` · `OpenCode` · `Roo Code` · `GitHub Copilot` · `Windsurf` · `Kiro` · `Amp` · `Cline` · `Kilo Code` · `Aider` · `Continue` · `Goose` · `Zencoder` · `LM Studio` |
-| **China Ecosystem (22)** | `WorkBuddy` · `WorkBuddy AI` · `CodeBuddy` · `DeepSeek Harness (dsh)` · `DeepSeek CLI` · `Qwen Code` · `Trae CN` · `Trae` · `Qoder CN` · `Qoder` · `QoderWork` · `MarsCode` · `Lingma` · `Comate` · `iFlow` · `Kimi Code` · `ZCode` · `MiniMax` · `CatPaw` · `JoyCode` · `OpenClaw` · `CC Switch` |
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/preview-dark.svg">
+  <img alt="SkillDock Desktop Static Preview" src="assets/preview-light.svg" width="100%">
+</picture>
 
 </details>
 
+### ⌨️ CLI Workflow
+
+> End-to-end terminal loop: `scan` → dry-run `link` → `--apply` with snapshot → sanitized `mcp-sync` → strict `ci-gate`.
+
+<p align="center">
+  <img alt="SkillDock CLI Animated Demo" src="assets/demo-cli.gif" width="100%">
+</p>
+
 <br/>
 
 <picture>
@@ -123,17 +133,17 @@ Ships with **39 built-in presets** (17 global + 22 regional ecosystem tools) plu
   <img alt="" src="assets/divider-light.svg" width="100%">
 </picture>
 
-## Quick Start
+## 🚀 Installation
 
-### Requirements
+### 💻 System Requirements
 
-| Platform | Support | Toolchain |
+| Platform | Deliverables | Toolchain |
 |---|---|---|
-| **macOS 13+** | Desktop App (`/Applications/SkillDock.app`) + CLI (`skilldock`) | Xcode 15+ or Swift 5.9+ CLI Tools |
-| **Linux** | Core library `DockCore` + CLI (`skilldock`) | Swift 5.9+ / 6.0 |
-| **Windows** | Planned (portable core abstractions live in `Platform.swift`) | — |
+| **🍎 macOS 13+** | Desktop App (`/Applications/SkillDock.app`) + CLI (`skilldock`) | Xcode 15+ or Swift 5.9+ CLI Tools |
+| **🐧 Linux** | Core library `DockCore` + CLI (`skilldock`) | Swift 5.9+ / 6.0 |
+| **🪟 Windows** | Planned (platform abstractions live in `Platform.swift`) | — |
 
-### Build & Install (macOS)
+### 1️⃣ Build Desktop App + CLI (macOS)
 
 ```bash
 git clone https://github.com/fjdaj0419/SkillDock.git
@@ -141,17 +151,166 @@ cd SkillDock
 bash build.sh
 ```
 
-This fetches and verifies `Yams 6.1.0`, builds, bundles, and ad-hoc signs:
+Produces `/Applications/SkillDock.app` and `dist/skilldock` (fetches & verifies `Yams 6.1.0` automatically).
 
-- `/Applications/SkillDock.app` — Desktop application
-- `dist/skilldock` — Standalone CLI binary
+```bash
+# Optional: expose skilldock globally
+sudo ln -sf "$(pwd)/dist/skilldock" /usr/local/bin/skilldock
+skilldock --version
+```
 
-### CLI-Only Build & Tests (macOS / Linux)
+### 2️⃣ CLI-Only Build & Tests (macOS / Linux)
 
 ```bash
 bash Tools/prepare.sh
 swift build -c release
 swift test
+```
+
+> 💡 **Sandbox tip**: Set `SKILLDOCK_HOME=/tmp/skilldock-sandbox` to run isolated experiments or automated tests without touching your real local configs.
+
+<br/>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/divider-dark.svg">
+  <img alt="" src="assets/divider-light.svg" width="100%">
+</picture>
+
+## 🖥️ Desktop App Guide
+
+Launch `/Applications/SkillDock.app` (supports **EN / 中文 toggle**, **Light / Dark theme**, and `⌘K` Command Palette):
+
+1. **🔍 Inventory & Drag-and-Drop Import**: Scans all detected agents and `~/.agents/skills/` on launch; drop any Skill folder or `SKILL.md` into the window for previewed import.
+2. **🧩 Compatibility Matrix & Adaptation**: Inspect per-agent verification badges (`Static`, `Loaded`, `Tests Passed`, `Unverified`), diff duplicate variants, and generate adapted copies for unsupported frontmatter fields.
+3. **🩺 Health Diagnostics & Assisted Fix**: Review broken symlinks, missing runtime dependencies, hardcoded secrets/paths, and script risks—apply previewed fixes with one-click rollback.
+4. **📊 Context Budget & Task Groups**: Track per-agent token budgets, spot overlapping trigger clusters, and switch curated task groups exclusively to reclaim context.
+5. **🔌 Unified MCP & Sanitized Sync**: Audit JSON / TOML / YAML MCP configs, replace plaintext secrets with `${ENV_VAR}`, auto-reassign conflicting ports, and roll back per agent.
+6. **🧪 3-Layer Test Center & SHA-256 Locks**: Generate positive/negative/boundary/execution test suites, lock directory trees with SHA-256, and detect drift instantly.
+7. **🏢 Team Governance & Snapshots**: Subscribe to private Git skill registries, align via `manifest`/`lock`, enforce `policy.yaml`, and inspect the bottom-right dot-matrix pixel companion for live health status.
+
+<br/>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/divider-dark.svg">
+  <img alt="" src="assets/divider-light.svg" width="100%">
+</picture>
+
+## ⌨️ Complete CLI Usage
+
+### ⚙️ Global Flags
+
+| Flag | Purpose |
+|---|---|
+| `--project <dir>` | Include project-level skills, manifests, and lockfiles |
+| `--apply` | Commit changes to disk (without it, mutating commands only preview) |
+| `--json` | Emit structured JSON for scripting and pipelines |
+| `--strict` | Exit non-zero on failures (`verify`, `policy-check`, `test-run`, `ci-gate`) |
+
+### 🔍 1. Inventory, Diagnostics & Compatibility
+
+```bash
+skilldock scan                          # Inventory skills, symlinks & duplicate variants
+skilldock scan --project ./my-app       # Include project-scoped skills
+skilldock check                         # Static format, dependency, secret & security checks
+skilldock matrix                        # 3-layer cross-agent compatibility matrix
+skilldock agents                        # List discovered & enabled agents
+skilldock show <name-or-path>           # Inspect sources, dependencies, budget & evidence
+skilldock conflicts                     # Trigger overlap & rule conflict analysis
+skilldock capabilities                  # View built-in platform capability database (alias: caps)
+```
+
+### 🔗 2. Distribution, Adaptation, Fixes & Rollback
+
+```bash
+skilldock link code-review --to claude           # Dry-run preview
+skilldock link code-review --to claude --apply   # Atomic apply + snapshot
+skilldock adapt my-skill --to codex --apply      # Generate adapted copy for target agent
+skilldock fix ~/.claude/skills/broken --apply    # Fix frontmatter, naming & script permissions
+skilldock relink <dead-symlink> --to <source-dir> --apply
+skilldock fix-license <entry> --to MIT --apply
+skilldock disable <entry> --apply                # Disable entry without deleting source
+skilldock unlink <entry> --apply                 # Remove symlink only
+skilldock history                                # List operation snapshots
+skilldock restore <snapshot-id>                  # Roll back a snapshot
+```
+
+### 📊 3. Context Budget, Overlap & Task Groups
+
+```bash
+skilldock budget [--agent cursor]                # Estimate token footprint & truncation risks
+skilldock overlap                                # Cluster competing/overlapping skills
+skilldock group-suggest                          # Auto-suggest context-efficient groups
+skilldock group-save "Backend" --skills code-review,sql-audit --scope project
+skilldock group-activate <group-id> --to claude --exclusive --apply
+skilldock group-history && skilldock group-rollback <id>
+```
+
+### 🔌 4. MCP Audit, Sanitized Sync & MCP Diagnostic Server
+
+```bash
+skilldock mcp                                    # Audit JSON / TOML / YAML MCP configs
+skilldock mcp-probe --timeout 3                  # Non-destructive connectivity probe
+skilldock mcp-sync github --from cursor --to codex,claude --apply
+skilldock mcp-sanitize github --agent cursor --apply
+skilldock mcp-reassign-port local-db --agent codex --apply
+skilldock mcp-snippet github --to codex
+skilldock mcp-history && skilldock mcp-rollback <id>
+```
+
+<details>
+<summary>🤖 Connect SkillDock as an MCP Server inside Claude Code / Cursor / Codex</summary>
+
+```json
+{
+  "mcpServers": {
+    "skilldock": {
+      "command": "/usr/local/bin/skilldock",
+      "args": ["mcp-serve", "--read-only"]
+    }
+  }
+}
+```
+
+Exposes **10 sanitized diagnostic tools** and **4 read-only resources** over stdio JSON-RPC 2.0 (`--read-only` blocks all script execution tools).
+
+</details>
+
+### 🧪 5. Test Center & 🔒 6. SHA-256 Version Locks
+
+```bash
+skilldock test-init code-review                  # Generate positive/negative/boundary/exec suite
+skilldock test-list                              # View suites & stale flags
+skilldock test-run --all --strict                # Run loading & isolated regression tests
+
+skilldock lock                                   # Lock SHA-256 fingerprints for all skills
+skilldock verify --strict                        # Detect drift or missing files
+skilldock lock-diff code-review                  # Inspect changes since last lock
+skilldock unlock code-review                     # Unlock one skill (--all clears lockfile)
+```
+
+### 🏢 7. Team Private Registries, Policy, Audit & 🚦 8. CI Gate
+
+```bash
+# Team Registry Maintenance
+skilldock registry-init ./team-skills --name "Engineering Skills"
+skilldock registry-build ./team-skills --write
+skilldock registry-status-set ./team-skills old-skill --status yanked --replacement new-skill
+
+# Developer Sync & Lock Alignment
+skilldock remote-add team git@github.com:org/team-skills.git --branch main
+skilldock remote-sync
+skilldock pull --all --remote team --apply
+skilldock manifest-init --project ./my-app
+skilldock sync-lock --project ./my-app --apply
+
+# Policy, Audit & CI Gate
+skilldock policy-init && skilldock policy-check --strict
+skilldock audit 30
+skilldock ci-gate --strict --format markdown
+skilldock ci-gate --strict --format sarif > skilldock.sarif
+
+# Custom Agents
+skilldock agent-add "My Agent" --path ~/.my-agent/skills --project-path .my-agent/skills --shared
 ```
 
 <br/>
@@ -161,49 +320,18 @@ swift test
   <img alt="" src="assets/divider-light.svg" width="100%">
 </picture>
 
-## CLI Reference
-
-Every mutating command previews changes by default; append `--apply` to commit. Pass `--project <dir>` for project scope and `--json` for structured scripting output.
-
-```bash
-# Inventory & Diagnostics
-./dist/skilldock scan                               # Inventory skills, symlinks & shared sources
-./dist/skilldock check                              # Run format, dependency & security checks
-./dist/skilldock matrix                             # Inspect 3-layer cross-agent compatibility matrix
-./dist/skilldock budget                             # Estimate context footprint & truncation risk
-./dist/skilldock overlap                            # Detect overlapping skills & trigger competition
-
-# Safe Distribution & Rollback
-./dist/skilldock link <source> --to <target>
-./dist/skilldock link <source> --to <target> --apply
-./dist/skilldock history                            # View operation snapshots
-./dist/skilldock restore <id>                       # Roll back a snapshot
-```
+## 🌐 39 Built-in Agents
 
 <details>
-<summary>View MCP, Test Center, Groups &amp; Team Governance commands</summary>
+<summary>📂 View all 39 built-in Agent presets (17 Global + 22 China Ecosystem)</summary>
 
-```bash
-# MCP Inventory, Sanitized Sync & Diagnostic Server
-./dist/skilldock mcp                                # Audit MCP configs, secrets & port conflicts
-./dist/skilldock mcp-probe                          # Non-destructive connectivity probe
-./dist/skilldock mcp-sync <server> --from <src> --to <dst,...> [--apply]
-./dist/skilldock mcp-sanitize <server> --agent <agent> [--apply]
-./dist/skilldock mcp-serve --read-only              # Expose read-only stdio JSON-RPC 2.0 MCP server
+<br/>
 
-# Task Groups & Regression Testing
-./dist/skilldock group-suggest                      # Suggest context-aware skill groups
-./dist/skilldock group-activate <group-id> --to <target> --exclusive [--apply]
-./dist/skilldock test-init <skill>                  # Generate positive/negative/boundary/exec suite
-./dist/skilldock test-run --all                     # Execute loading & isolated regression tests
-
-# Lockfiles, Private Registries & CI Gate
-./dist/skilldock lock                               # Lock SHA-256 directory fingerprints
-./dist/skilldock verify --strict                    # Verify integrity & drift
-./dist/skilldock sync-lock [--apply]                # Align team skills from manifest/lock
-./dist/skilldock ci-gate --strict --format sarif    # Run CI gate with Markdown / SARIF output
-./dist/skilldock --help                             # Show full command list
-```
+| Category | Presets |
+|---|---|
+| **⭐ Core Defaults (2)** | `Codex` · `Claude Code` |
+| **🌍 Global (15)** | `Cursor` · `Gemini CLI` · `OpenCode` · `Roo Code` · `GitHub Copilot` · `Windsurf` · `Kiro` · `Amp` · `Cline` · `Kilo Code` · `Aider` · `Continue` · `Goose` · `Zencoder` · `LM Studio` |
+| **🇨🇳 China Ecosystem (22)** | `WorkBuddy` · `WorkBuddy AI` · `CodeBuddy` · `DeepSeek Harness (dsh)` · `DeepSeek CLI` · `Qwen Code` · `Trae CN` · `Trae` · `Qoder CN` · `Qoder` · `QoderWork` · `MarsCode` · `Lingma` · `Comate` · `iFlow` · `Kimi Code` · `ZCode` · `MiniMax` · `CatPaw` · `JoyCode` · `OpenClaw` · `CC Switch` |
 
 </details>
 
@@ -214,7 +342,7 @@ Every mutating command previews changes by default; append `--apply` to commit. 
   <img alt="" src="assets/divider-light.svg" width="100%">
 </picture>
 
-## Architecture
+## 📐 Architecture & Docs
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/architecture-dark.svg">
@@ -225,33 +353,20 @@ Every mutating command previews changes by default; append `--apply` to commit. 
 
 | Directory | Responsibility | Portability |
 |---|---|---|
-| `Sources/DockCore/` | Scanning, diagnostics, adaptation, budget, MCP sync, tests, policy & CI engine | Cross-platform (Foundation, Yams, C stdlib only) |
-| `Sources/Desktop/` | macOS native shell (AppKit + WebKit Bridge) | macOS only |
-| `Sources/CLI/` | Cross-platform CLI entry point | macOS / Linux |
-| `Interface/` | Zero-build desktop UI (standard HTML / CSS / JS) | Web standard |
-| `Tests/DockTests/` | Core logic, portable SHA-256 & runner unit tests | Cross-platform |
-| `Tools/` | Dependency fetcher, icon generator & packaging metadata | Build tooling |
-| `docs/` | Interactive HTML guide, positioning doc & 132-item checklist | Documentation |
+| `Sources/DockCore/` | Scanning, diagnostics, adaptation, budget, MCP sync, tests, policy & CI engine | ✅ Cross-platform (Foundation, Yams, C stdlib) |
+| `Sources/Desktop/` | macOS native shell (AppKit + WebKit Bridge) | 🍎 macOS only |
+| `Sources/CLI/` | Cross-platform CLI entry point | ✅ macOS / Linux |
+| `Interface/` | Zero-build desktop UI (standard HTML / CSS / JS) | ✅ Web standard |
+| `Tests/DockTests/` | Core logic, portable SHA-256 & runner unit tests | ✅ Cross-platform |
+| `Tools/` & `docs/` | Build scripts, icon generator, interactive guide & design specs | 🛠️ / 📚 |
+
+### 📚 Documentation & Community
+
+- 🎮 [Interactive Guide (ZH)](docs/SkillDock-使用指南.html) · 🗺️ [Positioning & Roadmap (ZH)](docs/SkillDock%20项目定位.md) · 📋 [132-Rule Limits Checklist (ZH)](docs/多个%20Agent%20共用%20Skill%20限制清单.md)
+- 📏 [Engineering Guidelines (CODEBUDDY.md)](CODEBUDDY.md) · 📝 [Changelog](CHANGELOG.md) · 🤝 [Contributing](CONTRIBUTING.md) · 🔐 [Security](SECURITY.md)
 
 <br/>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/divider-dark.svg">
-  <img alt="" src="assets/divider-light.svg" width="100%">
-</picture>
-
-## Documentation
-
-| Document | Description |
-|---|---|
-| [Interactive Guide (ZH)](docs/SkillDock-使用指南.html) | Offline single-page walkthrough of SkillDock 4.0 workflows |
-| [Positioning & Roadmap (ZH)](docs/SkillDock%20项目定位.md) | Architecture decisions, V1–V4 milestones & acceptance criteria |
-| [Cross-Agent Limits Checklist (ZH)](docs/多个%20Agent%20共用%20Skill%20限制清单.md) | 14 categories, 132 cross-platform compatibility rules |
-| [Engineering Guidelines (CODEBUDDY.md)](CODEBUDDY.md) | Layer boundaries, portability guardrails & CI checks |
-| [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) | Releases, PR workflow & vulnerability reporting |
-
-<br/>
-
-## License
+## 📄 License
 
 Released under the [MIT License](LICENSE). Free to use, modify, and distribute commercially with attribution; provided "as is" without warranty.
