@@ -6,11 +6,6 @@ on:
   pull_request:
   workflow_dispatch:
 
-# Cancel superseded runs on the same branch to avoid wasting minutes.
-concurrency:
-  group: ci-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
   # Full macOS gate: desktop shell + DockCore + CLI + unit test suite.
   macos:
