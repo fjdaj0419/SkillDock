@@ -15,12 +15,9 @@ jobs:
   # Full macOS gate: desktop shell + DockCore + CLI + unit test suite.
   macos:
     name: macOS · build + test
-    runs-on: macos-14
+    runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
-
-      - name: Select Xcode
-        run: sudo xcode-select -switch /Applications/Xcode_15.4.app
 
       - name: Show toolchain
         run: swift --version
@@ -57,7 +54,7 @@ jobs:
   # Windows native build guard: verifies DockCore + skilldock.exe compile and run on Windows.
   windows:
     name: Windows · core + CLI build
-    runs-on: windows-latest
+    runs-on: windows-2022
     steps:
       - uses: actions/checkout@v4
 
