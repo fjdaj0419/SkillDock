@@ -100,6 +100,7 @@ jobs:
         with:
           swift-version: swift-6.0.3-release
           swift-build: 6.0.3-RELEASE
+          update-sdk-modules: true
 
       - name: Build and Bundle Windows Release
         shell: pwsh

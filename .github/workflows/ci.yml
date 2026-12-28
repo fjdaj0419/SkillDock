@@ -63,6 +63,7 @@ jobs:
         with:
           swift-version: swift-6.0.3-release
           swift-build: 6.0.3-RELEASE
+          update-sdk-modules: true
 
       - name: Show toolchain
         run: swift --version
