@@ -15,7 +15,7 @@ jobs:
   # Full macOS gate: desktop shell + DockCore + CLI + unit test suite.
   macos:
     name: macOS · build + test
-    runs-on: macos-15
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
 
