@@ -1,9 +1,4 @@
 import Foundation
-#if canImport(Darwin)
-import Darwin
-#elseif canImport(Glibc)
-import Glibc
-#endif
 
 // Every child process SkillDock starts (git, runtime version probes, skill
 // verification commands) goes through here.
@@ -106,7 +101,7 @@ enum ProcessRunner {
             if process.isRunning { process.terminate() }
             if exited.wait(timeout: .now() + 2) == .timedOut {
                 // SIGTERM was ignored; do not leave the child behind.
-                if process.isRunning { kill(process.processIdentifier, SIGKILL) }
+                Platform.terminateForcefully(process)
                 _ = exited.wait(timeout: .now() + 2)
             }
         }
@@ -133,25 +128,13 @@ private final class OutputBox {
     init(limit: Int) { self.limit = limit }
 
     func drain(_ handle: FileHandle) {
-        // FileHandle.read(upToCount:) loops until the requested count or EOF on
-        // Darwin, which hangs when a grandchild keeps the pipe open. POSIX read
-        // returns whatever is already buffered, so output is delivered promptly.
-        let fd = handle.fileDescriptor
-        var buffer = [UInt8](repeating: 0, count: 16 * 1024)
-        while true {
-            let count = buffer.withUnsafeMutableBytes { read(fd, $0.baseAddress, $0.count) }
-            if count < 0 {
-                if errno == EINTR { continue }
-                break
-            }
-            if count == 0 { break }
+        Platform.drainHandle(handle) { buffer, count in
             lock.lock()
             if data.count < limit {
-                data.append(buffer, count: min(Int(count), limit - data.count))
+                data.append(buffer, count: min(count, limit - data.count))
             }
             lock.unlock()
         }
-        try? handle.close()
     }
 
     var text: String {

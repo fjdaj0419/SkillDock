@@ -1,9 +1,4 @@
 import Foundation
-#if canImport(Darwin)
-import Darwin
-#elseif canImport(Glibc)
-import Glibc
-#endif
 
 public struct Request: Codable, Equatable {
     public var action: String
@@ -367,11 +362,13 @@ extension Dock {
 
     public func apply(_ plan: Plan) throws -> Record {
         try fm.createDirectory(at: transactions, withIntermediateDirectories: true,
-                               attributes: [.posixPermissions: 0o700])
-        let fd = open(store.appendingPathComponent("changes.lock").path, O_RDWR | O_CREAT | O_NOFOLLOW, 0o600)
-        guard fd != -1 else { throw DockError("无法打开记录目录，\(store.path)") }
-        defer { close(fd) }
-        guard flock(fd, LOCK_EX | LOCK_NB) == 0 else { throw DockError("还有一次变更正在进行，请稍后重试。") }
+                               attributes: Platform.privateDirAttributes)
+        return try Platform.withExclusiveFileLock(
+            at: store.appendingPathComponent("changes.lock"),
+            nonBlocking: true,
+            openErrorMessage: "无法打开记录目录，\(store.path)",
+            busyMessage: "还有一次变更正在进行，请稍后重试。"
+        ) {
         guard try preview(plan.request) == plan else { throw DockError("来源或目标已变化，请重新预览。") }
 
         let restoring = plan.request.action == "restore"
@@ -449,6 +446,7 @@ extension Dock {
                         afterRevision: plan.next)
             throw DockError(record.message)
         }
+        }
     }
 }
 
@@ -471,55 +469,22 @@ extension Dock {
                 for (rel, data) in transform.fileOverrides {
                     try data.write(to: staged.appendingPathComponent(rel), options: .atomic)
                 }
+                #if !os(Windows)
                 for rel in transform.chmodRelativePaths {
                     let scriptURL = staged.appendingPathComponent(rel)
                     let attrs = try fm.attributesOfItem(atPath: scriptURL.path)
                     let mode = (attrs[.posixPermissions] as? NSNumber)?.intValue ?? 0o644
                     try fm.setAttributes([.posixPermissions: mode | 0o111], ofItemAtPath: scriptURL.path)
                 }
+                #endif
             }
         }
         guard try revision(of: staged) == plan.next, try revision(of: target) == plan.previous,
               parent.real.path == parent.path else { throw DockError("准备期间目标或来源发生变化。") }
-        func commit(_ from: URL, _ to: URL, _ flags: Int32) throws {
-            #if canImport(Darwin)
-            guard renamex_np(from.path, to.path, UInt32(flags)) == 0 else {
-                throw DockError("切换文件失败，\(String(cString: strerror(errno)))")
-            }
-            #else
-            if flags == 1 { // RENAME_EXCL equivalent check
-                guard !to.exists else { throw DockError("切换文件失败，目标已存在") }
-                guard rename(from.path, to.path) == 0 else {
-                    throw DockError("切换文件失败，\(String(cString: strerror(errno)))")
-                }
-            } else {
-                let tmpSwap = to.deletingLastPathComponent().appendingPathComponent(".skilldock-swap-" + UUID().uuidString)
-                guard rename(to.path, tmpSwap.path) == 0 else {
-                    throw DockError("切换文件失败，\(String(cString: strerror(errno)))")
-                }
-                if rename(from.path, to.path) != 0 {
-                    _ = rename(tmpSwap.path, to.path)
-                    throw DockError("切换文件失败，\(String(cString: strerror(errno)))")
-                }
-                if rename(tmpSwap.path, from.path) != 0 {
-                    _ = rename(to.path, from.path)
-                    _ = rename(tmpSwap.path, to.path)
-                    throw DockError("切换文件失败，\(String(cString: strerror(errno)))")
-                }
-            }
-            #endif
-        }
-        #if canImport(Darwin)
-        let exclFlag = Int32(RENAME_EXCL)
-        let swapFlag = Int32(RENAME_SWAP)
-        #else
-        let exclFlag: Int32 = 1
-        let swapFlag: Int32 = 2
-        #endif
         if plan.next == absent {
-            try commit(target, staged, exclFlag)
+            try Platform.atomicReplace(from: target, to: staged, exclusive: true)
         } else {
-            try commit(staged, target, plan.previous == absent ? exclFlag : swapFlag)
+            try Platform.atomicReplace(from: staged, to: target, exclusive: plan.previous == absent)
         }
         cleanup = false
         do {
@@ -532,9 +497,9 @@ extension Dock {
             }
             cleanup = true
         } catch {
-            if plan.next == absent { try commit(staged, target, exclFlag) }
-            else if plan.previous == absent { try commit(target, staged, exclFlag) }
-            else { try commit(staged, target, swapFlag) }
+            if plan.next == absent { try Platform.atomicReplace(from: staged, to: target, exclusive: true) }
+            else if plan.previous == absent { try Platform.atomicReplace(from: target, to: staged, exclusive: true) }
+            else { try Platform.atomicReplace(from: staged, to: target, exclusive: false) }
             cleanup = (try? revision(of: staged)) == plan.next
             throw error
         }

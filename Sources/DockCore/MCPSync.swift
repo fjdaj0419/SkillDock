@@ -1,10 +1,5 @@
 import Foundation
 import Yams
-#if canImport(Darwin)
-import Darwin
-#elseif canImport(Glibc)
-import Glibc
-#endif
 
 public struct MCPSnippet: Codable, Equatable {
     public let serverName: String
@@ -264,28 +259,9 @@ extension Dock {
     // MARK: - Free Local Port Allocation & MCP Port Reassignment
 
     public func findFreeLocalPort(startingFrom preferred: Int = 18080, avoiding used: Set<Int> = []) -> Int {
-        func isPortAvailable(_ port: Int) -> Bool {
-            var hints = addrinfo()
-            hints.ai_family = AF_INET
-            #if canImport(Glibc)
-            hints.ai_socktype = Int32(SOCK_STREAM.rawValue)
-            #else
-            hints.ai_socktype = SOCK_STREAM
-            #endif
-            var res: UnsafeMutablePointer<addrinfo>?
-            guard getaddrinfo("127.0.0.1", String(port), &hints, &res) == 0, let first = res else {
-                return false
-            }
-            defer { freeaddrinfo(res) }
-            let sock = socket(first.pointee.ai_family, first.pointee.ai_socktype, first.pointee.ai_protocol)
-            guard sock >= 0 else { return false }
-            defer { close(sock) }
-            return bind(sock, first.pointee.ai_addr, first.pointee.ai_addrlen) == 0
-        }
-
         let start = max(1025, min(60000, preferred))
         for p in start..<(start + 200) where !used.contains(p) {
-            if isPortAvailable(p) { return p }
+            if Platform.isLocalTCPPortAvailable(p) { return p }
         }
         return max(1025, start + 201)
     }
@@ -474,12 +450,13 @@ extension Dock {
     // MARK: - Public: Apply MCP Sync (Per-Agent Snapshot, Atomic Write & Zero-Secret Verify)
     public func applyMCPSync(_ plan: MCPSyncPlan) throws -> [MCPSyncRecord] {
         try fm.createDirectory(at: mcpSyncDir, withIntermediateDirectories: true,
-                               attributes: [.posixPermissions: 0o700])
-        let fd = open(store.appendingPathComponent("mcpsync.lock").path, O_RDWR | O_CREAT | O_NOFOLLOW, 0o600)
-        guard fd != -1 else { throw DockError("无法获取 MCP 同步锁。") }
-        defer { close(fd) }
-        guard flock(fd, LOCK_EX | LOCK_NB) == 0 else { throw DockError("另一项 MCP 同步正在进行，请稍后重试。") }
-
+                               attributes: Platform.privateDirAttributes)
+        return try Platform.withExclusiveFileLock(
+            at: store.appendingPathComponent("mcpsync.lock"),
+            nonBlocking: true,
+            openErrorMessage: "无法获取 MCP 同步锁。",
+            busyMessage: "另一项 MCP 同步正在进行，请稍后重试。"
+        ) {
         let allowSame = plan.targets.count == 1 && plan.targets[0].targetAgent == plan.request.sourceAgent && plan.request.targetScope == plan.request.sourceScope
         let fresh = try previewMCPSync(plan.request, allowSameTargetSanitize: allowSame)
         guard fresh == plan else {
@@ -579,17 +556,19 @@ extension Dock {
             }
         }
         return records
+        }
     }
 
     // MARK: - Public: Independent Per-Agent Rollback
     public func rollbackMCPSync(recordId: String) throws -> MCPSyncRecord {
         try fm.createDirectory(at: mcpSyncDir, withIntermediateDirectories: true,
-                               attributes: [.posixPermissions: 0o700])
-        let fd = open(store.appendingPathComponent("mcpsync.lock").path, O_RDWR | O_CREAT | O_NOFOLLOW, 0o600)
-        guard fd != -1 else { throw DockError("无法获取 MCP 同步锁。") }
-        defer { close(fd) }
-        guard flock(fd, LOCK_EX | LOCK_NB) == 0 else { throw DockError("另一项 MCP 同步正在进行，请稍后重试。") }
-
+                               attributes: Platform.privateDirAttributes)
+        return try Platform.withExclusiveFileLock(
+            at: store.appendingPathComponent("mcpsync.lock"),
+            nonBlocking: true,
+            openErrorMessage: "无法获取 MCP 同步锁。",
+            busyMessage: "另一项 MCP 同步正在进行，请稍后重试。"
+        ) {
         var rec = try fetchMCPSyncRecord(recordId)
         guard rec.state == "applied" else {
             throw DockError("该同步记录状态为「\(rec.state)」，无法重复回滚。")
@@ -624,6 +603,7 @@ extension Dock {
         recordAudit(action: "mcp.rollback", target: "\(rec.serverName)@\(rec.targetAgent)", outcome: "ok",
                     detail: rec.message, beforeRevision: rec.afterHash, afterRevision: rec.beforeHash)
         return rec
+        }
     }
 
     // MARK: - Format Renderers & Non-Destructive Mergers

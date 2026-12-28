@@ -1,8 +1,6 @@
 import Foundation
-#if canImport(Darwin)
-import Darwin
-#elseif canImport(Glibc)
-import Glibc
+#if canImport(FoundationNetworking)
+import FoundationNetworking
 #endif
 
 extension Dock {
@@ -34,11 +32,13 @@ extension Dock {
                 ? "SKILLDOCK_AUDIT_TOKEN" : config.authEnvVar.trimmingCharacters(in: .whitespacesAndNewlines),
             includeOutcomes: config.includeOutcomes.isEmpty ? ["ok", "blocked", "failed"] : config.includeOutcomes
         )
-        try fm.createDirectory(at: store, withIntermediateDirectories: true, attributes: [.posixPermissions: 0o700])
+        try fm.createDirectory(at: store, withIntermediateDirectories: true, attributes: Platform.privateDirAttributes)
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes]
         try encoder.encode(cleaned).write(to: auditConfigURL, options: .atomic)
-        try? fm.setAttributes([.posixPermissions: 0o600], ofItemAtPath: auditConfigURL.path)
+        if let attrs = Platform.privateFileAttributes {
+            try? fm.setAttributes(attrs, ofItemAtPath: auditConfigURL.path)
+        }
         return cleaned
     }
 
@@ -77,26 +77,13 @@ extension Dock {
 
         do {
             try fm.createDirectory(at: auditDir, withIntermediateDirectories: true,
-                                   attributes: [.posixPermissions: 0o700])
-            let fd = open(auditLogURL.path, O_WRONLY | O_CREAT | O_APPEND | O_NOFOLLOW, 0o600)
-            if fd != -1 {
-                defer { close(fd) }
-                _ = flock(fd, LOCK_EX)
-                let encoder = JSONEncoder()
-                encoder.dateEncodingStrategy = .iso8601
-                encoder.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]
-                var line = try encoder.encode(event)
-                line.append(0x0A)
-                line.withUnsafeBytes { raw in
-                    guard let base = raw.baseAddress else { return }
-                    var written = 0
-                    while written < raw.count {
-                        let n = write(fd, base.advanced(by: written), raw.count - written)
-                        if n <= 0 { break }
-                        written += n
-                    }
-                }
-            }
+                                   attributes: Platform.privateDirAttributes)
+            let encoder = JSONEncoder()
+            encoder.dateEncodingStrategy = .iso8601
+            encoder.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]
+            var line = try encoder.encode(event)
+            line.append(0x0A)
+            try Platform.appendLockedLine(line, to: auditLogURL)
         } catch {
             // Audit persistence must never break the primary user operation after it succeeded.
         }

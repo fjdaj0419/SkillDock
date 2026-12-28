@@ -131,7 +131,7 @@ function icon(key, size = 18) {
         cachedIcons.set(shapeKey, canvas.toDataURL());
     }
     const safeClass = /^[a-z0-9-]+$/.test(key) ? key : "agent";
-    return '<i aria-hidden="true" class="ico i-' + safeClass + '" style="width:' + size + 'px;height:' + size + 'px;-webkit-mask-image:url(' + cachedIcons.get(shapeKey) + ')"></i>';
+    return '<i aria-hidden="true" class="ico i-' + safeClass + '" style="width:' + size + 'px;height:' + size + 'px;-webkit-mask-image:url(' + cachedIcons.get(shapeKey) + ');mask-image:url(' + cachedIcons.get(shapeKey) + ')"></i>';
 }
 
 // Sharp architectural monochrome-cobalt sprites for skill rows (no cartoon pastels).

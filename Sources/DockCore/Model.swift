@@ -1,9 +1,4 @@
 import Foundation
-#if canImport(Darwin)
-import Darwin
-#elseif canImport(Glibc)
-import Glibc
-#endif
 
 public struct DockError: LocalizedError {
     public let errorDescription: String?
@@ -16,18 +11,7 @@ extension URL {
     // Foundation may shorten /private/tmp to /tmp while listing the same directory
     // with its full path. Resolve the existing prefix even for a new destination.
     var real: URL {
-        var cursor = absoluteURL
-        var suffix = [String]()
-        while cursor.path != "/" {
-            if let raw = realpath(cursor.path, nil) {
-                defer { free(raw) }
-                cursor = URL(fileURLWithPath: String(cString: raw))
-                break
-            }
-            suffix.append(cursor.lastPathComponent)
-            cursor.deleteLastPathComponent()
-        }
-        return suffix.reversed().reduce(cursor) { $0.appendingPathComponent($1) }
+        Platform.resolveRealPath(self)
     }
 
     public var entryURL: URL {
@@ -1083,7 +1067,7 @@ public struct Dock {
 
     public static var fmDefaultHome: URL {
         let env = ProcessInfo.processInfo.environment["SKILLDOCK_HOME"]
-        if let env, env.hasPrefix("/") { return URL(fileURLWithPath: env) }
+        if let env, Platform.isAbsolute(env) { return URL(fileURLWithPath: env) }
         return fm.homeDirectoryForCurrentUser
     }
 

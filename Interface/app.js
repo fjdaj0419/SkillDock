@@ -3,7 +3,41 @@
 const $ = selector => document.querySelector(selector);
 const esc = value => String(value ?? "").replace(/[&<>"']/g, c =>
     ({"&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"})[c]);
-const rpc = (op, params = {}) => window.webkit.messageHandlers.dock.postMessage({ op, ...params });
+const rpc = (op, params = {}) => {
+    if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.dock) {
+        return window.webkit.messageHandlers.dock.postMessage({ op, ...params });
+    }
+    if (op === "copyText" && navigator.clipboard && params.path) {
+        navigator.clipboard.writeText(String(params.path)).catch(() => {});
+    }
+    return fetch("/api/dock", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "X-SkillDock-Token": window.__SD_TOKEN__ || ""
+        },
+        body: JSON.stringify({ op, ...params })
+    }).then(async res => {
+        const payload = await res.json().catch(() => ({}));
+        if (!res.ok || payload.error) {
+            throw new Error(payload.error || ("请求失败 (" + res.status + ")"));
+        }
+        if ((op === "pickProject" || op === "pickSkill" || op === "pickAgentDir") && payload.result === "__PROMPT__") {
+            const label = op === "pickProject" ? "请输入项目目录的完整路径" :
+                (op === "pickAgentDir" ? "请输入该 Agent 的 Skills 目录路径" : "请输入包含 SKILL.md 的文件夹路径");
+            const entered = window.prompt(label, "");
+            if (!entered || !entered.trim()) return "";
+            const trimmed = entered.trim();
+            if (op === "pickProject") {
+                await rpc("selectProject", { path: trimmed });
+            } else if (op === "pickSkill") {
+                await rpc("registerImportPath", { path: trimmed });
+            }
+            return trimmed;
+        }
+        return payload.result;
+    });
+};
 const command = (action, value = "") => `data-do="${action}" data-value="${esc(value)}"`;
 const button = (text, action, value = "", style = "", symbol = "") =>
     `<button class="btn ${style}" ${command(action, value)}>${symbol ? icon(symbol, 15) : ""}${esc(text)}</button>`;

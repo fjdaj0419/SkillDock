@@ -9,7 +9,7 @@
 
 [![CI](https://img.shields.io/github/actions/workflow/status/fjdaj0419/SkillDock/ci.yml?branch=main&style=flat-square&label=CI&labelColor=0D2052&color=0044FF)](https://github.com/fjdaj0419/SkillDock/actions/workflows/ci.yml)
 ![Version](https://img.shields.io/badge/Version-4.0-0044FF?style=flat-square&labelColor=0D2052)
-![Platform](https://img.shields.io/badge/Platform-macOS%2013%2B%20%7C%20Linux-4E6288?style=flat-square&labelColor=0D2052)
+![Platform](https://img.shields.io/badge/Platform-macOS%2013%2B%20%7C%20Windows%20%7C%20Linux-4E6288?style=flat-square&labelColor=0D2052)
 ![Agents](https://img.shields.io/badge/Presets-39%20Agents-0044FF?style=flat-square&labelColor=0D2052)
 [![License](https://img.shields.io/badge/License-MIT-4E6288?style=flat-square&labelColor=0D2052)](LICENSE)
 
@@ -135,36 +135,40 @@ Using Codex, Claude Code, Cursor, Gemini CLI, OpenCode, and Windsurf side-by-sid
 
 ## 🚀 Installation
 
-### 💻 System Requirements
+### 💻 Platform Support
 
-| Platform | Deliverables | Toolchain |
+| Platform | Deliverables | Install |
 |---|---|---|
-| **🍎 macOS 13+** | Desktop App (`/Applications/SkillDock.app`) + CLI (`skilldock`) | Xcode 15+ or Swift 5.9+ CLI Tools |
-| **🐧 Linux** | Core library `DockCore` + CLI (`skilldock`) | Swift 5.9+ / 6.0 |
-| **🪟 Windows** | Planned (platform abstractions live in `Platform.swift`) | — |
+| **🍎 macOS 13+** (Apple Silicon & Intel) | Native Desktop App (`SkillDock.app`) + CLI (`skilldock`) | Download Universal zip from Releases, or `bash build.sh` |
+| **🪟 Windows 10/11** (x86_64) | Desktop UI (`SkillDock-UI.bat` / `skilldock ui`) + CLI (`skilldock.exe`) | Download standalone zip from Releases, or `.\build.ps1` |
+| **🐧 Linux** (x86_64) | Desktop UI (`skilldock ui`) + CLI (`skilldock`) | Download `tar.gz` from Releases, or `swift build -c release` |
 
-### 1️⃣ Build Desktop App + CLI (macOS)
+### 1️⃣ Download Prebuilt Binaries (Recommended)
+
+Grab the latest archive from [**GitHub Releases**](https://github.com/fjdaj0419/SkillDock/releases/latest) (verified with `SHA256SUMS.txt`):
+
+- **🍎 macOS (Universal)**: Download `SkillDock-*-macos-universal.zip` and drag `SkillDock.app` to `/Applications/`.
+  > ⚠️ Because the open-source build uses ad-hoc signing (not Apple-notarized), clear the quarantine attribute once if macOS Gatekeeper blocks first launch:
+  > ```bash
+  > xattr -cr /Applications/SkillDock.app
+  > ```
+- **🪟 Windows (Zero-Dependency Bundle)**: Download `SkillDock-*-windows-x86_64.zip` and extract the folder (keep DLLs and `Interface/` alongside `skilldock.exe`):
+  - **Desktop UI**: Double-click `SkillDock-UI.bat` (opens the full SkillDock interface in a dedicated Edge/Chrome app window on `127.0.0.1`)
+  - **CLI**: Run `.\skilldock.exe --help` in PowerShell / CMD (or add the folder to `PATH`)
+- **🐧 Linux**: Extract `SkillDock-*-linux-x86_64.tar.gz` and run `./skilldock --help` or `./skilldock ui`.
+
+### 2️⃣ Build from Source
 
 ```bash
-git clone https://github.com/fjdaj0419/SkillDock.git
-cd SkillDock
+# macOS (Desktop App + CLI)
+git clone https://github.com/fjdaj0419/SkillDock.git && cd SkillDock
 bash build.sh
-```
 
-Produces `/Applications/SkillDock.app` and `dist/skilldock` (fetches & verifies `Yams 6.1.0` automatically).
+# Windows PowerShell (Swift 6.0+)
+.\build.ps1
 
-```bash
-# Optional: expose skilldock globally
-sudo ln -sf "$(pwd)/dist/skilldock" /usr/local/bin/skilldock
-skilldock --version
-```
-
-### 2️⃣ CLI-Only Build & Tests (macOS / Linux)
-
-```bash
-bash Tools/prepare.sh
-swift build -c release
-swift test
+# Linux / CLI-Only & Unit Tests
+bash Tools/prepare.sh && swift build -c release && swift test
 ```
 
 > 💡 **Sandbox tip**: Set `SKILLDOCK_HOME=/tmp/skilldock-sandbox` to run isolated experiments or automated tests without touching your real local configs.
@@ -209,6 +213,7 @@ Launch `/Applications/SkillDock.app` (supports **EN / 中文 toggle**, **Light /
 ### 🔍 1. Inventory, Diagnostics & Compatibility
 
 ```bash
+skilldock ui                            # Launch local 127.0.0.1 Desktop UI (Windows / Linux / macOS)
 skilldock scan                          # Inventory skills, symlinks & duplicate variants
 skilldock scan --project ./my-app       # Include project-scoped skills
 skilldock check                         # Static format, dependency, secret & security checks

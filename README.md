@@ -9,7 +9,7 @@
 
 [![CI](https://img.shields.io/github/actions/workflow/status/fjdaj0419/SkillDock/ci.yml?branch=main&style=flat-square&label=CI&labelColor=0D2052&color=0044FF)](https://github.com/fjdaj0419/SkillDock/actions/workflows/ci.yml)
 ![Version](https://img.shields.io/badge/Version-4.0-0044FF?style=flat-square&labelColor=0D2052)
-![Platform](https://img.shields.io/badge/Platform-macOS%2013%2B%20%7C%20Linux-4E6288?style=flat-square&labelColor=0D2052)
+![Platform](https://img.shields.io/badge/Platform-macOS%2013%2B%20%7C%20Windows%20%7C%20Linux-4E6288?style=flat-square&labelColor=0D2052)
 ![Agents](https://img.shields.io/badge/Presets-39%20Agents-0044FF?style=flat-square&labelColor=0D2052)
 [![License](https://img.shields.io/badge/License-MIT-4E6288?style=flat-square&labelColor=0D2052)](LICENSE)
 
@@ -135,38 +135,55 @@
 
 ## 🚀 快速安装
 
-### 💻 系统要求
+### 💻 系统要求与支持矩阵
 
-| 平台 | 支持形态 | 环境依赖 |
+| 平台 | 支持形态 | 安装方式 |
 |---|---|---|
-| **🍎 macOS 13+** | 桌面 App（`/Applications/SkillDock.app`）+ 命令行（`skilldock`） | Xcode 15+ 或 Swift 5.9+ 命令行工具 |
-| **🐧 Linux** | 核心引擎 `DockCore` + 命令行 `skilldock` | Swift 5.9+ / 6.0 |
-| **🪟 Windows** | 尚未适配（平台路径与 Shell 抽象已收口至 `Platform.swift`） | — |
+| **🍎 macOS 13+**（M 芯片 & Intel） | 原生桌面 App（`SkillDock.app`）+ 命令行（`skilldock`） | GitHub Releases 下载 Universal 压缩包，或源码 `bash build.sh` |
+| **🪟 Windows 10/11**（x86_64） | 桌面图形界面（`SkillDock-UI.bat` / `skilldock ui`）+ 命令行（`skilldock.exe`） | GitHub Releases 下载免装环境压缩包，或源码 `.\build.ps1` |
+| **🐧 Linux**（x86_64） | 桌面图形界面（`skilldock ui`）+ 命令行（`skilldock`） | GitHub Releases 下载 `tar.gz`，或源码 `swift build -c release` |
 
-### 1️⃣ 一键构建桌面 App + CLI（macOS 推荐）
+### 1️⃣ 免编译直接下载（推荐，下载即用）
+
+前往 [**GitHub Releases**](https://github.com/fjdaj0419/SkillDock/releases/latest) 下载对应系统的预编译安装包（附带 `SHA256SUMS.txt` 校验）：
+
+- **🍎 macOS（Apple Silicon + Intel 通用包）**：下载 `SkillDock-*-macos-universal.zip` → 解压后将 `SkillDock.app` 拖入 `/Applications/`。
+  > ⚠️ 因使用开源临时签名（未经 Apple 付费公证），首次打开若提示“无法验证开发者 / 已损坏”，在终端执行一次放行命令即可：
+  > ```bash
+  > xattr -cr /Applications/SkillDock.app
+  > ```
+- **🪟 Windows（免装 Swift 运行时）**：下载 `SkillDock-*-windows-x86_64.zip` → 解压整个目录（保留同级 DLL 与 `Interface/`）→
+  - **桌面界面**：直接双击 `SkillDock-UI.bat`（自动在 Edge / Chrome 独立应用窗口中打开完整界面，仅监听 `127.0.0.1`）
+  - **命令行**：在 PowerShell / CMD 中运行 `.\skilldock.exe --help`（或把解压目录加入系统 `PATH`）
+- **🐧 Linux**：下载 `SkillDock-*-linux-x86_64.tar.gz` → 解压后运行 `./skilldock --help` 或 `./skilldock ui` 启动本地图形界面。
+
+### 2️⃣ 从源码自行构建
+
+**macOS（构建桌面 App + CLI）**：
 
 ```bash
 git clone https://github.com/fjdaj0419/SkillDock.git
 cd SkillDock
 bash build.sh
-```
-
-脚本会自动下载并校验 `Yams 6.1.0`、编译打包并完成本地签名，产物如下：
-- 🖥️ **桌面版**：`/Applications/SkillDock.app`（可直接在「应用程序」或聚焦搜索打开）
-- ⌨️ **命令行版**：`dist/skilldock`（建议软链到 `/usr/local/bin/skilldock` 方便全局调用）
-
-```bash
 # 可选：把命令行加入全局 PATH
 sudo ln -sf "$(pwd)/dist/skilldock" /usr/local/bin/skilldock
-skilldock --version
 ```
 
-### 2️⃣ 仅编译命令行 & 运行测试（macOS / Linux）
+**Windows PowerShell（需 Swift 6.0+）**：
+
+```powershell
+git clone https://github.com/fjdaj0419/SkillDock.git
+cd SkillDock
+.\build.ps1
+# 产物位于 dist\SkillDock-windows\（含 skilldock.exe、Interface\ 与 SkillDock-UI.bat）
+```
+
+**Linux / 仅构建 CLI & 运行测试**：
 
 ```bash
 bash Tools/prepare.sh      # 下载并校验 Yams 6.1.0 依赖
 swift build -c release     # 产出 .build/release/skilldock
-swift test                 # 运行 31 组核心自动化测试
+swift test                 # 运行自动化测试
 ```
 
 > 💡 **测试隔离小技巧**：设置环境变量 `SKILLDOCK_HOME=/tmp/my-sandbox` 可让 SkillDock 读写独立沙箱目录，方便体验或编写自动化脚本，完全不影响本机真实配置。
@@ -231,6 +248,7 @@ swift test                 # 运行 31 组核心自动化测试
 ### 🔍 场景 1：日常盘点、诊断与兼容性分析
 
 ```bash
+skilldock ui                            # 启动本地图形界面（Windows / Linux / macOS 通用，仅监听 127.0.0.1）
 skilldock scan                          # 盘点所有 Skill、共享关系与同名异版
 skilldock scan --project ./my-app       # 同时盘点指定项目级 Skill
 skilldock check                         # 检查格式、断链、缺依赖、明文密钥与脚本风险

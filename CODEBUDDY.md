@@ -70,17 +70,20 @@ import Glibc
 
 `Sources/DockCore/Agents.swift` 中 39 个预设目前全是 Unix 风格的 `~/.xxx/skills`。新增预设时保持这一抽象（相对 home 的路径），不要写入 `/Users/...` 这类绝对路径。
 
-## CI
+## CI 与发版
 
-`.github/workflows/ci.yml` 有三个任务：
+`.github/workflows/ci.yml` 有四个任务：
 
 | 任务 | 平台 | 作用 |
 |---|---|---|
 | `macos` | macOS 14 | `swift build` + `swift test` 全量门禁 |
 | `linux` | `swift:6.0-jammy` 容器 | 只构建 DockCore + CLI，抓出 Apple 专属 API |
+| `windows` | Windows (`windows-latest`) | 编译 DockCore + `skilldock.exe` 并验证 `--version`，守护 Windows 可用性 |
 | `portability-lint` | Linux | 静态拦截 DockCore 里的 Apple 框架与 macOS 路径字面量 |
 
-Linux 那一路是「保留其他操作系统接口」这条硬性要求的执行者：任何让 `DockCore` 变成 macOS 专属的改动都会让它变红。**修改 `DockCore` 后请确认三个任务都是绿的。**
+`.github/workflows/release.yml` 在推送 `v*` 标签或手动触发 `workflow_dispatch` 时，自动编译并发布 **macOS Universal (arm64 + x86_64)**、**Windows (x86_64 含运行库与 `SkillDock-UI.bat`)** 与 **Linux (x86_64)** 三端压缩包及 `SHA256SUMS.txt` 到 GitHub Releases。
+
+Linux 与 Windows 两路是「跨平台可用」这条硬性要求的执行者：任何让 `DockCore` 变成单平台专属的改动都会让它们变红。**修改 `DockCore` 后请确认四个任务都是绿的。**
 
 ## 常用命令
 

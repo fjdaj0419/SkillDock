@@ -12,7 +12,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  # The full gate: everything the project ships today.
+  # Full macOS gate: desktop shell + DockCore + CLI + unit test suite.
   macos:
     name: macOS · build + test
     runs-on: macos-14
@@ -34,9 +34,7 @@ jobs:
       - name: Test
         run: swift test
 
-  # The cross-platform guard. DockCore and the CLI must keep compiling on a
-  # non-Apple platform; the desktop shell is excluded from the package there.
-  # If a change sneaks an Apple-only API into DockCore, this job fails.
+  # Linux cross-platform guard: DockCore + CLI must stay clean on non-Apple POSIX.
   linux:
     name: Linux · core + CLI build
     runs-on: ubuntu-latest
@@ -53,8 +51,36 @@ jobs:
       - name: Build core and CLI
         run: swift build
 
-  # A fast, readable failure before the compilers even run: DockCore must stay
-  # free of Apple-only frameworks, and must not hardcode macOS paths.
+  # Windows native build guard: verifies DockCore + skilldock.exe compile and run on Windows.
+  windows:
+    name: Windows · core + CLI build
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Swift
+        uses: swift-actions/setup-swift@v2
+        with:
+          swift-version: "6.0.3"
+
+      - name: Show toolchain
+        run: swift --version
+
+      - name: Fetch Yams
+        shell: pwsh
+        run: ./Tools/prepare.ps1
+
+      - name: Build core and CLI
+        shell: pwsh
+        run: swift build --product skilldock
+
+      - name: Smoke test CLI
+        shell: pwsh
+        run: |
+          $bin = (swift build --show-bin-path).Trim()
+          & (Join-Path $bin "skilldock.exe") --version
+
+  # Fast static guard: DockCore must stay free of Apple-only frameworks and hardcoded paths.
   portability-lint:
     name: Portability lint
     runs-on: ubuntu-latest
@@ -64,8 +90,6 @@ jobs:
       - name: Reject Apple-only frameworks in DockCore
         run: |
           set -euo pipefail
-          # CryptoKit is allowed only inside Hash.swift, which wraps it behind
-          # a portable fallback.
           status=0
           for framework in AppKit WebKit Combine CoreGraphics SwiftUI UIKit; do
             if grep -rn "^import ${framework}$" Sources/DockCore/; then
@@ -84,8 +108,6 @@ jobs:
         run: |
           set -euo pipefail
           status=0
-          # Known migration points live in Platform.swift; anything else that
-          # hardcodes a macOS location blocks the Linux and Windows path.
           if grep -rn "Library/Application Support\|/opt/homebrew\|/usr/local/bin" Sources/DockCore/ \
               | grep -v "Sources/DockCore/Platform.swift:"; then
             echo "::error::Hardcoded macOS path in DockCore. Route it through Platform.swift."

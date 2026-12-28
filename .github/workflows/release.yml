@@ -1,0 +1,222 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag (e.g. v4.0.0)"
+        required: true
+        default: "v4.0.0"
+
+permissions:
+  contents: write
+
+jobs:
+  meta:
+    name: Resolve release tag
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.resolve.outputs.tag }}
+    steps:
+      - id: resolve
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            TAG="${{ github.event.inputs.tag }}"
+          else
+            TAG="${GITHUB_REF_NAME}"
+          fi
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+
+  macos:
+    name: Build macOS Universal (arm64 + x86_64)
+    needs: meta
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Select Xcode
+        run: sudo xcode-select -switch /Applications/Xcode_15.4.app
+
+      - name: Fetch Yams
+        run: bash Tools/prepare.sh
+
+      - name: Build Universal Binaries
+        run: swift build -c release --arch arm64 --arch x86_64
+
+      - name: Package macOS Release Archive
+        env:
+          TAG: ${{ needs.meta.outputs.tag }}
+        run: |
+          set -euo pipefail
+          BIN_DIR="$(swift build -c release --arch arm64 --arch x86_64 --show-bin-path)"
+          lipo -info "$BIN_DIR/SkillDockMac" "$BIN_DIR/skilldock"
+
+          STAGE="release-macos/SkillDock-${TAG}-macos-universal"
+          APP="$STAGE/SkillDock.app"
+          mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources/Interface" .build/App.iconset
+
+          swift Tools/Icon.swift
+          iconutil -c icns .build/App.iconset -o "$APP/Contents/Resources/App.icns"
+          cp Tools/Info.plist "$APP/Contents/"
+          cp .deps/Yams-6.1.0/LICENSE "$APP/Contents/Resources/Yams-LICENSE.txt"
+          cp Tools/LibYAML-LICENSE.txt "$APP/Contents/Resources/"
+          cp Interface/* "$APP/Contents/Resources/Interface/"
+          cp -f "$BIN_DIR/SkillDockMac" "$APP/Contents/MacOS/SkillDock"
+          cp -f "$BIN_DIR/skilldock" "$STAGE/skilldock"
+          cat .deps/Yams-6.1.0/LICENSE Tools/LibYAML-LICENSE.txt > "$STAGE/ThirdPartyNotices.txt"
+
+          codesign --force --sign - "$APP"
+          codesign --force --sign - "$STAGE/skilldock"
+          codesign --verify --strict "$APP"
+
+          cat > "$STAGE/README-macOS.txt" <<'EOF'
+          SkillDock for macOS (Universal: Apple Silicon + Intel)
+
+          1. 将 SkillDock.app 拖入 /Applications/ 文件夹。
+          2. 由于本安装包使用开源临时签名（未经 Apple 公证），首次打开如提示“无法验证开发者 / 已损坏”，
+             请在终端执行一次放行命令即可正常打开：
+               xattr -cr /Applications/SkillDock.app
+          3. 命令行版可直接运行 ./skilldock，或软链到全局 PATH：
+               sudo ln -sf "$(pwd)/skilldock" /usr/local/bin/skilldock
+          EOF
+
+          mkdir -p release-out
+          (cd release-macos && ditto -c -k --sequesterRsrc --keepParent "SkillDock-${TAG}-macos-universal" "../release-out/SkillDock-${TAG}-macos-universal.zip")
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-macos
+          path: release-out/*.zip
+
+  windows:
+    name: Build Windows (x86_64)
+    needs: meta
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Swift
+        uses: swift-actions/setup-swift@v2
+        with:
+          swift-version: "6.0.3"
+
+      - name: Build and Bundle Windows Release
+        shell: pwsh
+        env:
+          TAG: ${{ needs.meta.outputs.tag }}
+        run: |
+          ./build.ps1 -Mode release
+          $stage = "dist\SkillDock-windows"
+          & (Join-Path $stage "skilldock.exe") --version
+
+          $readme = @"
+          SkillDock for Windows (x86_64)
+
+          1. 解压整个文件夹到任意目录（请保留 skilldock.exe、Interface 文件夹与同级 DLL 在同一目录）。
+          2. 图形界面（桌面 UI）：双击 SkillDock-UI.bat，自动启动本地 127.0.0.1 服务并在 Edge/Chrome 独立窗口打开。
+          3. 命令行（CLI）：在 PowerShell / CMD 中运行 .\skilldock.exe --help，或把本目录加入系统 PATH。
+             示例：
+               .\skilldock.exe scan
+               .\skilldock.exe check
+               .\skilldock.exe ui
+          "@
+          Set-Content -Path (Join-Path $stage "README-Windows.txt") -Value $readme -Encoding UTF8
+
+          New-Item -ItemType Directory -Force -Path "release-out" | Out-Null
+          $zipPath = "release-out\SkillDock-$env:TAG-windows-x86_64.zip"
+          Compress-Archive -Path "$stage\*" -DestinationPath $zipPath -Force
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-windows
+          path: release-out/*.zip
+
+  linux:
+    name: Build Linux (x86_64)
+    needs: meta
+    runs-on: ubuntu-latest
+    container: swift:6.0-jammy
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch Yams
+        run: bash Tools/prepare.sh
+
+      - name: Build Release CLI
+        run: |
+          set -euo pipefail
+          swift build -c release --product skilldock --static-swift-stdlib || swift build -c release --product skilldock
+
+      - name: Package Linux Release Archive
+        env:
+          TAG: ${{ needs.meta.outputs.tag }}
+        run: |
+          set -euo pipefail
+          BIN_DIR="$(swift build -c release --show-bin-path)"
+          STAGE="release-linux/SkillDock-${TAG}-linux-x86_64"
+          mkdir -p "$STAGE/Interface" release-out
+          cp -f "$BIN_DIR/skilldock" "$STAGE/skilldock"
+          cp Interface/* "$STAGE/Interface/"
+          cat .deps/Yams-6.1.0/LICENSE Tools/LibYAML-LICENSE.txt > "$STAGE/ThirdPartyNotices.txt"
+          "$STAGE/skilldock" --version
+
+          cat > "$STAGE/README-Linux.txt" <<'EOF'
+          SkillDock for Linux (x86_64)
+
+          1. 命令行运行：./skilldock --help
+          2. 本地图形界面：./skilldock ui（自动监听 127.0.0.1 并打开浏览器）
+          3. 可选加入 PATH：sudo install -m 755 skilldock /usr/local/bin/skilldock
+          EOF
+
+          tar -C release-linux -czf "release-out/SkillDock-${TAG}-linux-x86_64.tar.gz" "SkillDock-${TAG}-linux-x86_64"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-linux
+          path: release-out/*.tar.gz
+
+  publish:
+    name: Publish GitHub Release
+    needs: [meta, macos, windows, linux]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          merge-multiple: true
+
+      - name: Generate SHA256SUMS
+        run: |
+          cd artifacts
+          sha256sum SkillDock-* > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - name: Create or Update GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.meta.outputs.tag }}
+        run: |
+          set -euo pipefail
+          NOTES="## SkillDock ${TAG}
+
+          跨 Agent 的 Skill 统一管理与兼容性平台（支持 **macOS / Windows / Linux**）。
+
+          ### 📦 下载说明
+
+          | 平台 | 文件 | 说明 |
+          |---|---|---|
+          | 🍎 **macOS 13+** (M 芯片 & Intel) | \`SkillDock-${TAG}-macos-universal.zip\` | 含 \`SkillDock.app\` 桌面端与 \`skilldock\` 命令行；首次打开如被拦截请执行 \`xattr -cr /Applications/SkillDock.app\` |
+          | 🪟 **Windows (x86_64)** | \`SkillDock-${TAG}-windows-x86_64.zip\` | 免装 Swift：含 \`skilldock.exe\`、完整 \`Interface/\` 与 \`SkillDock-UI.bat\`（双击启动图形界面） |
+          | 🐧 **Linux (x86_64)** | \`SkillDock-${TAG}-linux-x86_64.tar.gz\` | 含 \`skilldock\` 命令行与 \`Interface/\`（支持 \`skilldock ui\` 启动本地图形界面） |
+
+          校验文件见 \`SHA256SUMS.txt\`。"
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" artifacts/* --clobber
+            gh release edit "$TAG" --notes "$NOTES"
+          else
+            gh release create "$TAG" artifacts/* --title "SkillDock ${TAG}" --notes "$NOTES"
+          fi

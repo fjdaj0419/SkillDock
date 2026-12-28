@@ -48,7 +48,7 @@ button {border:none;background:none;cursor:pointer;display:inline-flex;align-ite
 button:disabled {opacity:.45;cursor:default}
 button:focus-visible,select:focus-visible,input:focus-visible {outline:2px solid var(--cobalt);outline-offset:-2px}
 button:active:not(:disabled) {filter:brightness(.93)}
-i.ico {display:inline-block;flex:none;background:currentColor;-webkit-mask-size:100% 100%;-webkit-mask-repeat:no-repeat;image-rendering:pixelated;vertical-align:middle}
+i.ico {display:inline-block;flex:none;background:currentColor;-webkit-mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-size:100% 100%;mask-repeat:no-repeat;image-rendering:pixelated;vertical-align:middle}
 .bitmap,canvas {image-rendering:pixelated;flex:none;display:block}
 [hidden] {display:none!important}
 h1,h2,h3,p {margin:0}

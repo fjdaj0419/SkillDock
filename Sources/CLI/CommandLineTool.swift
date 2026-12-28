@@ -1,11 +1,19 @@
 import Foundation
 import DockCore
+#if canImport(Darwin)
+import Darwin
+#elseif canImport(Glibc)
+import Glibc
+#elseif canImport(ucrt)
+import ucrt
+#endif
 
 struct CommandLineTool {
     private let help = """
     SkillDock 4.0  ·  跨 Agent Skill 团队治理、私有仓库同步与 MCP 诊断服务平台
     用法  skilldock <命令> [参数] [--project 目录] [--json]
 
+      ui [--port 端口] [--no-open]          启动本地图形界面（支持 Windows / Linux / macOS）
       scan | check | matrix | agents        盘点、问题、三层兼容矩阵、已接入 Agent
       budget [--agent 标识]                 上下文与描述预算估算、截断风险与重型 Skill 排行
       overlap                               功能重叠分析、触发竞争对与重叠簇建议
@@ -88,6 +96,9 @@ struct CommandLineTool {
         let readOnlyFlag = flag("--read-only")
         let noTestsFlag = flag("--no-tests")
         let writeFlag = flag("--write")
+        let noOpenFlag = flag("--no-open")
+        let portOpt = try option("--port").flatMap(UInt16.init) ?? 0
+        let interfaceOpt = try option("--interface")
         let project = try option("--project").map { URL(fileURLWithPath: $0) }
         if let project, (try? project.resourceValues(forKeys: [.isDirectoryKey]).isDirectory) != true {
             throw DockError("项目路径无效，\(project.path)")
@@ -128,6 +139,16 @@ struct CommandLineTool {
             encoder.dateEncodingStrategy = .iso8601
             encoder.outputFormatting = [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes]
             print(String(decoding: try encoder.encode(value), as: UTF8.self))
+        }
+
+        // MARK: Cross-Platform Local Web UI
+        if action == "ui" {
+            guard let uiDir = SkillDockWebUI.locateInterfaceDirectory(override: interfaceOpt) else {
+                throw DockError("未找到 Interface/ 界面目录（可通过 --interface <目录> 指定）。")
+            }
+            let server = SkillDockWebUI(interfaceDir: uiDir, project: project)
+            try server.serve(preferredPort: portOpt, openBrowser: !noOpenFlag)
+            return
         }
 
         // MARK: V4.0 Team Governance, Registry, Policy, Audit, CI Gate & MCP Server Commands

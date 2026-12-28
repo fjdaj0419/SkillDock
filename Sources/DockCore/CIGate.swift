@@ -1,9 +1,4 @@
 import Foundation
-#if canImport(Darwin)
-import Darwin
-#elseif canImport(Glibc)
-import Glibc
-#endif
 
 extension Dock {
     // MARK: - CI/CD Quality Gate
@@ -321,67 +316,6 @@ extension Dock {
     }
 
     private func tcpProbe(host: String, port: Int, timeout: Double) -> (reachable: Bool, detail: String) {
-        var hints = addrinfo()
-        hints.ai_socktype = SOCK_STREAM
-        var res: UnsafeMutablePointer<addrinfo>?
-        guard getaddrinfo(host, String(port), &hints, &res) == 0, let first = res else {
-            return (false, "域名 \(host) 解析失败（请检查拼写、本机 DNS 或网络连接）")
-        }
-        defer { freeaddrinfo(res) }
-
-        let sock = socket(first.pointee.ai_family, first.pointee.ai_socktype, first.pointee.ai_protocol)
-        guard sock >= 0 else {
-            return (false, "无法创建网络连接（可能受系统沙箱策略限制）")
-        }
-        defer { close(sock) }
-
-        let flags = fcntl(sock, F_GETFL, 0)
-        _ = fcntl(sock, F_SETFL, flags | O_NONBLOCK)
-        let rc = connect(sock, first.pointee.ai_addr, first.pointee.ai_addrlen)
-        if rc == 0 {
-            return (true, "TCP \(host):\(port) 连通（服务正在监听且网络可达）")
-        }
-        let err = errno
-        if err != EINPROGRESS {
-            return (false, explainSocketError(err, host: host, port: port))
-        }
-
-        var pfd = pollfd(fd: sock, events: Int16(POLLOUT), revents: 0)
-        let ready = poll(&pfd, 1, Int32(timeout * 1000))
-        if ready == 0 {
-            let hasProxy = (Platform.environment["HTTP_PROXY"] ?? Platform.environment["HTTPS_PROXY"] ?? Platform.environment["http_proxy"] ?? Platform.environment["https_proxy"]) != nil
-            let proxyNote = hasProxy ? "（检测到已配置代理环境变量，请确认代理是否正常放行）" : "（请检查防火墙、VPN 或代理设置）"
-            return (false, "连接 \(host):\(port) 超时\(proxyNote)")
-        }
-        guard ready > 0 else {
-            return (false, "连接 \(host):\(port) 探测中断")
-        }
-        var soError: Int32 = 0
-        var len = socklen_t(MemoryLayout<Int32>.size)
-        guard getsockopt(sock, SOL_SOCKET, SO_ERROR, &soError, &len) == 0 else {
-            return (false, "无法获取 \(host):\(port) 连接状态")
-        }
-        if soError == 0 {
-            return (true, "TCP \(host):\(port) 连通（服务正在监听且网络可达）")
-        }
-        return (false, explainSocketError(soError, host: host, port: port))
-    }
-
-    private func explainSocketError(_ code: Int32, host: String, port: Int) -> String {
-        switch code {
-        case ECONNREFUSED:
-            let isLocal = ["localhost", "127.0.0.1", "::1"].contains(host.lowercased())
-            return isLocal
-                ? "本机端口 \(port) 拒绝连接：目标服务尚未启动，或实际监听在别的端口上"
-                : "\(host):\(port) 拒绝连接：远端服务未启动或端口未开放"
-        case ETIMEDOUT:
-            return "连接 \(host):\(port) 超时：可能被防火墙、VPN 或代理拦截"
-        case EPERM, EACCES:
-            return "连接 \(host):\(port) 被本机沙箱或安全策略拒绝（权限不足）"
-        case ENETUNREACH, EHOSTUNREACH:
-            return "网络不可达（\(host):\(port)）：请检查联网状态、VPN 或沙箱出网限制"
-        default:
-            return "连接 \(host):\(port) 失败（\(String(cString: strerror(code)))）"
-        }
+        Platform.tcpProbe(host: host, port: port, timeout: timeout)
     }
 }
