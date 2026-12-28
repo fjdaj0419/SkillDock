@@ -1,0 +1,20 @@
+name: Runner probe
+
+on:
+  workflow_dispatch:
+
+jobs:
+  macos-15:
+    runs-on: macos-15
+    steps:
+      - run: echo "macos-15 ok"
+
+  macos-14:
+    runs-on: macos-14
+    steps:
+      - run: echo "macos-14 ok"
+
+  macos-13:
+    runs-on: macos-13
+    steps:
+      - run: echo "macos-13 ok"
