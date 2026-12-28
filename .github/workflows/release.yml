@@ -148,11 +148,13 @@ jobs:
         run: bash Tools/prepare.sh
 
       - name: Build Release CLI
+        shell: bash
         run: |
           set -euo pipefail
           swift build -c release --product skilldock --static-swift-stdlib || swift build -c release --product skilldock
 
       - name: Package Linux Release Archive
+        shell: bash
         env:
           TAG: ${{ needs.meta.outputs.tag }}
         run: |
