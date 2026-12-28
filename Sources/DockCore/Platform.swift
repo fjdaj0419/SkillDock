@@ -198,7 +198,7 @@ public enum Platform {
             handle = wide.withUnsafeBufferPointer {
                 CreateFileW(
                     $0.baseAddress,
-                    DWORD(GENERIC_READ | GENERIC_WRITE),
+                    DWORD(GENERIC_READ) | DWORD(bitPattern: GENERIC_WRITE),
                     0, // Exclusive lock: disallow sharing while handle is open
                     nil,
                     DWORD(OPEN_ALWAYS),
