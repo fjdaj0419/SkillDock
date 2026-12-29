@@ -211,6 +211,7 @@ jobs:
         if: needs.macos.result != 'success'
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
           TAG: ${{ needs.meta.outputs.tag }}
         run: |
           if gh release view "$TAG" >/dev/null 2>&1; then
@@ -226,6 +227,7 @@ jobs:
       - name: Create or Update GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
           TAG: ${{ needs.meta.outputs.tag }}
         run: |
           set -euo pipefail
