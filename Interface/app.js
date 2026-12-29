@@ -1403,6 +1403,9 @@ function agents(matches = () => true) {
 function renderPanel(preserveScroll = false) {
     const panel = $("#panel");
     const prevScroll = preserveScroll ? panel.scrollTop : 0;
+    const prevMatrix = preserveScroll ? panel.querySelector(".matrix-wrap") : null;
+    const prevMatrixTop = prevMatrix ? prevMatrix.scrollTop : 0;
+    const prevMatrixLeft = prevMatrix ? prevMatrix.scrollLeft : 0;
     const q = query.trim().toLowerCase();
     const matches = (...values) => values.join(" ").toLowerCase().includes(q);
     let contents;
@@ -1445,12 +1448,20 @@ function renderPanel(preserveScroll = false) {
     const alerts = scan.locations.filter(x => x.issue).map(x => x.title + " · " + x.issue);
     if (data.historyError) alerts.push("操作记录读取失败 · " + data.historyError);
     panel.innerHTML = alerts.map(x => `<p class="message error">${esc(x)}</p>`).join("") + contents;
+    panel.classList.toggle("matrix-mode", page === "matrix" && !!panel.querySelector(".matrix-wrap"));
     if (!preserveScroll) {
         panel.classList.remove("sd-enter");
         void panel.offsetWidth;
         panel.classList.add("sd-enter");
     }
     panel.scrollTop = prevScroll;
+    if (preserveScroll) {
+        const nextMatrix = panel.querySelector(".matrix-wrap");
+        if (nextMatrix) {
+            nextMatrix.scrollTop = prevMatrixTop;
+            nextMatrix.scrollLeft = prevMatrixLeft;
+        }
+    }
 }
 
 function go(key, filter = "all") {

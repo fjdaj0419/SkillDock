@@ -1,4 +1,9 @@
-* {box-sizing:border-box}
+* {box-sizing:border-box;scrollbar-width:thin;scrollbar-color:var(--line-strong) var(--panel-bg)}
+*::-webkit-scrollbar {width:10px;height:10px}
+*::-webkit-scrollbar-track {background:var(--panel-bg)}
+*::-webkit-scrollbar-thumb {background:var(--line-strong);border:2px solid var(--panel-bg);border-radius:0}
+*::-webkit-scrollbar-thumb:hover {background:var(--cobalt)}
+*::-webkit-scrollbar-corner {background:var(--panel-bg)}
 :root {
     color-scheme:light;
     --sd-ease:cubic-bezier(.22,1,.36,1);
@@ -215,8 +220,10 @@ kbd {font:10px "SF Mono",Menlo,monospace;padding:1px 4px;border:1px solid var(--
 
 /* Tables & scrollable multi-agent matrix */
 #panel {flex:1;min-height:0;overflow:auto;outline:none;border-radius:2px;padding-bottom:92px}
+#panel.matrix-mode {display:flex;flex-direction:column;overflow:hidden;padding-bottom:10px}
+#panel.matrix-mode > .message {flex:none;margin-top:0}
 .table,.records {background:var(--surface);border:1px solid var(--line);border-radius:2px;min-width:100%}
-.matrix-wrap {overflow-x:auto;border:1px solid var(--line);border-radius:2px;background:var(--surface)}
+.matrix-wrap {overflow:auto;border:1px solid var(--line);border-radius:2px;background:var(--surface);flex:1;min-height:0}
 .matrix-wrap .table.matrix {border:none;width:max-content;min-width:100%}
 .row {
     display:grid;width:100%;align-items:center;justify-items:start;
@@ -235,11 +242,11 @@ kbd {font:10px "SF Mono",Menlo,monospace;padding:1px 4px;border:1px solid var(--
 .row.batch-row.selected {background:var(--ice)}
 .rowCheck {accent-color:var(--cobalt);width:15px;height:15px;cursor:pointer;margin:0}
 .health .row {grid-template-columns:1fr 1fr 110px 18px}
-.matrix .row {grid-template-columns:var(--matrix-cols, minmax(180px,1.4fr) repeat(2, minmax(112px, 1fr)) 104px)}
+.matrix .row {grid-template-columns:var(--matrix-cols, minmax(180px,1.4fr) repeat(2, minmax(112px, 1fr)) 104px);padding:0 18px 0 0}
 .matrix .row .sticky-col {
     position:sticky;left:0;background:var(--surface);z-index:1;align-self:stretch;
     width:100%;justify-content:flex-start;
-    display:flex;align-items:center;padding-right:12px;border-right:1px solid var(--border-soft);
+    display:flex;align-items:center;padding-left:18px;padding-right:12px;border-right:1px solid var(--border-soft);
 }
 .matrix .row.head .sticky-col {background:var(--head-bg);z-index:3}
 .matrix .row.item:hover .sticky-col {background:var(--row-hover)}
@@ -524,8 +531,8 @@ dialog.cmd-palette {
     .skillName {gap:8px}
 }
 @media (max-height:700px) {
-    main {padding-top:32px;padding-bottom:14px}
-    aside {padding-top:32px}
+    main {padding-top:38px;padding-bottom:14px}
+    aside {padding-top:38px}
     header {margin-bottom:14px}
     .brand {margin-bottom:14px}
     .tools {margin:12px 0}

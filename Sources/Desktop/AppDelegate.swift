@@ -41,6 +41,52 @@ final class DropWebView: WKWebView {
     }
 }
 
+final class TitlebarDragView: NSView {
+    weak var dropDelegate: NSDraggingDestination?
+
+    override init(frame frameRect: NSRect) {
+        super.init(frame: frameRect)
+        registerForDraggedTypes([.fileURL])
+    }
+
+    required init?(coder: NSCoder) {
+        super.init(coder: coder)
+        registerForDraggedTypes([.fileURL])
+    }
+
+    override var mouseDownCanMoveWindow: Bool { true }
+    override var acceptsFirstResponder: Bool { false }
+
+    override func mouseDown(with event: NSEvent) {
+        guard let window else {
+            super.mouseDown(with: event)
+            return
+        }
+        if event.clickCount == 2 {
+            let action = UserDefaults.standard.string(forKey: "AppleActionOnDoubleClick") ?? "Maximize"
+            if action == "Minimize" {
+                window.performMiniaturize(nil)
+            } else if action != "None" {
+                window.performZoom(nil)
+            }
+            return
+        }
+        window.performDrag(with: event)
+    }
+
+    override func draggingEntered(_ sender: NSDraggingInfo) -> NSDragOperation {
+        dropDelegate?.draggingEntered?(sender) ?? []
+    }
+
+    override func draggingExited(_ sender: NSDraggingInfo?) {
+        dropDelegate?.draggingExited?(sender)
+    }
+
+    override func performDragOperation(_ sender: NSDraggingInfo) -> Bool {
+        dropDelegate?.performDragOperation?(sender) ?? false
+    }
+}
+
 final class AppDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate {
     private let bridge = Bridge()
     private var window: NSWindow!
@@ -65,6 +111,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate {
         window.title = "SkillDock"
         window.titleVisibility = .hidden
         window.titlebarAppearsTransparent = true
+        window.isMovable = true
+        window.isMovableByWindowBackground = true
         window.isReleasedWhenClosed = false
         window.contentMinSize = NSSize(width: 900, height: 580)
         window.center()
@@ -104,7 +152,25 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate {
                                              in: nil, in: .page, completionHandler: nil)
             }
         }
-        window.contentView = web
+        let container = NSView(frame: NSRect(origin: .zero, size: size))
+        container.autoresizingMask = [.width, .height]
+        web.translatesAutoresizingMaskIntoConstraints = false
+        let dragStrip = TitlebarDragView(frame: .zero)
+        dragStrip.translatesAutoresizingMaskIntoConstraints = false
+        dragStrip.dropDelegate = web
+        container.addSubview(web)
+        container.addSubview(dragStrip)
+        NSLayoutConstraint.activate([
+            web.leadingAnchor.constraint(equalTo: container.leadingAnchor),
+            web.trailingAnchor.constraint(equalTo: container.trailingAnchor),
+            web.topAnchor.constraint(equalTo: container.topAnchor),
+            web.bottomAnchor.constraint(equalTo: container.bottomAnchor),
+            dragStrip.leadingAnchor.constraint(equalTo: container.leadingAnchor),
+            dragStrip.trailingAnchor.constraint(equalTo: container.trailingAnchor),
+            dragStrip.topAnchor.constraint(equalTo: container.topAnchor),
+            dragStrip.heightAnchor.constraint(equalToConstant: 36)
+        ])
+        window.contentView = container
         window.makeKeyAndOrderFront(nil)
         NSApp.activate(ignoringOtherApps: true)
         let resource = Bundle.main.resourceURL!.appendingPathComponent("Interface")

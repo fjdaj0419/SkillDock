@@ -123,7 +123,7 @@
         const h = FLOAT_CANVAS_H;
         const minX = EDGE_MARGIN;
         const maxX = Math.max(minX, vw - w - EDGE_MARGIN);
-        const minY = EDGE_MARGIN + 22; // clear macOS traffic lights / top bar
+        const minY = EDGE_MARGIN + 24; // clear macOS traffic lights / top drag strip
         const maxY = Math.max(minY, vh - h - EDGE_MARGIN);
 
         if (edge === "bottom") {
@@ -145,7 +145,7 @@
         const h = FLOAT_CANVAS_H;
         const minX = EDGE_MARGIN;
         const maxX = Math.max(minX, vw - w - EDGE_MARGIN);
-        const minY = EDGE_MARGIN + 22;
+        const minY = EDGE_MARGIN + 24;
         const maxY = Math.max(minY, vh - h - EDGE_MARGIN);
 
         const clampedX = Math.max(minX, Math.min(maxX, left));
@@ -367,7 +367,7 @@
         const vw = window.innerWidth;
         const vh = window.innerHeight;
         currentLeft = Math.max(4, Math.min(vw - FLOAT_CANVAS_W - 4, dragOriginLeft + dx));
-        currentTop = Math.max(16, Math.min(vh - FLOAT_CANVAS_H - 4, dragOriginTop + dy));
+        currentTop = Math.max(38, Math.min(vh - FLOAT_CANVAS_H - 4, dragOriginTop + dy));
         floatRoot.style.transform = `translate3d(${Math.round(currentLeft)}px, ${Math.round(currentTop)}px, 0)`;
 
         hoveringDockZone = isOverSidebarFoot(e.clientX, e.clientY);
