@@ -1397,7 +1397,7 @@ function agents(matches = () => true) {
             ${badge(r.status, r.issue ? "red" : (r.status === "已扫描" ? "green" : "muted"))}
             ${r.status === "已扫描" ? tool("folder", "访达中显示", "reveal", r.path) : ""}
         </article>`).join("")}</div>
-        <p class="about">SKILLDOCK 4.0.0 · 跨 AI 团队治理、私有仓库与 MCP 服务平台</p>`;
+        <p class="about">SKILLDOCK 4.0.1 · 跨 AI 团队治理、私有仓库与 MCP 服务平台</p>`;
 }
 
 function renderPanel(preserveScroll = false) {

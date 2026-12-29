@@ -7,9 +7,9 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Release tag (e.g. v4.0.0)"
+        description: "Release tag (e.g. v4.0.1)"
         required: true
-        default: "v4.0.0"
+        default: "v4.0.1"
 
 permissions:
   contents: write
@@ -185,12 +185,37 @@ jobs:
   publish:
     name: Publish GitHub Release
     needs: [meta, macos, windows, linux]
+    if: always() && needs.windows.result == 'success' && needs.linux.result == 'success'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/download-artifact@v4
+      - name: Download Windows artifact
+        uses: actions/download-artifact@v4
         with:
+          name: release-windows
           path: artifacts
-          merge-multiple: true
+
+      - name: Download Linux artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: release-linux
+          path: artifacts
+
+      - name: Download macOS artifact (if built)
+        if: needs.macos.result == 'success'
+        uses: actions/download-artifact@v4
+        with:
+          name: release-macos
+          path: artifacts
+
+      - name: Reuse existing macOS asset (if macOS job did not run)
+        if: needs.macos.result != 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.meta.outputs.tag }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release download "$TAG" --pattern "SkillDock-${TAG}-macos-universal.zip" --dir artifacts --clobber || true
+          fi
 
       - name: Generate SHA256SUMS
         run: |
@@ -204,6 +229,12 @@ jobs:
           TAG: ${{ needs.meta.outputs.tag }}
         run: |
           set -euo pipefail
+          MAC_LINE=""
+          if [ -f "artifacts/SkillDock-${TAG}-macos-universal.zip" ]; then
+            MAC_LINE="| 🍎 **macOS 13+** (M 芯片 & Intel) | \`SkillDock-${TAG}-macos-universal.zip\` | 含 \`SkillDock.app\` 桌面端与 \`skilldock\` 命令行；首次打开如被拦截请执行 \`xattr -cr /Applications/SkillDock.app\` |"
+          else
+            MAC_LINE="| 🍎 **macOS 13+** (M 芯片 & Intel) | 待补传 | macOS 运行器未完成，待上传后更新 |"
+          fi
           NOTES="## SkillDock ${TAG}
 
           跨 Agent 的 Skill 统一管理与兼容性平台（支持 **macOS / Windows / Linux**）。
@@ -212,7 +243,7 @@ jobs:
 
           | 平台 | 文件 | 说明 |
           |---|---|---|
-          | 🍎 **macOS 13+** (M 芯片 & Intel) | \`SkillDock-${TAG}-macos-universal.zip\` | 含 \`SkillDock.app\` 桌面端与 \`skilldock\` 命令行；首次打开如被拦截请执行 \`xattr -cr /Applications/SkillDock.app\` |
+          ${MAC_LINE}
           | 🪟 **Windows (x86_64)** | \`SkillDock-${TAG}-windows-x86_64.zip\` | 免装 Swift：含 \`skilldock.exe\`、完整 \`Interface/\` 与 \`SkillDock-UI.bat\`（双击启动图形界面） |
           | 🐧 **Linux (x86_64)** | \`SkillDock-${TAG}-linux-x86_64.tar.gz\` | 含 \`skilldock\` 命令行与 \`Interface/\`（支持 \`skilldock ui\` 启动本地图形界面） |
 

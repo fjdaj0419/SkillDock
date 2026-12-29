@@ -80,7 +80,7 @@ struct CommandLineTool {
             return args.remove(at: index)
         }
         if args.isEmpty || flag("--help") || flag("-h") { print(help); return }
-        if flag("--version") { print("SkillDock 4.0.0"); return }
+        if flag("--version") { print("SkillDock 4.0.1"); return }
         let json = flag("--json")
         let apply = flag("--apply")
         let supportsShared = flag("--shared")
