@@ -12,6 +12,8 @@ private struct UIPrefs: Codable {
     var petMode: String?
     var petEdge: String?
     var petPos: Double?
+    var dismissedUpdateVersion: String?
+    var lastUpdateCheck: Double?
 }
 
 private struct Dashboard: Encodable {
@@ -29,6 +31,9 @@ private struct Dashboard: Encodable {
     var historyError: String?
     var store: String
     var prefs: UIPrefs
+    var appVersion: String
+    var platform: String
+    var releasesURL: String
 }
 
 private struct Preview: Encodable {
@@ -195,6 +200,25 @@ final class Bridge: NSObject, WKScriptMessageHandlerWithReply {
             }
             NSWorkspace.shared.activateFileViewerSelecting([URL(fileURLWithPath: path)])
             replyHandler(true, nil)
+        case "openURL":
+            let rawURL = request["url"] ?? ""
+            guard AppUpdateChecker.isAllowedReleaseURL(rawURL), let url = URL(string: rawURL) else {
+                replyHandler(nil, "仅允许打开受信任的 GitHub HTTPS 链接。"); return
+            }
+            let ok = NSWorkspace.shared.open(url)
+            replyHandler(ok, ok ? nil : "未能打开浏览器。")
+        case "checkUpdate":
+            DispatchQueue.global(qos: .utility).async {
+                do {
+                    let info = try AppUpdateChecker.checkForUpdates()
+                    let encoder = JSONEncoder()
+                    encoder.dateEncodingStrategy = .iso8601
+                    let payload = try JSONSerialization.jsonObject(with: encoder.encode(info))
+                    DispatchQueue.main.async { replyHandler(payload, nil) }
+                } catch {
+                    DispatchQueue.main.async { replyHandler(nil, error.localizedDescription) }
+                }
+            }
         default:
             worker.async {
                 do {
@@ -255,7 +279,10 @@ final class Bridge: NSObject, WKScriptMessageHandlerWithReply {
                 effectivePolicy: dock.loadEffectivePolicy()?.policy,
                 remoteRegistries: cachedRegs,
                 store: dock.store.path,
-                prefs: loadPrefs()
+                prefs: loadPrefs(),
+                appVersion: AppMeta.version,
+                platform: AppMeta.platformName,
+                releasesURL: AppMeta.releasesPageURL
             )
             do { model.records = try dock.history() }
             catch { model.historyError = error.localizedDescription }
@@ -272,6 +299,12 @@ final class Bridge: NSObject, WKScriptMessageHandlerWithReply {
             if let v = request["petMode"] { prefs.petMode = v }
             if let v = request["petEdge"] { prefs.petEdge = v }
             if let v = request["petPos"], let num = Double(v) { prefs.petPos = num }
+            if let v = request["dismissedUpdateVersion"] {
+                prefs.dismissedUpdateVersion = v.isEmpty ? nil : v
+            }
+            if let v = request["lastUpdateCheck"], let num = Double(v) {
+                prefs.lastUpdateCheck = num
+            }
             writePrefs(prefs)
             return try encode(prefs)
         case "markdown":

@@ -204,6 +204,8 @@ function uiText(value) {
 }
 
 let data, scan, records, groupRecords = [], mcpSyncRecords = [], suggestedGroups = [], busy = false, noticeTimer, pendingHeroScan = true;
+let appUpdateInfo = null, updateBannerHidden = false, updateCheckScheduled = false, checkingUpdate = false;
+const UPDATE_CHECK_INTERVAL_MS = 24 * 60 * 60 * 1000;
 let page = "library", tab = "all", query = "", reversed = false, layout = "list";
 const at = key => scan.locations.find(x => x.key === key);
 const agentByKey = key => (scan.catalog || scan.agents).find(x => x.key === key);
@@ -278,6 +280,7 @@ async function load(op = "scan", extra = {}, opts = {}) {
     }
     if (!titles[page] && !at(page)) page = "library";
     render(Boolean(opts.preserveScroll));
+    scheduleAutoUpdateCheck();
 }
 
 const busyEl = $("#busy");
@@ -437,7 +440,7 @@ function render(preserveScroll = false) {
     const project = scan.project?.split("/").at(-1);
 
     $("#side").innerHTML = `
-        <div class="brand">${logo}<span class="brand-sub">V4</span></div>
+        <div class="brand">${logo}<span class="brand-sub">V4</span><span id="brandUpdateSlot">${brandUpdateButtonHTML()}</span></div>
         <nav>
           <div class="nav-group-title">${L("日常管理", "Core")}</div>
           ${sideButton("library", "grid", "技能库", n || "")}
@@ -516,6 +519,7 @@ function render(preserveScroll = false) {
                 ${button("忽略", "dismissUpdate", "", "sm flat")}`;
         }
     }
+    renderAppUpdateBanner();
 
     const hasTeam = (scan.remotes || []).length > 0 || teamAlertCount > 0;
     const numColor = themeMode === "dark" ? "#eaf0ff" : "#0D2052";
@@ -1397,7 +1401,10 @@ function agents(matches = () => true) {
             ${badge(r.status, r.issue ? "red" : (r.status === "已扫描" ? "green" : "muted"))}
             ${r.status === "已扫描" ? tool("folder", "访达中显示", "reveal", r.path) : ""}
         </article>`).join("")}</div>
-        <p class="about">SKILLDOCK 4.0.1 · 跨 AI 团队治理、私有仓库与 MCP 服务平台</p>`;
+        <div class="about-row">
+            <p class="about">SKILLDOCK ${esc(data?.appVersion || "4.0.2")} · 跨 AI 团队治理、私有仓库与 MCP 服务平台</p>
+            ${button(checkingUpdate ? "正在检查…" : "检查更新", "checkUpdate", "", "sm flat", "sync")}
+        </div>`;
 }
 
 function renderPanel(preserveScroll = false) {
@@ -1539,6 +1546,7 @@ function renderCmdResults(raw) {
     const actions = [
         { group: "快捷操作", label: "重新扫描本机目录", hint: "⌘R", run: () => handle("scan") },
         { group: "快捷操作", label: "导入 Skill 文件夹…", hint: "⌘I", run: () => handle("import") },
+        { group: "快捷操作", label: "检查 SkillDock 更新", hint: "v" + (data?.appVersion || "4.0.2"), run: () => handle("checkUpdate") },
         { group: "快捷操作", label: themeMode === "dark" ? "切换为浅色主题" : "切换为深色主题", hint: "主题", run: () => handle("toggleTheme") },
         { group: "快捷操作", label: isPlain() ? "切换为「专业版」术语" : "切换为「白话版」术语", hint: "语言", run: () => handle("lang", isPlain() ? "pro" : "plain") },
         { group: "页面跳转", label: "技能库", hint: "Library", run: () => go("library") },
@@ -1613,9 +1621,162 @@ window.menuCommand = code => {
     } else if (code === 1) handle("import");
     else if (code === 2) handle("project");
     else if (code === 3) handle("scan");
+    else if (code === 5) handle("checkUpdate");
 };
+function formatBytes(bytes) {
+    const n = Number(bytes || 0);
+    if (!Number.isFinite(n) || n <= 0) return "";
+    if (n < 1024 * 1024) return (n / 1024).toFixed(1) + " KB";
+    return (n / (1024 * 1024)).toFixed(1) + " MB";
+}
+function brandUpdateButtonHTML() {
+    const cur = esc(data?.appVersion || "4.0.2");
+    if (checkingUpdate) {
+        return `<button class="brand-update is-checking" disabled title="正在检查更新…">检查中</button>`;
+    }
+    if (appUpdateInfo?.hasUpdate) {
+        const latest = esc(appUpdateInfo.latestVersion);
+        return `<button class="brand-update has-update" ${command("showAppUpdate")} title="发现新版本 v${latest}（当前 v${cur}），点击查看详情"><span class="dot" aria-hidden="true"></span>有新版</button>`;
+    }
+    return `<button class="brand-update" ${command("checkUpdate")} title="检查 SkillDock 更新（当前 v${cur}）">更新</button>`;
+}
+function renderBrandUpdateButton() {
+    const slot = $("#brandUpdateSlot");
+    if (slot) slot.innerHTML = brandUpdateButtonHTML();
+}
+function renderAppUpdateBanner() {
+    renderBrandUpdateButton();
+    const banner = $("#appUpdateBanner");
+    if (!banner) return;
+    const dismissed = data?.prefs?.dismissedUpdateVersion || "";
+    const show = Boolean(appUpdateInfo && appUpdateInfo.hasUpdate && !updateBannerHidden && appUpdateInfo.latestVersion !== dismissed);
+    banner.hidden = !show;
+    if (!show) return;
+    const ver = esc(appUpdateInfo.latestVersion);
+    const cur = esc(appUpdateInfo.currentVersion);
+    banner.innerHTML = `<span>发现 SkillDock 新版本 <strong>v${ver}</strong>（当前 v${cur}），建议前往 GitHub Releases 更新。</span>
+        <div class="space"></div>
+        ${button("查看详情", "showAppUpdate", "", "sm")}
+        ${button("前往下载", "openReleaseURL", appUpdateInfo.releaseURL || "", "sm blue")}
+        ${button("忽略此版本", "dismissAppUpdate", appUpdateInfo.latestVersion, "sm flat")}
+        ${button("稍后", "hideAppUpdate", "", "sm flat")}`;
+}
+function scheduleAutoUpdateCheck() {
+    if (updateCheckScheduled || !data) return;
+    updateCheckScheduled = true;
+    const lastSec = Number(data?.prefs?.lastUpdateCheck || 0);
+    if (lastSec > 0 && (Date.now() - lastSec * 1000) < UPDATE_CHECK_INTERVAL_MS) return;
+    setTimeout(() => { checkForAppUpdate({ silent: true }); }, 2500);
+}
+async function openReleaseURL(url) {
+    const target = url || appUpdateInfo?.releaseURL || data?.releasesURL || "https://github.com/fjdaj0419/SkillDock/releases/latest";
+    try {
+        await rpc("openURL", { url: target });
+    } catch (err) {
+        notice(err?.message || "未能打开下载页面");
+    }
+}
+function openUpdateDetailsDialog(info) {
+    const pubDate = info.publishedAt ? new Date(info.publishedAt) : null;
+    const pub = (pubDate && !isNaN(pubDate.getTime())) ? pubDate.toLocaleString("zh-CN", { hour12: false }) : "—";
+    const rec = info.recommendedAsset;
+    const isMac = (info.platform || data?.platform) === "macos";
+    const macCmd = "xattr -cr /Applications/SkillDock.app";
+    const body = `
+        <dl class="update-meta">
+            <dt>当前版本</dt><dd>v${esc(info.currentVersion)}</dd>
+            <dt>最新版本</dt><dd><strong>v${esc(info.latestVersion)}</strong>${info.releaseName ? " · " + esc(info.releaseName) : ""}</dd>
+            <dt>发布时间</dt><dd>${esc(pub)}</dd>
+            ${rec ? `<dt>推荐安装包</dt><dd>${esc(rec.name)}${rec.size ? "（" + esc(formatBytes(rec.size)) + "）" : ""}</dd>` : ""}
+        </dl>
+        ${info.releaseNotes ? `<div class="label">更新说明</div><pre class="release-notes">${esc(info.releaseNotes)}</pre>` : note("该版本未附带更新说明，可前往 GitHub Releases 查看完整详情。")}
+        ${isMac ? `${note("macOS 提示：本应用使用开源临时签名，覆盖安装后如首次打开被拦截，请在终端执行一次放行命令：")}
+            <div class="update-cmd"><code>${esc(macCmd)}</code>${button("复制命令", "copyText", macCmd, "sm flat", "copy")}</div>` : ""}
+    `;
+    const actions = [
+        button("忽略此版本", "dismissAppUpdate", info.latestVersion, "flat"),
+        ...(rec?.downloadURL ? [button("直接下载安装包", "openReleaseURL", rec.downloadURL, "")] : []),
+        button("前往 GitHub Releases", "openReleaseURL", info.releaseURL || "", "blue")
+    ].join("");
+    showDialog(`发现新版本 · SkillDock v${info.latestVersion}`, body, footer(actions), true);
+}
+async function checkForAppUpdate({ silent = false } = {}) {
+    if (checkingUpdate) return;
+    checkingUpdate = true;
+    renderBrandUpdateButton();
+    if (!silent) {
+        notice("正在检查更新…");
+        if (page === "agents") renderPanel(true);
+    }
+    try {
+        const info = await rpc("checkUpdate");
+        const nowSec = Math.floor(Date.now() / 1000);
+        if (data) {
+            data.prefs = data.prefs || {};
+            data.prefs.lastUpdateCheck = nowSec;
+        }
+        window.saveUIPref?.({ lastUpdateCheck: String(nowSec) });
+        appUpdateInfo = info;
+        if (info.hasUpdate) {
+            if (!silent) {
+                updateBannerHidden = false;
+                if (data?.prefs?.dismissedUpdateVersion === info.latestVersion) {
+                    data.prefs.dismissedUpdateVersion = null;
+                    window.saveUIPref?.({ dismissedUpdateVersion: "" });
+                }
+                renderAppUpdateBanner();
+                openUpdateDetailsDialog(info);
+            } else {
+                updateBannerHidden = false;
+                renderAppUpdateBanner();
+            }
+        } else {
+            renderAppUpdateBanner();
+            if (!silent) {
+                notice(`当前已是最新版本（v${info.currentVersion}）`);
+            }
+        }
+    } catch (err) {
+        if (silent) {
+            const nowSec = Math.floor(Date.now() / 1000);
+            if (data) {
+                data.prefs = data.prefs || {};
+                data.prefs.lastUpdateCheck = nowSec;
+            }
+            window.saveUIPref?.({ lastUpdateCheck: String(nowSec) });
+            return;
+        }
+        const msg = err?.message || "无法连接 GitHub 检查更新。";
+        showDialog(
+            "检查更新失败",
+            `${note(msg)}<p class="muted" style="font-size:12px;margin-top:8px">你也可以直接打开 GitHub Releases 页面手动查看最新版本。</p>`,
+            footer(button("前往 GitHub Releases", "openReleaseURL", data?.releasesURL || "", "blue"))
+        );
+    } finally {
+        checkingUpdate = false;
+        renderBrandUpdateButton();
+        if (page === "agents") renderPanel(true);
+    }
+}
 function handle(action, value = "", element) {
     switch (action) {
+        case "checkUpdate": return checkForAppUpdate({ silent: false });
+        case "showAppUpdate":
+            return appUpdateInfo ? openUpdateDetailsDialog(appUpdateInfo) : checkForAppUpdate({ silent: false });
+        case "openReleaseURL": return openReleaseURL(value);
+        case "hideAppUpdate":
+            updateBannerHidden = true;
+            return renderAppUpdateBanner();
+        case "dismissAppUpdate":
+            if (data) {
+                data.prefs = data.prefs || {};
+                data.prefs.dismissedUpdateVersion = value;
+            }
+            window.saveUIPref?.({ dismissedUpdateVersion: value });
+            renderAppUpdateBanner();
+            if ($("#dialog")?.open) $("#dialog").close();
+            notice(`已忽略 v${value} 的更新提示`);
+            return;
         case "scan": {
             const scanLabel = page === "mcp" ? "正在盘点 MCP 配置…" :
                 (page === "budget" ? "正在刷新预算估算…" : "正在扫描本机目录…");

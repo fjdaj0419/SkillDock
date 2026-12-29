@@ -4,6 +4,12 @@
 
 ---
 
+## v4.0.2 · 应用内检查更新提示
+
+- **跨平台更新检查**：新增 `AppMeta` 与 `AppUpdateChecker`（支持 macOS / Windows / Linux），请求 GitHub API `releases/latest`，支持 SemVer 比较、平台安装包匹配、URL 白名单校验及 `SKILLDOCK_NO_UPDATE_CHECK=1` 禁用开关。
+- **侧栏常驻入口与提示**：在 `SkillDock V4` 旁新增「更新 / 检查中 / ● 有新版」按钮；启动后按 24 小时节流静默检查，发现新版时显示顶部横幅与详情弹窗（含更新说明、推荐安装包大小及 macOS `xattr -cr` 一键复制命令）。
+- **多入口检查**：同时支持 macOS 菜单栏 `SkillDock → 检查更新…`、`⌘K / Ctrl+K` 命令面板以及「Agent 接入」页面底部按钮。
+
 ## v4.0.1 · 窗口拖动与兼容矩阵滚动修复
 
 - **macOS 窗口拖动修复**：新增原生透明 `TitlebarDragView` 覆盖顶部 `36pt` 标题栏空白区（不影响红黄绿按钮与文件拖放），支持拖动移动窗口与双击缩放/最小化；调整桌宠顶部吸附边界避免遮挡拖动条。

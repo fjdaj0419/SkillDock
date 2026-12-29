@@ -10,6 +10,8 @@ private struct SessionUIPrefs: Codable {
     var petMode: String?
     var petEdge: String?
     var petPos: Double?
+    var dismissedUpdateVersion: String?
+    var lastUpdateCheck: Double?
 }
 
 private struct SessionDashboard: Encodable {
@@ -27,6 +29,9 @@ private struct SessionDashboard: Encodable {
     var historyError: String?
     var store: String
     var prefs: SessionUIPrefs
+    var appVersion: String
+    var platform: String
+    var releasesURL: String
 }
 
 private struct SessionPreview: Encodable {
@@ -113,8 +118,6 @@ public final class DockSession {
 
     /// Dispatches a UI RPC request and returns an encoded JSON envelope: `{"result": ...}` or `{"error": "..."}`.
     public func dispatchJSON(_ body: Data) -> Data {
-        lock.lock()
-        defer { lock.unlock() }
         do {
             guard let raw = try JSONSerialization.jsonObject(with: body) as? [String: Any],
                   let op = raw["op"] as? String else {
@@ -126,6 +129,21 @@ public final class DockSession {
                 else if let b = v as? Bool { request[k] = b ? "1" : "0" }
                 else if let n = v as? NSNumber { request[k] = n.stringValue }
             }
+            if op == "checkUpdate" {
+                let info = try AppUpdateChecker.checkForUpdates()
+                let result = try encode(info)
+                return try JSONSerialization.data(withJSONObject: ["result": result])
+            }
+            if op == "openURL" {
+                let rawURL = request["url"] ?? ""
+                guard AppUpdateChecker.isAllowedReleaseURL(rawURL) else {
+                    return errorEnvelope("仅允许打开受信任的 GitHub HTTPS 链接。")
+                }
+                Platform.openInBrowser(rawURL)
+                return try JSONSerialization.data(withJSONObject: ["result": true])
+            }
+            lock.lock()
+            defer { lock.unlock() }
             let result = try handle(op, request)
             return try JSONSerialization.data(withJSONObject: ["result": result])
         } catch {
@@ -220,7 +238,10 @@ public final class DockSession {
                 effectivePolicy: dock.loadEffectivePolicy()?.policy,
                 remoteRegistries: cachedRegs,
                 store: dock.store.path,
-                prefs: loadPrefs(for: dock)
+                prefs: loadPrefs(for: dock),
+                appVersion: AppMeta.version,
+                platform: AppMeta.platformName,
+                releasesURL: AppMeta.releasesPageURL
             )
             do { model.records = try dock.history() }
             catch { model.historyError = error.localizedDescription }
@@ -234,6 +255,12 @@ public final class DockSession {
             if let v = request["petMode"] { prefs.petMode = v }
             if let v = request["petEdge"] { prefs.petEdge = v }
             if let v = request["petPos"], let num = Double(v) { prefs.petPos = num }
+            if let v = request["dismissedUpdateVersion"] {
+                prefs.dismissedUpdateVersion = v.isEmpty ? nil : v
+            }
+            if let v = request["lastUpdateCheck"], let num = Double(v) {
+                prefs.lastUpdateCheck = num
+            }
             writePrefs(prefs)
             return try encode(prefs)
         case "markdown":

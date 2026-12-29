@@ -76,17 +76,68 @@ aside {
 }
 .brand {
     gap:7px;
-    padding:2px 6px 14px 8px;
+    padding:2px 4px 14px 8px;
     margin-bottom:14px;
     border-bottom:2px solid var(--cobalt);
-    align-items:flex-end;
+    align-items:center;
+    flex-wrap:nowrap;
 }
-.brand img {width:86px;height:22px}
+.brand img {width:86px;height:22px;flex:none}
 .brand-sub {
     font:700 10px/1 "SF Mono",Menlo,monospace;
-    letter-spacing:1.6px;
+    letter-spacing:1.2px;
     color:var(--navy);
-    padding-bottom:1px;
+    flex:none;
+    padding-top:4px;
+}
+#brandUpdateSlot {
+    margin-left:auto;
+    flex:none;
+    display:inline-flex;
+    align-items:center;
+}
+.brand-update {
+    flex:none;
+    display:inline-flex;
+    align-items:center;
+    gap:4px;
+    height:20px;
+    padding:0 7px;
+    border:1px solid var(--line-strong);
+    border-radius:2px;
+    background:var(--surface);
+    color:var(--sub);
+    font:600 10.5px/1 -apple-system,"PingFang SC",sans-serif;
+    letter-spacing:0;
+    cursor:pointer;
+    white-space:nowrap;
+    transition:border-color 140ms ease,color 140ms ease,background 140ms ease;
+}
+.brand-update:hover {
+    border-color:var(--cobalt);
+    color:var(--cobalt);
+    background:var(--ice);
+}
+.brand-update.is-checking {
+    opacity:.68;
+    cursor:progress;
+}
+.brand-update.has-update {
+    border-color:var(--cobalt);
+    background:var(--cobalt);
+    color:#fff;
+}
+.brand-update.has-update:hover {
+    background:#0036cc;
+    border-color:#0036cc;
+    color:#fff;
+}
+.brand-update .dot {
+    width:5px;
+    height:5px;
+    border-radius:50%;
+    background:#fff;
+    flex:none;
 }
 nav {display:flex;flex-direction:column;gap:2px}
 .nav-group-title {
@@ -320,6 +371,8 @@ kbd {font:10px "SF Mono",Menlo,monospace;padding:1px 4px;border:1px solid var(--
 .recordInfo span,.recordInfo small {display:block;color:var(--sub);font-size:12px;overflow:hidden;text-overflow:ellipsis;margin-top:4px}
 .recordInfo small {font-family:"SF Mono",Menlo,monospace;font-size:11px}
 .about {font-size:11.5px;margin-top:16px;font-family:"SF Mono",Menlo,monospace;color:var(--muted)}
+.about-row {display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;flex-wrap:wrap}
+.about-row .about {margin-top:0}
 .empty {
     display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--sub);
     padding:8% 0;background:var(--surface);border:1px solid var(--line);border-radius:2px;
@@ -437,6 +490,32 @@ dialog:not(.scan-overlay)[open]::backdrop {animation:sd-fade-in 160ms ease}
     display:flex;align-items:center;gap:10px;padding:8px 14px;margin-bottom:12px;
     border:1px solid var(--line-strong);border-left:3px solid var(--cobalt);
     background:var(--ice);border-radius:2px;font-size:12.5px;color:var(--navy);
+}
+.app-update-banner {
+    border-left-color:var(--green, #0f7b4f);
+}
+.app-update-banner strong {color:var(--cobalt);font-weight:700}
+.update-meta {
+    display:grid;grid-template-columns:auto 1fr;gap:6px 14px;
+    padding:10px 12px;margin:10px 0 12px;
+    border:1px solid var(--line);border-radius:2px;background:var(--surface);
+    font-size:12.5px;color:var(--ink);
+}
+.update-meta dt {color:var(--muted);font-weight:600}
+.update-meta dd {margin:0;font-family:"SF Mono",Menlo,monospace;word-break:break-all}
+.release-notes {
+    max-height:240px;overflow:auto;margin:8px 0 12px;padding:12px;
+    border:1px solid var(--line);border-radius:2px;background:var(--surface);
+    font:12px/1.6 "SF Mono",Menlo,monospace;color:var(--ink);
+    white-space:pre-wrap;word-break:break-word;
+}
+.update-cmd {
+    display:flex;align-items:center;gap:8px;margin-top:6px;
+}
+.update-cmd code {
+    flex:1;padding:6px 8px;border:1px solid var(--line);border-radius:2px;
+    background:var(--surface);font:11.5px "SF Mono",Menlo,monospace;color:var(--navy);
+    overflow:auto;white-space:nowrap;
 }
 .scope-menu {
     position:fixed;z-index:90;min-width:250px;max-width:340px;padding:6px;

@@ -72,7 +72,7 @@ public final class SkillDockMCPServer {
                 ],
                 "serverInfo": [
                     "name": "skilldock",
-                    "version": "4.0.1"
+                    "version": AppMeta.version
                 ]
             ])
         case "ping":

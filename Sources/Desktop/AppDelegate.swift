@@ -244,6 +244,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate {
         }
         let app = menu("SkillDock")
         app.addItem(withTitle: "关于 SkillDock", action: #selector(NSApplication.orderFrontStandardAboutPanel(_:)), keyEquivalent: "")
+        let checkUpdateItem = app.addItem(withTitle: "检查更新…", action: #selector(performCommand(_:)), keyEquivalent: "")
+        checkUpdateItem.tag = 5
+        checkUpdateItem.target = self
         app.addItem(.separator())
         app.addItem(withTitle: "隐藏 SkillDock", action: #selector(NSApplication.hide(_:)), keyEquivalent: "h")
         app.addItem(withTitle: "退出 SkillDock", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")

@@ -201,7 +201,7 @@ extension Dock {
                 "tool": [
                     "driver": [
                         "name": "SkillDock",
-                        "version": "4.0.1",
+                        "version": AppMeta.version,
                         "informationUri": "https://github.com/skilldock"
                     ]
                 ],
